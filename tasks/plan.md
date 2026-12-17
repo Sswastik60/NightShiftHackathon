@@ -20,7 +20,7 @@
 - [x] Wire `Omega` durable workflow (`FileWorkflowRunStore`) + `SubagentSupervisor` calling headless `tirion --prompt` with `--format jsonl`/`--result-file` and automatic `--resume`/model-fallback
 - [x] Wire isolated git worktree manager + timestamped `runs/night-shift.log` + `runs/morning-report.json`
 - [x] **Prove Pull-the-Plug Test:** `SIGKILL` mid-run -> restart -> verify zero repeated finished steps & seamless cure (`event-buffer` `4/20` -> `20/20`)
-- [ ] Push Phase 1+2 engine to `main` and confirm **SonarQube Cloud Quality Gate PASS**
+- [x] Push Phase 1+2 engine to `main` and confirm **SonarQube Cloud Quality Gate PASS** (`OK` on `bca4052`, `0` open issues)
 
 ## Phase 2 · Full Coupled Loop, Invariant Tests & Dry Run *(Dec 19 – Dec 21)*
 - [x] Connect **SonarQube Cloud API** + local SonarJS pre-gate as part of `Dual Verifier`
