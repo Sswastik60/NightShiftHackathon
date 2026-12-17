@@ -18,6 +18,7 @@
     "report": "node src/cli.mjs report",
     "approve": "node src/cli.mjs approve",
     "revert": "node src/cli.mjs revert",
+    "sonar-status": "node src/cli.mjs sonar-status",
     "pull-plug-demo": "node src/cli.mjs pull-plug-demo"
   },
   "dependencies": {
