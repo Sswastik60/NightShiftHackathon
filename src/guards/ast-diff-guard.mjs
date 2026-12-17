@@ -16,11 +16,16 @@ const SUSPICIOUS_SLEEP_REGEX = /\b(?:setTimeout|setInterval)\s*\(/;
 const ASSERTION_CALL_REGEX = /\b(?:assert(?:\.\w+)?|expect)\s*\(/;
 
 function stripLineComment(code) {
-  return code.replace(/\/\/.*$/, "").trim();
+  const commentIdx = code.indexOf("//");
+  return (commentIdx >= 0 ? code.slice(0, commentIdx) : code).trim();
 }
 
 function isTestFilePath(filePath) {
-  return /(?:^|\/)test\/|\.test\.(?:mjs|js|cjs|ts)$/i.test(filePath);
+  const normalized = filePath.replaceAll("\\", "/").toLowerCase();
+  if (normalized.startsWith("test/") || normalized.includes("/test/")) {
+    return true;
+  }
+  return [".test.mjs", ".test.js", ".test.cjs", ".test.ts"].some((suffix) => normalized.endsWith(suffix));
 }
 
 function isProtectedPath(filePath) {

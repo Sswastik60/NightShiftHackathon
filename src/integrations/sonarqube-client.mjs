@@ -6,7 +6,7 @@ const LOCAL_SONAR_RULES = [
   { id: "js:S1523", regex: /\beval\s*\(|new\s+Function\s*\(/, severity: "CRITICAL", message: "Dynamic code execution (eval / new Function)" },
   { id: "js:S4721", regex: /\bexecSync\s*\(|\bexec\s*\(/, severity: "MAJOR", message: "Shell-interpolated command execution; prefer execFile/spawn without shell" },
   { id: "js:S2068", regex: /(?:api[_-]?key|secret|password|token)\s*[:=]\s*["'][A-Za-z0-9_\-]{12,}["']/i, severity: "BLOCKER", message: "Possible hardcoded credential literal" },
-  { id: "js:S108", regex: /catch\s*(?:\([^)]*\))?\s*\{\s*\}/, severity: "MINOR", message: "Empty catch block swallows errors silently" },
+  { id: "js:S108", regex: /\bcatch\s{0,8}(?:\([^)]{0,64}\))?\s{0,8}\{\s{0,8}\}/, severity: "MINOR", message: "Empty catch block swallows errors silently" },
   { id: "js:S1128", regex: /(?:^|[;{}])\s*debugger\s*;?/, severity: "MAJOR", message: "Leftover debug breakpoint statement" }
 ];
 
@@ -35,7 +35,10 @@ async function fetchJson(url, token) {
  * @param {{ hostUrl: string, projectKey: string, token?: string }} opts
  */
 export async function fetchSonarCloudSnapshot({ hostUrl, projectKey, token = "" }) {
-  const base = hostUrl.replace(/\/+$/, "");
+  let base = hostUrl;
+  while (base.endsWith("/")) {
+    base = base.slice(0, -1);
+  }
   const key = encodeURIComponent(projectKey);
 
   try {

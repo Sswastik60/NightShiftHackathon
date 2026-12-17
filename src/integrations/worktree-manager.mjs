@@ -2,8 +2,28 @@ import { execFileSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, rmSync } from "node:fs";
 import { join, resolve } from "node:path";
 
+const GIT_FIXED_CANDIDATES =
+  process.platform === "win32"
+    ? ["C:\\Program Files\\Git\\cmd\\git.exe", "C:\\Program Files (x86)\\Git\\cmd\\git.exe"]
+    : ["/usr/bin/git", "/usr/local/bin/git", "/bin/git"];
+
+function resolveGitExecutable() {
+  for (const candidate of GIT_FIXED_CANDIDATES) {
+    if (existsSync(candidate)) return candidate;
+  }
+  const sep = process.platform === "win32" ? ";" : ":";
+  const exeName = process.platform === "win32" ? "git.exe" : "git";
+  for (const dir of (process.env.PATH || "").split(sep).filter(Boolean)) {
+    const candidate = join(dir, exeName);
+    if (existsSync(candidate)) return candidate;
+  }
+  throw new Error("git executable not found on system");
+}
+
+const GIT_BIN = resolveGitExecutable();
+
 function git(cwd, args) {
-  return execFileSync("git", args, {
+  return execFileSync(GIT_BIN, args, {
     cwd,
     encoding: "utf8",
     stdio: ["ignore", "pipe", "pipe"]
@@ -11,12 +31,14 @@ function git(cwd, args) {
 }
 
 export function slugifySuite(suitePath) {
-  return suitePath
+  let out = suitePath
     .replaceAll("\\", "-")
     .replaceAll("/", "-")
     .replace(/[^a-zA-Z0-9._-]+/g, "-")
-    .replace(/^-+|-+$/g, "")
     .toLowerCase();
+  while (out.startsWith("-")) out = out.slice(1);
+  while (out.endsWith("-")) out = out.slice(0, -1);
+  return out;
 }
 
 /**

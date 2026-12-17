@@ -1,6 +1,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { createProviderFromModel, echoModel, runAgent } from "@future-agi/omega-core";
+import { isBlockedNetworkHost } from "../config/env.mjs";
 import { computeBoundedRate } from "../runner/chaos-scout.mjs";
 
 /**
@@ -227,13 +228,7 @@ export async function dispatchMorningWebhook({ webhookUrl, report }) {
   if (!webhookUrl) return { sent: false, reason: "no_webhook_configured" };
   const parsed = new URL(webhookUrl);
   const host = parsed.hostname.toLowerCase();
-  if (
-    parsed.protocol !== "https:" ||
-    host === "localhost" ||
-    host === "127.0.0.1" ||
-    host === "::1" ||
-    host === "169.254.169.254"
-  ) {
+  if (parsed.protocol !== "https:" || isBlockedNetworkHost(host)) {
     throw new Error(`Blocked unsafe webhook URL host: ${host}`);
   }
 

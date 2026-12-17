@@ -1,3 +1,4 @@
+import { randomBytes } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import {
@@ -57,8 +58,15 @@ function buildWindowsSafeEnv() {
  */
 export function parseDiagnosisJson(rawText) {
   const cleaned = String(rawText || "").trim();
-  const fenceMatch = cleaned.match(/```(?:json)?\s*([\s\S]*?)```/i);
-  const candidate = fenceMatch ? fenceMatch[1].trim() : cleaned;
+  let candidate = cleaned;
+  const openFence = cleaned.indexOf("```");
+  if (openFence >= 0) {
+    const firstNl = cleaned.indexOf("\n", openFence);
+    const closeFence = cleaned.lastIndexOf("```");
+    if (firstNl > openFence && closeFence > firstNl) {
+      candidate = cleaned.slice(firstNl + 1, closeFence).trim();
+    }
+  }
   const firstBrace = candidate.indexOf("{");
   const lastBrace = candidate.lastIndexOf("}");
   if (firstBrace < 0 || lastBrace <= firstBrace) {
@@ -217,7 +225,7 @@ export class TirionSupervisorAdapter {
 
   async _invokeOnce({ role, workDir, taskPrompt, resumeSessionId, timeoutSec, onSessionId, modelName }) {
     const absWorkDir = resolve(workDir);
-    const runTag = `${role}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+    const runTag = `${role}-${Date.now()}-${randomBytes(3).toString("hex")}`;
     const resultFile = join(this.artifactsDir, `${runTag}.result.json`);
     const args = [
       "--build-provider-profile",

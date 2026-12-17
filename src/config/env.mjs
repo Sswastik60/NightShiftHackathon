@@ -51,6 +51,36 @@ export function resolveTirionExecutable() {
   return "tirion";
 }
 
+function stripTrailingSlashes(value) {
+  let out = String(value || "");
+  while (out.endsWith("/")) {
+    out = out.slice(0, -1);
+  }
+  return out;
+}
+
+/**
+ * Return true if a hostname targets loopback, private LAN, or cloud metadata networks.
+ * @param {string} rawHost
+ */
+export function isBlockedNetworkHost(rawHost) {
+  const host = String(rawHost || "").toLowerCase();
+  const blockedHosts = new Set([
+    "localhost",
+    "127.0.0.1",
+    "::1",
+    "0.0.0.0",
+    "metadata.google.internal"
+  ]);
+  return (
+    blockedHosts.has(host) ||
+    host.startsWith("169.254.") ||
+    /^10\./.test(host) ||
+    /^192\.168\./.test(host) ||
+    /^172\.(1[6-9]|2\d|3[01])\./.test(host)
+  );
+}
+
 /**
  * Validate a local path or URL target, rejecting SSRF / private-network HTTP targets.
  * @param {string} rawTarget
@@ -65,20 +95,7 @@ export function validateTargetInput(rawTarget, baseDir = REPO_ROOT) {
   if (/^https?:\/\//i.test(input)) {
     const parsed = new URL(input);
     const host = parsed.hostname.toLowerCase();
-    const blockedHosts = new Set([
-      "localhost",
-      "127.0.0.1",
-      "::1",
-      "0.0.0.0",
-      "169.254.169.254",
-      "metadata.google.internal"
-    ]);
-    if (
-      blockedHosts.has(host) ||
-      /^10\./.test(host) ||
-      /^192\.168\./.test(host) ||
-      /^172\.(1[6-9]|2\d|3[01])\./.test(host)
-    ) {
+    if (isBlockedNetworkHost(host)) {
       throw new Error(`Blocked private or loopback target URL host: ${host}`);
     }
     return { kind: "git-url", url: parsed.toString() };
@@ -103,7 +120,7 @@ export function loadConfig(rootDir = REPO_ROOT) {
   return {
     rootDir,
     sonarRegion: process.env.SONAR_REGION || "eu",
-    sonarHostUrl: (process.env.SONAR_HOST_URL || "https://sonarcloud.io").replace(/\/+$/, ""),
+    sonarHostUrl: stripTrailingSlashes(process.env.SONAR_HOST_URL || "https://sonarcloud.io"),
     sonarOrg: process.env.SONAR_ORG || "sswastik60",
     sonarProjectKey: process.env.SONAR_PROJECT_KEY || "Sswastik60_NightShiftHackathon",
     sonarToken: process.env.SONAR_TOKEN || "",
