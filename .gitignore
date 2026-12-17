@@ -1,0 +1,26 @@
+# Dependencies & builds
+node_modules/
+dist/
+build/
+.turbo/
+
+# Environment & secrets (NEVER commit)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local runtime state & temporary worktrees (keep committed demo runs/ separately if curated)
+.omega/
+.tirion/
+.scannerwork/
+sonarqube-*/
+tmp/
+.tmp-worktrees/
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+*.log
+!runs/*.log
