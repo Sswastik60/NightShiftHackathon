@@ -1,0 +1,301 @@
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+import {
+  CommandSubagentRunner,
+  FileSubagentSessionStore,
+  InMemoryTraceSink,
+  LocalSandbox,
+  SubagentSupervisor,
+  createShellSubagentProfile
+} from "@future-agi/omega-core";
+
+export const DIAGNOSIS_SCHEMA = {
+  type: "object",
+  required: [
+    "rootCauseCategory",
+    "summary",
+    "targetFiles",
+    "fixStrategy",
+    "isDeterministicAppBug",
+    "safeToAutoFix"
+  ],
+  properties: {
+    rootCauseCategory: { type: "string" },
+    summary: { type: "string" },
+    targetFiles: { type: "array", items: { type: "string" } },
+    fixStrategy: { type: "string" },
+    isDeterministicAppBug: { type: "boolean" },
+    safeToAutoFix: { type: "boolean" }
+  }
+};
+
+function buildWindowsSafeEnv() {
+  const keys = [
+    "LOCALAPPDATA",
+    "APPDATA",
+    "USERPROFILE",
+    "HOME",
+    "SystemRoot",
+    "COMSPEC",
+    "TIRION_HOME",
+    "TEMP",
+    "TMP"
+  ];
+  const env = {};
+  for (const key of keys) {
+    if (process.env[key]) {
+      env[key] = process.env[key];
+    }
+  }
+  return env;
+}
+
+/**
+ * Parse and validate a structured diagnosis JSON object from Tirion's final_text.
+ * Strips optional markdown code fences and enforces required fields safely.
+ * @param {string} rawText
+ */
+export function parseDiagnosisJson(rawText) {
+  const cleaned = String(rawText || "").trim();
+  const fenceMatch = cleaned.match(/```(?:json)?\s*([\s\S]*?)```/i);
+  const candidate = fenceMatch ? fenceMatch[1].trim() : cleaned;
+  const firstBrace = candidate.indexOf("{");
+  const lastBrace = candidate.lastIndexOf("}");
+  if (firstBrace < 0 || lastBrace <= firstBrace) {
+    throw new Error(`Diagnosis response lacked JSON object: ${cleaned.slice(0, 200)}`);
+  }
+  const obj = JSON.parse(candidate.slice(firstBrace, lastBrace + 1));
+  return {
+    rootCauseCategory: String(obj.rootCauseCategory || "other"),
+    summary: String(obj.summary || "No diagnosis summary returned."),
+    targetFiles: Array.isArray(obj.targetFiles) ? obj.targetFiles.map(String) : [],
+    fixStrategy: String(obj.fixStrategy || ""),
+    isDeterministicAppBug: Boolean(obj.isDeterministicAppBug),
+    safeToAutoFix: obj.safeToAutoFix !== false
+  };
+}
+
+function parseJsonlSessionId(chunk, onSessionId) {
+  for (const line of chunk.split(/\r?\n/)) {
+    const trimmed = line.trim();
+    if (!trimmed.startsWith("{")) continue;
+    try {
+      const parsed = JSON.parse(trimmed);
+      if (parsed.session_id) {
+        onSessionId(parsed.session_id);
+        return parsed.session_id;
+      }
+    } catch {
+      // Partial chunk line; ignore until full JSON line arrives.
+    }
+  }
+  return null;
+}
+
+function extractResultAggregate(resultFile, stdout) {
+  if (resultFile && existsSync(resultFile)) {
+    try {
+      return JSON.parse(readFileSync(resultFile, "utf8"));
+    } catch {
+      // Fall back to stdout scan below.
+    }
+  }
+  const lines = (stdout || "").split(/\r?\n/).reverse();
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (trimmed.startsWith("{") && trimmed.includes('"schema_version"')) {
+      try {
+        return JSON.parse(trimmed);
+      } catch {
+        // Ignore non-JSON lines.
+      }
+    }
+  }
+  return null;
+}
+
+function extractUsageSummary(aggregate) {
+  const usage = aggregate?.usage?.session || aggregate?.usage?.turn || {};
+  const micros = Number(usage.estimated_usd_micros || 0);
+  return {
+    sessionId: aggregate?.session_id || null,
+    costUsd: Number((micros / 1_000_000).toFixed(6)),
+    inputTokens: Number(usage.input_tokens || 0),
+    outputTokens: Number(usage.output_tokens || 0),
+    model: aggregate?.effective_model || aggregate?.configured_model || null
+  };
+}
+
+function isRateLimitError(msg) {
+  return /rate limited|quota exceeded|resource_exhausted|\b429\b/i.test(String(msg || ""));
+}
+
+/**
+ * Supervise headless Tirion invocations through Omega's SubagentSupervisor (Cookbook 52).
+ */
+export class TirionSupervisorAdapter {
+  constructor({ config, sessionStorePath, artifactsDir, sandboxFactory = null }) {
+    this.config = config;
+    this.artifactsDir = resolve(artifactsDir);
+    this.sandboxFactory =
+      sandboxFactory || ((absWorkDir) => new LocalSandbox({ mode: "local", root: absWorkDir, inheritEnv: false }));
+    const absStorePath = resolve(sessionStorePath);
+    mkdirSync(dirname(absStorePath), { recursive: true });
+    mkdirSync(this.artifactsDir, { recursive: true });
+
+    this.schemaPath = join(this.artifactsDir, "diagnosis.schema.json");
+    writeFileSync(this.schemaPath, JSON.stringify(DIAGNOSIS_SCHEMA, null, 2));
+
+    const runner = new CommandSubagentRunner({ defaultTimeoutMs: 140_000, previewChars: 4000 });
+    const store = new FileSubagentSessionStore(absStorePath);
+    this.supervisor = new SubagentSupervisor({ runner, store, maxDepth: 4, maxConcurrent: 4 });
+  }
+
+  /**
+   * Run Tirion headlessly inside an isolated Omega LocalSandbox, with automatic fallback model
+   * recovery when a primary model hits transient per-minute quota limits.
+   * @param {{ role: "diagnose" | "cure", workDir: string, taskPrompt: string, resumeSessionId?: string | null, timeoutSec?: number, onSessionId?: (id: string) => void, modelOverride?: string | null }} opts
+   */
+  async invoke({
+    role,
+    workDir,
+    taskPrompt,
+    resumeSessionId = null,
+    timeoutSec = 90,
+    onSessionId = null,
+    modelOverride = null
+  }) {
+    const primaryModel = modelOverride || this.config.tirionModel;
+    const primaryResult = await this._invokeOnce({
+      role,
+      workDir,
+      taskPrompt,
+      resumeSessionId,
+      timeoutSec,
+      onSessionId,
+      modelName: primaryModel
+    });
+
+    if (primaryResult.ok || modelOverride || !isRateLimitError(primaryResult.error)) {
+      return primaryResult;
+    }
+
+    const fallbacks = (this.config.tirionFallbackModels || []).filter((m) => m && m !== primaryModel);
+    let totalCostUsd = Number(primaryResult.usage?.costUsd || 0);
+    let totalInput = Number(primaryResult.usage?.inputTokens || 0);
+    let totalOutput = Number(primaryResult.usage?.outputTokens || 0);
+    let lastResult = primaryResult;
+
+    for (const fallbackModel of fallbacks) {
+      const retryResult = await this._invokeOnce({
+        role,
+        workDir,
+        taskPrompt,
+        resumeSessionId: null,
+        timeoutSec,
+        onSessionId,
+        modelName: fallbackModel
+      });
+      totalCostUsd = Number((totalCostUsd + Number(retryResult.usage?.costUsd || 0)).toFixed(6));
+      totalInput += Number(retryResult.usage?.inputTokens || 0);
+      totalOutput += Number(retryResult.usage?.outputTokens || 0);
+      lastResult = {
+        ...retryResult,
+        usage: {
+          ...retryResult.usage,
+          costUsd: totalCostUsd,
+          inputTokens: totalInput,
+          outputTokens: totalOutput
+        }
+      };
+      if (retryResult.ok || !isRateLimitError(retryResult.error)) {
+        return lastResult;
+      }
+    }
+    return lastResult;
+  }
+
+  async _invokeOnce({ role, workDir, taskPrompt, resumeSessionId, timeoutSec, onSessionId, modelName }) {
+    const absWorkDir = resolve(workDir);
+    const runTag = `${role}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+    const resultFile = join(this.artifactsDir, `${runTag}.result.json`);
+    const args = [
+      "--build-provider-profile",
+      this.config.tirionProvider,
+      "--build-base-model",
+      modelName,
+      "--mode",
+      role === "diagnose" ? "ask" : "build",
+      "--prompt-permission-mode",
+      role === "diagnose" ? "fail-on-ask" : "allow-and-record",
+      "--format",
+      "jsonl",
+      "--result-file",
+      resultFile,
+      "--timeout",
+      String(timeoutSec)
+    ];
+
+    if (role === "diagnose" && this.config.useOutputSchema) {
+      args.push("--output-schema", `@${this.schemaPath}`);
+    }
+    if (resumeSessionId) {
+      args.push("--resume", resumeSessionId);
+    }
+    args.push(
+      "--prompt",
+      role === "diagnose"
+        ? "Analyze the flaky test report provided on stdin. Reply ONLY with a raw JSON object having keys: rootCauseCategory, summary, targetFiles (string array), fixStrategy, isDeterministicAppBug (boolean), safeToAutoFix (boolean)."
+        : "Apply the minimal root-cause fix described on stdin and verify tests pass. Do not use .skip or setTimeout band-aids."
+    );
+
+    const profile = createShellSubagentProfile({
+      id: `tirion-${role}`,
+      name: `Tirion (${role})`,
+      runtime: "code-agent",
+      command: this.config.tirionBin,
+      args,
+      cwd: absWorkDir,
+      env: buildWindowsSafeEnv(),
+      timeoutMs: (timeoutSec + 20) * 1000
+    });
+
+    const sandbox = this.sandboxFactory(absWorkDir);
+    const trace = new InMemoryTraceSink();
+    let capturedSessionId = resumeSessionId || null;
+
+    const record = await this.supervisor.start({
+      task: taskPrompt,
+      profile,
+      sandbox,
+      trace,
+      parent: { agentId: `flakeclinic-${role}` },
+      onStdoutChunk: (chunk) => {
+        if (!capturedSessionId && onSessionId) {
+          capturedSessionId = parseJsonlSessionId(chunk, onSessionId);
+        }
+      }
+    });
+
+    const completed = await this.supervisor.wait(record.id);
+    const result = completed.result;
+    const aggregate = extractResultAggregate(resultFile, result?.stdout || "");
+    const usage = extractUsageSummary(aggregate);
+
+    return {
+      ok: result?.status === "succeeded" && result?.exitCode === 0,
+      status: result?.status || completed.status,
+      exitCode: result?.exitCode ?? 1,
+      omegaSubagentSessionId: completed.id,
+      tirionSessionId: usage.sessionId || capturedSessionId,
+      finalText: aggregate?.final_text || "",
+      error: aggregate?.error || result?.stderr?.slice(-600) || "",
+      usage,
+      traceEvents: trace.events.length
+    };
+  }
+
+  dispose() {
+    this.supervisor.dispose();
+  }
+}

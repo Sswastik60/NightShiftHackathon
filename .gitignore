@@ -15,6 +15,9 @@ build/
 .omega/
 .tirion/
 .scannerwork/
+.flakeclinic/
+.targets/
+coverage/
 sonarqube-*/
 tmp/
 .tmp-worktrees/

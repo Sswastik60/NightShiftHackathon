@@ -1,0 +1,28 @@
+{
+  "name": "flakeclinic",
+  "version": "0.1.0",
+  "description": "Overnight AI repair clinic on Omega + Tirion + SonarQube that stress-hunts flaky tests, cures root race conditions in isolated worktrees, proves 50/50 determinism + SonarQube Quality Gate, and delivers an interactive Morning Report.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "bin": {
+    "flakeclinic": "./src/cli.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "test:coverage": "node -e \"require('node:fs').mkdirSync('coverage',{recursive:true})\" && node --test --experimental-test-coverage --test-reporter=lcov --test-reporter-destination=coverage/lcov.info --test-reporter=spec --test-reporter-destination=stdout test/*.test.mjs",
+    "shift": "node src/cli.mjs shift",
+    "resume": "node src/cli.mjs resume",
+    "report": "node src/cli.mjs report",
+    "approve": "node src/cli.mjs approve",
+    "revert": "node src/cli.mjs revert",
+    "pull-plug-demo": "node src/cli.mjs pull-plug-demo"
+  },
+  "dependencies": {
+    "@future-agi/omega-core": "latest",
+    "@future-agi/omega-memory": "latest",
+    "@future-agi/omega-sdk": "latest"
+  }
+}
