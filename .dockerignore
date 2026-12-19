@@ -13,4 +13,6 @@ tmp
 coverage
 build
 web/dist
+showcase
+docs
 *.log

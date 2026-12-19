@@ -1,0 +1,82 @@
+@font-face {
+  font-family: "Inter Tight Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("/fonts/inter-tight-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "JetBrains Mono Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 800;
+  src: url("/fonts/jetbrains-mono-latin.woff2") format("woff2");
+}
+
+:root {
+  /* Dusk Wave palette — mirrored in src/lib/palette.ts for JS/R3F/GLSL */
+  --bg: #030807;
+  --bg-deep: #07201c;
+  --bg-elevated: #05110f;
+  --bg-lift: #0a2621;
+  --bg-glass: rgba(5, 16, 14, 0.72);
+  --bg-glass-strong: rgba(4, 12, 10, 0.92);
+  --teal: #0f4a42;
+  --teal-bright: #2fb5a5;
+  --emerald: #4fd18b;
+  --coral: #ff6f59;
+  --coral-soft: #ff9a85;
+  --fg: #F4F7F5;
+  --fg-dim: rgba(244, 247, 245, 0.68);
+  --fg-faint: rgba(244, 247, 245, 0.40);
+  --line: rgba(244, 247, 245, 0.10);
+  --line-strong: rgba(244, 247, 245, 0.22);
+  --glass-edge: rgba(244, 247, 245, 0.18);
+  --accent-live: var(--emerald);
+
+  /* Typography — Inter Tight Variable first (preloaded local woff2) */
+  --font-display: "Inter Tight Variable", "Inter Tight", "SF Pro Display", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-code: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --text-micro: clamp(0.625rem, 0.58rem + 0.12vw, 0.6875rem);
+  --text-xs: clamp(0.75rem, 0.72rem + 0.12vw, 0.82rem);
+  --text-sm: clamp(0.875rem, 0.84rem + 0.16vw, 0.95rem);
+  --text-base: 1.0625rem;
+  --text-lg: clamp(1.2rem, 1.05rem + 0.6vw, 1.65rem);
+  --text-xl: clamp(1.9rem, 1.35rem + 2.2vw, 3.6rem);
+  --text-hero: clamp(3.25rem, 7.5vw, 9rem);
+
+  /* 8px Grid spacing tokens */
+  --s-1: 8px;
+  --s-2: 16px;
+  --s-3: 24px;
+  --s-4: 32px;
+  --s-5: 40px;
+  --s-6: 48px;
+  --s-8: 64px;
+  --s-10: 80px;
+  --s-12: 96px;
+
+  /* Radii */
+  --r-sm: 6px;
+  --r-md: 12px;
+  --r-lg: 20px;
+  --r-pill: 999px;
+
+  /* Unified Motion Curves */
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 0.24s;
+  --dur-med: 0.6s;
+  --dur-slow: 0.95s;
+
+  /* Z-Layers */
+  --z-canvas: 0;
+  --z-ui: 20;
+  --z-project: 30;
+  --z-hud: 50;
+  --z-cursor: 80;
+  --z-preloader: 100;
+}

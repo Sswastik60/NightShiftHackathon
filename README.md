@@ -1,18 +1,71 @@
 # FlakeClinic
 
 > **Autonomous Overnight Flaky-Test Triage, Worktree Cure, and Human-Gated Verification Engine**  
-> Built for the **WeMakeDevs Night Shift Hackathon** using **Tirion**, **Future AGI Omega**, and **SonarQube Cloud**.
+> Built for the **WeMakeDevs Night Shift Hackathon** using **Tirion**, **Future AGI Omega**, **SonarQube Cloud**, and **Docker on Zerops**.
 
-FlakeClinic runs unattended overnight inside your repository: it detects intermittent flaky tests (without touching deterministic product bugs), diagnoses their timing/ordering/state root causes through **Tirion** inside isolated git worktrees, gates every candidate fix with an **AST/diff guard**, **SonarQube static rules**, and **multi-iteration determinism proofs** (`N=50` by default), survives hard `SIGKILL` crashes mid-surgery via **Omega durable checkpoints**, and holds every fix safely in `READY_FOR_APPROVAL` until you explicitly run `approve` or `revert` in the morning.
+[![Live App on Zerops](https://img.shields.io/badge/Live%20App-Zerops%20Public%20Clinic-4fd18b?style=for-the-badge)](https://app-1ab4-5173.prg1.zerops.app)
+[![Connect & Scan](https://img.shields.io/badge/Try%20It-Scan%20a%20Repo-%23ff6f59?style=for-the-badge)](https://app-1ab4-5173.prg1.zerops.app/#connect)
+[![Morning Report](https://img.shields.io/badge/View-Morning%20Report-2fb5a5?style=for-the-badge)](https://app-1ab4-5173.prg1.zerops.app/#report)
+[![SonarQube Cloud](https://img.shields.io/badge/SonarCloud-Quality%20Gate%20OK-0f4a42?style=for-the-badge)](https://sonarcloud.io/project/overview?id=Sswastik60_NightShiftHackathon)
 
-## Live Web Clinic & Illustrated Street
+FlakeClinic runs unattended overnight inside your repository: it detects intermittent flaky tests (without touching deterministic product bugs), diagnoses their timing/ordering/state root causes through **Tirion** inside isolated git worktrees, gates every candidate fix with an **AST/diff guard**, **SonarQube static rules**, and **multi-iteration determinism proofs** (`N=50` default CLI, `N=20` live Zerops demo), survives hard `SIGKILL` crashes mid-surgery via **Omega durable checkpoints**, and holds every fix safely in `READY_FOR_APPROVAL` until a human approves or reverts in the morning.
 
-Run `npm install`, `npm run build` (or `npm run dev` for hot reload), and `npm start` (or `npm run worker:build` once for Docker-isolated GitHub repo scanning), then open `http://127.0.0.1:5173`.
+---
 
-- **Explore (`#street`)**: A day, golden-hour, and midnight *ligne claire* San Francisco street with time-of-day & opt-in local weather (Open-Meteo) controls. Hover or tap neighbors to inspect test clues.
-- **Connect (`#connect`)**: Connect your GitHub account (via one-click GitHub App setup for private repos & PR publishing) or enter any public GitHub repository URL, automatically detect Node/Vitest/Jest/pytest test suites, schedule an immediate or overnight shift, or launch the built-in 6-suite Sample API shift.
-- **Live Clinic (`#clinic`)**: A Pixel-Agents-inspired 5-agent clinic interior driven by live SSE events where **Chaos Scout**, **Diagnostician**, **Surgeon**, **Dual Verifier**, and **Morning Officer** walk between workstations, hand off cases across the central counter, and stream real-time logs on click.
-- **Morning Report (`#report`)**: Automatically opens when a finished shift awaits your return. Inspect root-cause diagnoses, failure traces, and unified diffs, then **Create PR / Approve & Merge** or **Discard** fixes in one click. Also supports importing local `runs/morning-report.json` files or running offline via `npm run build:offline` (`build/FlakeClinic.html`).
+## Try It Live (Zero Setup)
+
+| Destination | URL | What You Can Do |
+| --- | --- | --- |
+| **Live FlakeClinic App (Zerops)** | https://app-1ab4-5173.prg1.zerops.app | Explore the 5 autonomous agents (`#agents`), browse their live optical-glass cards, and trigger shifts. |
+| **Connect & Scan Any Repo** | https://app-1ab4-5173.prg1.zerops.app/#connect | Paste any public GitHub repository URL or run the built-in 6-suite Sample API shift inside `--network=none` Docker workers. |
+| **Morning Report Handover** | https://app-1ab4-5173.prg1.zerops.app/#report | Inspect the recorded shift handover: `1/3` flaky cured (`1/10 → 20/20`), honest quarantines, diffs, SonarQube status, and exact dollar spend (`$0.0979`). |
+| **SonarQube Cloud Dashboard** | https://sonarcloud.io/project/overview?id=Sswastik60_NightShiftHackathon | Verify the live Quality Gate (`OK` — `0` bugs, `0` vulnerabilities). |
+
+---
+
+## Visual Walkthrough for Judges
+
+### 1. Live Deployed Web App on Zerops (`https://app-1ab4-5173.prg1.zerops.app`)
+
+The live server (`src/web/server.mjs` + `web/`) runs on **Zerops** (`alpine/docker@26.1`) using Docker-outside-of-Docker to execute untrusted test suites inside ephemeral `flakeclinic-worker:1` containers (`--read-only --cap-drop=ALL --network=none --cpus=1 --memory=1g`).
+
+| Agents Stage (`#agents`) | Connect a Repository (`#connect`) |
+| :---: | :---: |
+| ![Live Zerops Agents Stage](docs/screenshots/zerops-landing.jpg) | ![Live Zerops Connect Repository](docs/screenshots/zerops-connect.jpg) |
+
+**Morning Report (`#report`)** — verified deterministic cure rate, SonarQube status, crash recovery count, exact spend, and per-suite diff review:
+
+![Live Zerops Morning Report](docs/screenshots/zerops-report.jpg)
+
+---
+
+### 2. Dusk Wave Interactive 3D Showcase (`showcase/`)
+
+A standalone **React + React Three Fiber + GSAP + Lenis** showcase (`showcase/`) explaining all 8 core modules with optical wave-glass shaders, dynamic per-module scene lighting, mouse-wheel nested scrolling inside module deep-dives, and direct links straight into the live Zerops deployment (`Open FlakeClinic ↗`, `Run a Scan ↗`, `Morning Report ↗`).
+
+| Hero Stage (`1440×900`) | Mobile (`390×844`) |
+| :---: | :---: |
+| ![Dusk Wave Showcase Hero](docs/screenshots/showcase-hero.jpg) | <img src="docs/screenshots/showcase-mobile.jpg" alt="Dusk Wave Showcase Mobile" width="260" /> |
+
+| Module Stack — Emerald (`Chaos Scout`) | Module Stack — Coral Hue Shift (`Diagnostician`) |
+| :---: | :---: |
+| ![Module Stack Emerald](docs/screenshots/showcase-stack-emerald.jpg) | ![Module Stack Coral](docs/screenshots/showcase-stack-coral.jpg) |
+
+| Module Deep-Dive (Hidden Scrollbars, Native Wheel Scroll) | Footer & Live Zerops Links |
+| :---: | :---: |
+| ![Module Detail Overlay](docs/screenshots/showcase-module-detail.jpg) | ![Showcase Footer Reflection](docs/screenshots/showcase-footer.jpg) |
+
+---
+
+## How Everything Connects
+
+| Component | Path | Connected To | Role |
+| --- | --- | --- | --- |
+| **Live Web App (Zerops)** | `src/web/server.mjs` + `web/` + `zerops.yaml` | `worker/` & `src/` | Public judge clinic at `https://app-1ab4-5173.prg1.zerops.app` (real SSE streams, GitHub repo scanning, Morning Report UI). |
+| **Isolated Worker Sandbox** | `worker/` (`flakeclinic-worker:1`) | Spawned by `src/` | Executes untrusted JS/TS/Python test suites read-only with `--network=none`, `--cap-drop=ALL`, 1 CPU, 1 GB RAM. |
+| **Core Engine & CLI** | `src/cli.mjs` + `src/` | Omega + Tirion + SonarQube | Chaos Scout, tool-disabled Diagnostician, git-worktree Surgeon, Dual Verifier (AST + SonarJS + determinism proof), Morning Officer. |
+| **3D Showcase (`Dusk Wave`)** | `showcase/` | Links to live Zerops app & GitHub | Interactive 8-module WebGL tour with direct buttons to `app-1ab4-5173.prg1.zerops.app` (`#connect`, `#report`). |
+| **Showcase Target Suites** | `showcase-target/` | Scanned by CLI & Web App | 6 realistic flake archetypes (5 curable timing/state flakes + 1 deterministic app bug quarantined honestly). |
 
 ---
 
@@ -20,78 +73,80 @@ Run `npm install`, `npm run build` (or `npm run dev` for hot reload), and `npm s
 
 ```mermaid
 flowchart TD
-  CLI["FlakeClinic CLI (src/cli.mjs)"] --> Scout["Chaos Scout (N=20 Randomized Stress Runs)"]
-  Scout -->|"0/N Deterministic"| Quarantine["Quarantine Ledger (Honest Human Escalation)"]
+  Showcase["Dusk Wave 3D Showcase (showcase/)"] -->|"Open FlakeClinic / #connect / #report"| WebApp["Live Zerops Web App (src/web/server.mjs + web/)"]
+  WebApp --> CLI["FlakeClinic Engine (src/cli.mjs)"]
+  CLI --> Scout["Chaos Scout (N=10..20 Randomized Stress Runs in Docker)"]
+  Scout -->|"0/N Deterministic"| Quarantine["Quarantine Ledger (Honest Human Escalation, $0 LLM Spend)"]
   Scout -->|"Intermittent k/N"| OmegaWF["Omega Durable Workflow (AgentWorkflowRunner + FileWorkflowRunStore)"]
-  OmegaWF -->|"Checkpoint Superstep 1"| Diag["Tirion Diagnostician (ask / fail-on-ask)"]
+  OmegaWF -->|"Checkpoint Superstep 1"| Diag["Tirion Diagnostician (Tool-Disabled, Strict JSON Schema)"]
   Diag -->|"safeToAutoFix=false / Budget Cap"| Quarantine
   Diag -->|"safeToAutoFix=true"| WT["Isolated Git Worktree Branch (main stays clean)"]
-  WT --> Surg["Omega SubagentSupervisor -> Headless Tirion Surgeon (build / jsonl)"]
+  WT --> Surg["Omega SubagentSupervisor -> Headless Tirion Surgeon"]
   Surg -->|"Checkpoint Superstep 2"| Verify["Dual Verifier"]
   Verify --> AST["AST & Diff Guard (Blocks .skip, .only, sleep(), Assertion Drops)"]
   Verify --> SonarPre["Local SonarJS Pre-Gate + SonarCloud API"]
-  Verify --> Proof["N=50 Determinism Stress Gate"]
+  Verify --> Proof["Determinism Stress Gate (20/20 Live · 50/50 CLI)"]
   AST & SonarPre & Proof -->|"Any Check Fails"| RevertWT["Auto-Revert Worktree & Quarantine"]
-  AST & SonarPre & Proof -->|"50/50 PASS & Clean"| Stage["Commit Candidate to Worktree Branch (READY_FOR_APPROVAL)"]
+  AST & SonarPre & Proof -->|"PASS & Clean"| Stage["Commit Candidate to Worktree Branch (READY_FOR_APPROVAL)"]
   Stage --> Morning["Omega MorningOfficer + Morning Report (runs/morning-report.md & .json)"]
-  Morning -->|"Human Choice"| Merge["npm run approve / npm run revert"]
+  Morning -->|"Human Choice"| Merge["Approve & Merge / Create PR / Revert"]
 ```
 
 ---
 
 ## Core Metrics & Safety Guardrails
 
-- **Primary Metric — Verified Deterministic Cure Rate (`[0, 100]%`):** Percentage of detected flaky suites (`0 < pass < N`) whose root-cause patches pass `50/50` consecutive stress runs, the AST/Diff guard, and SonarQube static checks.
+- **Primary Metric — Verified Deterministic Cure Rate (`[0, 100]%`):** Percentage of detected flaky suites (`0 < pass < N`) whose root-cause patches pass consecutive stress reruns (`50/50` CLI, `20/20` live Zerops config), the AST/Diff guard, and SonarQube static checks.
 - **Guardrail Metrics:**
-  - `0` skipped/disabled/weakened assertions (`.skip`, `.only`, `todo`, `process.exit(0)`, test `setTimeout` padding, or net assertion removals are automatically rejected and reverted).
+  - `0` skipped, disabled, or weakened assertions (`.skip`, `.only`, `todo`, `process.exit(0)`, test `setTimeout` padding, or net assertion removals are automatically rejected and reverted).
   - `0` silent writes to `main` (all fixes stay isolated on `flakeclinic/cure-*` branches until explicit `npm run approve -- <id>`).
   - **Honest Quarantine:** Deterministic `0/N` product bugs (e.g., `showcase-target/test/invoice-tax.test.mjs`) are escalated immediately at Scout with `$0` LLM spend rather than guessed over.
   - **Hard Spend Cap:** Enforces `FLAKECLINIC_MAX_SHIFT_USD` (default `$2.50`) before invoking LLM steps.
-  - **SSRF & Secret Protection:** Validates target/webhook URLs against loopback/private IP ranges and keeps credentials out of git and sandboxed Tirion child environments.
+  - **SSRF, CSRF & Secret Protection:** Validates target/webhook URLs against loopback/private IP ranges, protects sessions with HttpOnly cookies, and keeps credentials out of git and sandboxed worker/inference environments.
 
 ---
 
 ## Live Verification Snapshot
 
-- **SonarQube Cloud Project:** [`Sswastik60_NightShiftHackathon`](https://sonarcloud.io/project/overview?id=Sswastik60_NightShiftHackathon)
-- **Automated Test Suite (`node --test`):** Run `npm run test:coverage` to inspect pass counts and per-file LCOV line/function coverage (`coverage/lcov.info`).
-- **Real Crash-Recovery Proof (`pull-plug-demo`):** Verified live `SIGKILL` mid-`apply_surgery`, automatic recovery via Omega `AgentWorkflowRunner.resume` skipping completed `[input, diagnose_draft]` steps, reusing the worktree, curing `test/event-buffer.test.mjs` (`4/20` -> `20/20 deterministic`), and staging cleanly for `approve`/`revert`.
+- **Live Zerops Deployment:** https://app-1ab4-5173.prg1.zerops.app (HTTP `200 OK`, `CLINIC_PUBLIC_MODE=1`, Docker worker image built in `prepareCommands`).
+- **SonarQube Cloud Project:** [`Sswastik60_NightShiftHackathon`](https://sonarcloud.io/project/overview?id=Sswastik60_NightShiftHackathon) — Quality Gate `OK`, `0` bugs, `0` vulnerabilities.
+- **Automated Test Suite (`node --test`):** Run `npm test` or `npm run test:coverage` to verify unit, guardrail, web-server, and crash-recovery tests with LCOV coverage (`coverage/lcov.info`).
+- **Real Crash-Recovery Proof (`pull-plug-demo`):** Verified live `SIGKILL` mid-`apply_surgery`, automatic recovery via Omega `AgentWorkflowRunner.resume` skipping completed `[input, diagnose_draft]` steps, reusing the worktree, curing `test/event-buffer.test.mjs` (`4/20` → `20/20 deterministic`), and staging cleanly for `approve`/`revert`.
 
 ---
 
-## Prerequisites & Setup
+## Judge Quickstart
 
-- **Node.js:** `>= 22.18.0` (verified on `v24.22.3`)
-- **Git:** `>= 2.30`
-- **Tirion CLI:** `v0.5.0.983+` (`tirion` on `PATH` or default install path) configured with your Google Gemini provider profile (`gemini-3.1-flash-lite`, fallback `gemini-3.5-flash-lite`)
-- **Future AGI Omega:** `@future-agi/omega-core`, `@future-agi/omega-sdk`, `@future-agi/omega-memory` (installed via `npm install`)
-- **SonarQube Cloud Token:** Optional read token stored in `.env` (see [.env.example](.env.example))
-
+### 1. Run the Core FlakeClinic Web App Locally
 ```bash
 git clone https://github.com/Sswastik60/NightShiftHackathon.git
 cd NightShiftHackathon
 npm install
-cp .env.example .env
-# Edit .env to set SONAR_TOKEN / provider keys if running live scans & MorningOfficer LLM briefs
+cp .env.example .env      # optional: add SONAR_TOKEN / provider keys
+npm run worker:build      # build flakeclinic-worker:1 sandbox image (requires Docker)
+npm run build
+npm start                 # http://127.0.0.1:5173
 ```
 
----
-
-## Judge Quickstart & Commands
-
-### 1. Run Automated Unit, Guardrail & Crash-Recovery Tests + LCOV Coverage
+### 2. Run the Dusk Wave 3D Showcase (`showcase/`)
 ```bash
+cd showcase
+npm install
+npm run dev               # http://127.0.0.1:5180  (append ?debug for live shader/lighting GUI)
+npm run build             # Type-check + production bundle in showcase/dist/
+```
+
+### 3. Run Tests, Coverage & Crash-Recovery Demo
+```bash
+# Unit, guardrail, web-server & recovery tests
 npm test
 npm run test:coverage
-```
 
-### 2. Run the Live "Pull-the-Plug" `SIGKILL` Demo
-Launches a live headless shift on `showcase-target` (`event-buffer`), injects a mid-surgery stall, kills the child process with `SIGKILL` once Omega checkpoints to disk, automatically runs `resume`, skips already-completed steps, verifies `20/20` determinism, and renders the Morning Report:
-```bash
+# Live "Pull-the-Plug" SIGKILL mid-surgery recovery demo
 npm run pull-plug-demo -- --filter event-buffer --runs 10 --proof 20
 ```
 
-### 3. Run FlakeClinic & Inspect / Approve / Revert Staged Cures
+### 4. CLI Shift, Resume, Report, Approve / Revert & Sonar Status
 ```bash
 # Single sweep over showcase-target (or pass --target <path-to-repo> --hours 6.2)
 npm run shift -- --fresh --runs 20 --proof 50
@@ -115,12 +170,12 @@ npm run sonar-status
 ## Showcase Target Suites (`showcase-target/`)
 
 `showcase-target/` provides 6 self-contained test suites representing real production flake archetypes:
-- `test/batch-order.test.mjs` — Unsorted/async arrival order nondeterminism (`FLAKY` -> curable)
-- `test/cache-store.test.mjs` — Shared mutable cache / TTL race (`FLAKY` -> curable)
-- `test/event-buffer.test.mjs` — Fire-and-forget async flush timing race (`FLAKY` -> curable)
-- `test/port-probe.test.mjs` — Ephemeral port binding race (`FLAKY` -> curable)
-- `test/token-bucket.test.mjs` — Clock-tick refill race (`FLAKY` -> curable)
-- `test/invoice-tax.test.mjs` — True deterministic calculation mismatch (`DETERMINISTIC_FAIL` -> quarantined honestly with `$0` LLM spend)
+- `test/batch-order.test.mjs` — Unsorted/async arrival order nondeterminism (`FLAKY` → curable)
+- `test/cache-store.test.mjs` — Shared mutable cache / TTL race (`FLAKY` → curable)
+- `test/event-buffer.test.mjs` — Fire-and-forget async flush timing race (`FLAKY` → curable)
+- `test/port-probe.test.mjs` — Ephemeral port binding race (`FLAKY` → curable)
+- `test/token-bucket.test.mjs` — Clock-tick refill race (`FLAKY` → curable)
+- `test/invoice-tax.test.mjs` — True deterministic calculation mismatch (`DETERMINISTIC_FAIL` → quarantined honestly with `$0` LLM spend)
 
 ---
 
@@ -128,7 +183,8 @@ npm run sonar-status
 
 - **SonarQube Cloud Free Plan Branch Behavior:** SonarCloud Free analyzes the default `main` branch after pushes rather than ephemeral feature branches. FlakeClinic addresses this cleanly with `runLocalSonarPreGate` inside candidate worktrees before commit and `fetchSonarCloudSnapshot` against `main` after merges.
 - **Provider Free-Tier Rate Limits:** Back-to-back multi-turn agent loops can trigger free-tier per-minute token caps (`250K TPM` on `gemini-3.1-flash-lite`). `TirionSupervisorAdapter` detects rate-limit refusals (`429` / `Quota exceeded`) and automatically falls back to configured secondary models (`gemini-3.5-flash-lite`).
-- **Report scope** — The street can represent up to 14 distinct suites. The report lists every clean, quarantined, staged and merged suite in the file. The local SonarJS check applies to a candidate patch. The SonarQube Cloud status describes the main branch at report time.
+- **Report Scope:** The local SonarJS check applies to each candidate patch; the SonarQube Cloud status describes `main` at report time.
+- **Hosted Live Demo Proofs:** The live Zerops instance defaults to `FLAKECLINIC_HUNT_RUNS=12` and `FLAKECLINIC_PROOF_RUNS=20` for responsive judge runs; the CLI defaults to `--proof 50`.
 
 ---
 
@@ -136,5 +192,5 @@ npm run sonar-status
 
 - **Tirion (`v0.5.0.983`):** Core autonomous diagnosis & patch runtime executed by FlakeClinic workers via Omega `CommandSubagentRunner` + `SubagentSupervisor`.
 - **Future AGI Omega (`@future-agi/omega-core`, `omega-sdk`, `omega-memory`):** Durable checkpoint workflow engine (`AgentWorkflowRunner`, `FileWorkflowRunStore`), sandboxed subagent supervisor, and `MorningOfficer` handover agent.
-- **Antigravity:** Coding assistant used alongside the developer to scaffold architecture, unit tests, and verification scripts.
-- **OpenAI Codex** helped implement and test the illustrated street and report reader. OpenAI’s built-in image generator produced the [street illustrations](web/ARTWORK.md).
+- **Antigravity:** Coding assistant used alongside the developer to build the Dusk Wave 3D showcase, architecture, unit tests, visual polish, and verification scripts.
+- **OpenAI Codex:** Helped implement and test the earlier street/report reader and web workflows.

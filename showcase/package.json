@@ -1,0 +1,35 @@
+{
+  "name": "flakeclinic-v2",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "FlakeClinic v2.0 — Cinematic WebGL & interactive experience for autonomous overnight flaky-test repair on Omega, Tirion, and SonarQube.",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5180",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 5180"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter-tight": "^5.2.8",
+    "@fontsource-variable/jetbrains-mono": "^5.2.8",
+    "@react-three/drei": "^10.7.7",
+    "@react-three/fiber": "^9.4.2",
+    "@react-three/postprocessing": "^3.0.4",
+    "gsap": "^3.14.2",
+    "lenis": "^1.3.17",
+    "lil-gui": "^0.21.0",
+    "postprocessing": "^6.38.0",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
+    "three": "^0.181.2",
+    "zustand": "^5.0.9"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "@types/three": "^0.181.0",
+    "@vitejs/plugin-react": "^5.1.2",
+    "typescript": "^5.9.3",
+    "vite": "^7.2.6"
+  }
+}

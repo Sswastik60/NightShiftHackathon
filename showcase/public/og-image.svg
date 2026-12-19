@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <radialGradient id="og-teal" cx="76%" cy="44%" r="48%">
+      <stop offset="0%" stop-color="#0f4a42" stop-opacity="0.72"/>
+      <stop offset="55%" stop-color="#07201c" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#030807" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="og-coral" cx="82%" cy="88%" r="42%">
+      <stop offset="0%" stop-color="#ff6f59" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#030807" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="og-rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4fd18b" stop-opacity="0.9"/>
+      <stop offset="55%" stop-color="#F4F7F5" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#ff6f59"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#030807"/>
+  <rect width="1200" height="630" fill="url(#og-teal)"/>
+  <rect width="1200" height="630" fill="url(#og-coral)"/>
+  <rect x="64" y="64" width="1072" height="502" rx="24" stroke="#F4F7F5" stroke-opacity="0.12" stroke-width="1.5" fill="none"/>
+  <g transform="translate(870 315)">
+    <path d="M0 -132L114 -66V66L0 132L-114 66V-66L0 -132Z" fill="#0f4a42" fill-opacity="0.24" stroke="url(#og-rim)" stroke-width="4"/>
+    <path d="M114 -66V66L0 132" stroke="#ff6f59" stroke-width="4" stroke-linecap="round"/>
+    <path d="M0 -68V68M-68 0H68" stroke="#F4F7F5" stroke-width="18" stroke-linecap="round"/>
+    <path d="M0 -68V68M-68 0H68" stroke="#4fd18b" stroke-opacity="0.28" stroke-width="24" stroke-linecap="round"/>
+  </g>
+  <text x="112" y="318" fill="#F4F7F5" font-family="Inter Tight, system-ui, sans-serif" font-weight="500" font-size="96" letter-spacing="-3">FlakeClinic</text>
+  <text x="116" y="378" fill="#F4F7F5" fill-opacity="0.56" font-family="JetBrains Mono, monospace" font-size="22" letter-spacing="3">AUTONOMOUS OVERNIGHT RELIABILITY LAB</text>
+</svg>
