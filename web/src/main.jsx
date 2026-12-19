@@ -362,7 +362,15 @@ function App() {
       method: "POST",
       body: JSON.stringify({})
     });
-    await reloadState();
+    // Wait briefly until the server finishes unwinding/cancelling the active worker
+    for (let i = 0; i < 10; i++) {
+      const data = await reloadState();
+      const stillActive = data?.shifts?.some(
+        s => s.id === id && ["scheduled", "queued", "running"].includes(s.status)
+      );
+      if (!stillActive) break;
+      await new Promise(r => setTimeout(r, 400));
+    }
   }
 
   async function handleStartSample() {
@@ -460,6 +468,7 @@ function App() {
             apiFetch={apiFetch}
             onReloadState={reloadState}
             onShiftCreated={handleShiftCreated}
+            onCancelShift={handleCancelShift}
             onOpenAgents={() => { location.hash = "#agents"; }}
             onOpenReport={() => { location.hash = "#report"; }}
           />

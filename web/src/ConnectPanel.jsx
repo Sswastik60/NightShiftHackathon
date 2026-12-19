@@ -28,6 +28,7 @@ export function ConnectPanel({
   apiFetch,
   onReloadState,
   onShiftCreated,
+  onCancelShift,
   onOpenAgents,
   onOpenReport
 }) {
@@ -223,6 +224,22 @@ export function ConnectPanel({
       await onShiftCreated(job);
     } catch (err) {
       setError(err.message);
+      if (/already have a shift/i.test(err.message)) {
+        await onReloadState?.();
+      }
+    } finally {
+      setBusy("");
+    }
+  }
+
+  async function cancelActive() {
+    if (!activeShift || !onCancelShift) return;
+    setError("");
+    setBusy("Ending shift…");
+    try {
+      await onCancelShift(activeShift.id);
+    } catch (err) {
+      setError(err.message);
     } finally {
       setBusy("");
     }
@@ -262,7 +279,7 @@ export function ConnectPanel({
           </div>
         ) : (
           <span className="status-pill" data-tone="slate">
-            {offline ? "Offline preview" : "Local clinic ready"}
+            {offline ? "Offline preview" : state?.publicMode && !state?.local ? "Public clinic ready" : "Local clinic ready"}
           </span>
         )}
       </div>
@@ -305,9 +322,19 @@ export function ConnectPanel({
                 <strong>Shift currently {activeShift.status}</strong>
                 <p>{activeShift.repo} ({activeShift.branch}) · {activeShift.totalFiles} suites</p>
               </div>
-              <button type="button" className="glass-btn is-solid" onClick={onOpenAgents}>
-                Watch Live Agents <Icon name="right" size={14} />
-              </button>
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  className="glass-btn is-danger"
+                  disabled={Boolean(busy)}
+                  onClick={cancelActive}
+                >
+                  {busy === "Ending shift…" ? "Ending shift…" : "End shift"}
+                </button>
+                <button type="button" className="glass-btn is-solid" onClick={onOpenAgents}>
+                  Watch Live Agents <Icon name="right" size={14} />
+                </button>
+              </div>
             </div>
           )}
         </div>
@@ -621,7 +648,21 @@ export function ConnectPanel({
         </section>
       )}
 
-      {error && <p className="alert-error" role="alert">{error}</p>}
+      {error && (
+        <div className="alert-error flex flex-wrap items-center justify-between gap-3" role="alert">
+          <span>{error}</span>
+          {activeShift && /already have a shift/i.test(error) && (
+            <button
+              type="button"
+              className="glass-btn is-danger"
+              disabled={Boolean(busy)}
+              onClick={cancelActive}
+            >
+              {busy === "Ending shift…" ? "Ending shift…" : "End active shift"}
+            </button>
+          )}
+        </div>
+      )}
     </motion.main>
   );
 }
