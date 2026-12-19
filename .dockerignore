@@ -13,6 +13,7 @@ tmp
 coverage
 build
 web/dist
-showcase
+showcase/node_modules
+showcase/dist
 docs
 *.log

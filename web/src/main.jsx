@@ -81,6 +81,11 @@ function TopShell({ view, activeShift, latestDone, offline, replaying }) {
       </a>
 
       <nav className="pill-nav" aria-label="Primary navigation">
+        {!offline && (
+          <a href="/?from=app" className="pill-tab pill-home" title="Back to landing page" aria-label="Back to landing page">
+            <span className="pill-label">←<span className="pill-home-text"> Home</span></span>
+          </a>
+        )}
         {tabs.map(tab => {
           const current = navView === tab.id;
           return (

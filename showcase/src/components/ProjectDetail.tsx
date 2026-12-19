@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { CLINIC_MODULES } from "../content/clinic";
 import { audio } from "../lib/audio";
+import { navigateToClinic } from "../lib/handoff";
 import { pushRouteUrl } from "../lib/router";
 import { useSceneStore } from "../store/useSceneStore";
 
@@ -116,17 +117,21 @@ export function ProjectDetail({ onBackToStack }: ProjectDetailProps) {
               ))}
             </ul>
             <div className="project-links">
-              {mod.links.map((link, linkIdx) => (
-                <a
-                  key={link.href + link.label}
-                  href={link.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className={linkIdx === 0 ? "btn-prism" : "btn-ghost"}
-                >
-                  {link.label} ↗
-                </a>
-              ))}
+              {mod.links.map((link, linkIdx) => {
+                const isInternal = link.href.startsWith("/app");
+                return (
+                  <a
+                    key={link.href + link.label}
+                    href={link.href}
+                    target={isInternal ? undefined : "_blank"}
+                    rel={isInternal ? undefined : "noreferrer"}
+                    onClick={isInternal ? (e) => navigateToClinic(link.href, e) : undefined}
+                    className={linkIdx === 0 ? "btn-prism" : "btn-ghost"}
+                  >
+                    {link.label} {isInternal ? "→" : "↗"}
+                  </a>
+                );
+              })}
             </div>
           </div>
 

@@ -10,6 +10,7 @@ zerops:
         - src
         - web
         - worker
+        - showcase
         - showcase-target
       addToRunPrepare:
         - Dockerfile
@@ -20,6 +21,7 @@ zerops:
         - src
         - web
         - worker
+        - showcase
         - showcase-target
     run:
       base: alpine/docker@26.1

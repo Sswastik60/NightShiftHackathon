@@ -3,37 +3,40 @@
 > **Autonomous Overnight Flaky-Test Triage, Worktree Cure, and Human-Gated Verification Engine**  
 > Built for the **WeMakeDevs Night Shift Hackathon** using **Tirion**, **Future AGI Omega**, **SonarQube Cloud**, and **Docker on Zerops**.
 
-[![Live App on Zerops](https://img.shields.io/badge/Live%20App-Zerops%20Public%20Clinic-4fd18b?style=for-the-badge)](https://app-1ab4-5173.prg1.zerops.app)
-[![Connect & Scan](https://img.shields.io/badge/Try%20It-Scan%20a%20Repo-%23ff6f59?style=for-the-badge)](https://app-1ab4-5173.prg1.zerops.app/#connect)
-[![Morning Report](https://img.shields.io/badge/View-Morning%20Report-2fb5a5?style=for-the-badge)](https://app-1ab4-5173.prg1.zerops.app/#report)
+[![Live App on Zerops](https://img.shields.io/badge/Live%20Flow-Start%20at%20Landing%20Page-4fd18b?style=for-the-badge)](https://app-1ab4-5173.prg1.zerops.app)
+[![Open FlakeClinic](https://img.shields.io/badge/Try%20It-Scan%20a%20Repo-%23ff6f59?style=for-the-badge)](https://app-1ab4-5173.prg1.zerops.app/app/#connect)
+[![Morning Report](https://img.shields.io/badge/View-Morning%20Report-2fb5a5?style=for-the-badge)](https://app-1ab4-5173.prg1.zerops.app/app/#report)
 [![SonarQube Cloud](https://img.shields.io/badge/SonarCloud-Quality%20Gate%20OK-0f4a42?style=for-the-badge)](https://sonarcloud.io/project/overview?id=Sswastik60_NightShiftHackathon)
 
 FlakeClinic runs unattended overnight inside your repository: it detects intermittent flaky tests (without touching deterministic product bugs), diagnoses their timing/ordering/state root causes through **Tirion** inside isolated git worktrees, gates every candidate fix with an **AST/diff guard**, **SonarQube static rules**, and **multi-iteration determinism proofs** (`N=50` default CLI, `N=20` live Zerops demo), survives hard `SIGKILL` crashes mid-surgery via **Omega durable checkpoints**, and holds every fix safely in `READY_FOR_APPROVAL` until a human approves or reverts in the morning.
 
 ---
 
-## Try It Live (Zero Setup)
+## Try It Live (Single Unified Flow, Zero Setup)
 
-| Destination | URL | What You Can Do |
+| Step | URL | What You Can Do |
 | --- | --- | --- |
-| **Live FlakeClinic App (Zerops)** | https://app-1ab4-5173.prg1.zerops.app | Explore the 5 autonomous agents (`#agents`), browse their live optical-glass cards, and trigger shifts. |
-| **Connect & Scan Any Repo** | https://app-1ab4-5173.prg1.zerops.app/#connect | Paste any public GitHub repository URL or run the built-in 6-suite Sample API shift inside `--network=none` Docker workers. |
-| **Morning Report Handover** | https://app-1ab4-5173.prg1.zerops.app/#report | Inspect the recorded shift handover: `1/3` flaky cured (`1/10 → 20/20`), honest quarantines, diffs, SonarQube status, and exact dollar spend (`$0.0979`). |
+| **1. Landing Page & 8-Module Showcase** | https://app-1ab4-5173.prg1.zerops.app/ | Start on the **Dusk Wave** WebGL landing page, explore all 8 architecture modules, and click **Open FlakeClinic →** for a smooth same-origin transition into the live app. |
+| **2. Live FlakeClinic App** | https://app-1ab4-5173.prg1.zerops.app/app/ | Explore the 5 autonomous agents (`#agents`), trigger shifts, and click **← Home** anytime to glide straight back to `/`. |
+| **3. Connect & Scan Any Repo** | https://app-1ab4-5173.prg1.zerops.app/app/#connect | Paste any public GitHub repository URL or run the built-in 6-suite Sample API shift inside `--network=none` Docker workers. |
+| **4. Morning Report Handover** | https://app-1ab4-5173.prg1.zerops.app/app/#report | Inspect the recorded shift handover: `1/3` flaky cured (`1/10 → 20/20`), honest quarantines, diffs, SonarQube status, and exact dollar spend (`$0.0979`). |
 | **SonarQube Cloud Dashboard** | https://sonarcloud.io/project/overview?id=Sswastik60_NightShiftHackathon | Verify the live Quality Gate (`OK` — `0` bugs, `0` vulnerabilities). |
+
+*(Legacy links like `/#connect` and `/#report` redirect automatically to `/app/#connect` and `/app/#report`.)*
 
 ---
 
 ## Visual Walkthrough for Judges
 
-### 1. Live Deployed Web App on Zerops (`https://app-1ab4-5173.prg1.zerops.app`)
+### 1. Unified Landing Page → Live App on Zerops (`https://app-1ab4-5173.prg1.zerops.app`)
 
-The live server (`src/web/server.mjs` + `web/`) runs on **Zerops** (`alpine/docker@26.1`) using Docker-outside-of-Docker to execute untrusted test suites inside ephemeral `flakeclinic-worker:1` containers (`--read-only --cap-drop=ALL --network=none --cpus=1 --memory=1g`).
+One server (`src/web/server.mjs`) serves the **Dusk Wave** landing page & 8-module showcase at **`/`** (built from `showcase/`) and mounts the live **FlakeClinic** app at **`/app/`** (built from `web/`), running on **Zerops** (`alpine/docker@26.1`) using Docker-outside-of-Docker to execute untrusted test suites inside ephemeral `flakeclinic-worker:1` containers (`--read-only --cap-drop=ALL --network=none --cpus=1 --memory=1g`).
 
-| Agents Stage (`#agents`) | Connect a Repository (`#connect`) |
+| Agents Stage (`/app/#agents`) | Connect a Repository (`/app/#connect`) |
 | :---: | :---: |
 | ![Live Zerops Agents Stage](docs/screenshots/zerops-landing.jpg) | ![Live Zerops Connect Repository](docs/screenshots/zerops-connect.jpg) |
 
-**Morning Report (`#report`)** — verified deterministic cure rate, SonarQube status, crash recovery count, exact spend, and per-suite diff review:
+**Morning Report (`/app/#report`)** — verified deterministic cure rate, SonarQube status, crash recovery count, exact spend, and per-suite diff review:
 
 ![Live Zerops Morning Report](docs/screenshots/zerops-report.jpg)
 

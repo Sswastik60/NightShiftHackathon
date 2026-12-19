@@ -16,6 +16,8 @@
     "worker:build": "docker build -t flakeclinic-worker:1 worker",
     "test:worker": "node --test test/integration/worker.test.mjs",
     "build": "vite build web",
+    "build:showcase": "npm --prefix showcase run build",
+    "build:all": "npm run build && npm --prefix showcase ci --no-audit --no-fund && npm --prefix showcase run build",
     "build:offline": "npm run build && node web/standalone.mjs",
     "preview": "node src/web/server.mjs",
     "test": "node --test test/*.test.mjs",

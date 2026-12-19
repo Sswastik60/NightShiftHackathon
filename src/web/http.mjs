@@ -7,18 +7,44 @@ import { summary } from "./clinic.mjs";
 
 const mime = {
   ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".webp": "image/webp",
-  ".svg": "image/svg+xml", ".woff2": "font/woff2", ".txt": "text/plain", ".woff": "font/woff"
+  ".svg": "image/svg+xml", ".woff2": "font/woff2", ".txt": "text/plain", ".woff": "font/woff",
+  ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".json": "application/json",
+  ".xml": "application/xml"
 };
 
-function staticFile(path, res) {
-  const file = path === "/" ? "index.html" : path.slice(1);
+function serveFile(res, rootDir, file) {
   const type = mime[extname(file)];
-  requireThat(type && /^(?:assets\/)?[\w.-]+$/.test(file), "Page not found.", 404);
-  const target = inside(join(REPO_ROOT, "web/dist"), file);
+  requireThat(type && /^(?:(?:assets|fonts)\/)?[\w.-]+$/.test(file), "Page not found.", 404);
+  const target = inside(rootDir, file);
   requireThat(existsSync(target) && statSync(target).isFile(), "The site has not been built. Run npm run build.", 404);
   res.setHeader("Content-Type", type);
-  res.setHeader("Cache-Control", file.startsWith("assets/") ? "public, max-age=31536000, immutable" : "no-cache");
+  const immutable = file.startsWith("assets/") || file.startsWith("fonts/");
+  res.setHeader("Cache-Control", immutable ? "public, max-age=31536000, immutable" : "no-cache");
   createReadStream(target).on("error", () => res.destroy()).pipe(res);
+}
+
+function staticFile(path, res) {
+  const clinicDist = join(REPO_ROOT, "web/dist");
+  const showcaseDist = join(REPO_ROOT, "showcase/dist");
+  const hasShowcase = existsSync(join(showcaseDist, "index.html"));
+
+  // Live FlakeClinic app mounted cleanly at /app/
+  if (path.startsWith("/app/")) {
+    const file = path.slice("/app/".length) || "index.html";
+    return serveFile(res, clinicDist, file);
+  }
+
+  // Dusk Wave landing page & 8-module showcase at /
+  if (hasShowcase) {
+    if (path === "/" || path === "/works" || /^\/works\/[a-z0-9-]+$/.test(path)) {
+      return serveFile(res, showcaseDist, "index.html");
+    }
+    return serveFile(res, showcaseDist, path.slice(1));
+  }
+
+  // Graceful fallback to clinic app if showcase/dist is not built
+  const file = path === "/" ? "index.html" : path.slice(1);
+  return serveFile(res, clinicDist, file);
 }
 
 async function jsonBody(req) {
@@ -83,7 +109,7 @@ export function createHandler({ origin, local, publicMode = false, auth, github,
       res.setHeader("X-Frame-Options", "DENY");
       res.setHeader("Permissions-Policy", "geolocation=(self), microphone=(), camera=()");
       if (!vite) res.setHeader("Content-Security-Policy",
-        "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; " +
+        "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; " +
         "connect-src 'self' https://api.open-meteo.com; form-action 'self' https://github.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'");
       if (local && req.method === "GET" && req.headers.host === "localhost:" + base.port && base.hostname === "127.0.0.1") {
         return redirect(origin + path + url.search);
@@ -91,6 +117,14 @@ export function createHandler({ origin, local, publicMode = false, auth, github,
       requireThat(req.headers.host === base.host && url.origin === origin, "Unknown clinic host.", 403);
       if (!path.startsWith("/api/") && !isAuth) {
         requireThat(["GET", "HEAD"].includes(req.method), "Method not allowed.", 405);
+        if (path === "/app") return redirect("/app/" + url.search);
+        if (vite && path.startsWith("/app/")) {
+          req.url = req.url.slice("/app".length) || "/";
+          return vite.middlewares(req, res);
+        }
+        if (vite && existsSync(join(REPO_ROOT, "showcase/dist/index.html"))) {
+          return staticFile(path, res);
+        }
         if (vite) return vite.middlewares(req, res);
         return staticFile(path, res);
       }
@@ -168,7 +202,7 @@ export function createHandler({ origin, local, publicMode = false, auth, github,
     } catch (err) {
       if (res.headersSent) return res.destroy();
       if (!(err instanceof ClinicError)) console.error("Request error", scrub(err.message));
-      if (isAuth) return redirect("/?error=" + encodeURIComponent(safeError(err)) + "#connect");
+      if (isAuth) return redirect("/app/?error=" + encodeURIComponent(safeError(err)) + "#connect");
       json({ error: safeError(err) }, err instanceof ClinicError ? err.status : 500);
     }
   };

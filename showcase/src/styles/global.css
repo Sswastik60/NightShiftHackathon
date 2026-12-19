@@ -1249,3 +1249,36 @@ a {
     animation: none;
   }
 }
+
+/* Smooth single-origin handoff veil (Landing / -> Clinic /app/) */
+.fc-handoff-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  opacity: 0;
+  pointer-events: all;
+  transition: opacity 0.28s var(--ease-expo);
+}
+.fc-handoff-veil.is-active {
+  opacity: 1;
+}
+.fc-handoff-track {
+  width: min(320px, 68vw);
+  height: 1px;
+  background: var(--line);
+  overflow: hidden;
+}
+.fc-handoff-line {
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--teal-bright), var(--emerald), var(--coral-soft));
+  transition: transform 0.34s var(--ease-expo);
+}
+.fc-handoff-veil.is-active .fc-handoff-line {
+  transform: scaleX(1);
+}

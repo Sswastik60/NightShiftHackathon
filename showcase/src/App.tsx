@@ -2,6 +2,7 @@ import { Component, useCallback, useEffect, useRef, type ReactNode } from "react
 import gsap from "gsap";
 import { STUDIO } from "./content/clinic";
 import { audio } from "./lib/audio";
+import { navigateToClinic } from "./lib/handoff";
 import { parsePathname, pushRouteUrl } from "./lib/router";
 import { useSceneStore } from "./store/useSceneStore";
 import { useLenisGsap } from "./hooks/useLenisGsap";
@@ -173,11 +174,10 @@ export function App() {
             </button>
             <a
               href={STUDIO.liveAppUrl}
-              target="_blank"
-              rel="noreferrer"
               className="btn-ghost"
+              onClick={(e) => navigateToClinic(STUDIO.liveAppUrl, e)}
             >
-              Open FlakeClinic ↗
+              Open FlakeClinic →
             </a>
           </div>
         </div>

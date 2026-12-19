@@ -26,7 +26,7 @@ export const STUDIO = {
   tagline: "Autonomous Overnight Test Reliability",
   description:
     "An autonomous five-agent repair clinic that stress-hunts flaky tests inside isolated Linux containers, cures root races in git worktrees, proves determinism, and delivers a candid Morning Report.",
-  liveAppUrl: "https://app-1ab4-5173.prg1.zerops.app",
+  liveAppUrl: "/app/",
   githubUrl: "https://github.com/Sswastik60/NightShiftHackathon",
   ticker: [
     { date: "DEC 19", text: "FlakeClinic v2.0 interactive showcase online" },
@@ -66,7 +66,7 @@ export const CLINIC_MODULES: ClinicModule[] = [
     ],
     videoLabel: "Live Docker Stress Sweep Capture (placeholder — swap via src/content/clinic.ts)",
     links: [
-      { label: "Run a live scan on FlakeClinic", href: "https://app-1ab4-5173.prg1.zerops.app/#connect" },
+      { label: "Run a live scan on FlakeClinic", href: "/app/#connect" },
       { label: "View chaos-scout.mjs on GitHub", href: "https://github.com/Sswastik60/NightShiftHackathon" }
     ]
   },
@@ -127,7 +127,7 @@ export const CLINIC_MODULES: ClinicModule[] = [
     ],
     videoLabel: "Git Worktree Surgery Recording (placeholder)",
     links: [
-      { label: "Open live Morning Report", href: "https://app-1ab4-5173.prg1.zerops.app/#report" },
+      { label: "Open live Morning Report", href: "/app/#report" },
       { label: "Inspect source on GitHub", href: "https://github.com/Sswastik60/NightShiftHackathon" }
     ]
   },
@@ -159,7 +159,7 @@ export const CLINIC_MODULES: ClinicModule[] = [
     ],
     videoLabel: "AST Gate & 50x Proof Dial (placeholder)",
     links: [
-      { label: "Run a proof shift", href: "https://app-1ab4-5173.prg1.zerops.app/#connect" },
+      { label: "Run a proof shift", href: "/app/#connect" },
       { label: "Inspect source on GitHub", href: "https://github.com/Sswastik60/NightShiftHackathon" }
     ]
   },
@@ -191,7 +191,7 @@ export const CLINIC_MODULES: ClinicModule[] = [
     ],
     videoLabel: "Morning Report Handover Walkthrough (placeholder)",
     links: [
-      { label: "Open live Morning Report", href: "https://app-1ab4-5173.prg1.zerops.app/#report" },
+      { label: "Open live Morning Report", href: "/app/#report" },
       { label: "Inspect source on GitHub", href: "https://github.com/Sswastik60/NightShiftHackathon" }
     ]
   },
@@ -281,7 +281,7 @@ export const CLINIC_MODULES: ClinicModule[] = [
     ],
     videoLabel: "Isolated Docker Sandbox Scan (placeholder)",
     links: [
-      { label: "Open live FlakeClinic", href: "https://app-1ab4-5173.prg1.zerops.app/#connect" },
+      { label: "Open live FlakeClinic", href: "/app/#connect" },
       { label: "Inspect source on GitHub", href: "https://github.com/Sswastik60/NightShiftHackathon" }
     ]
   }

@@ -1,4 +1,5 @@
 import { CLINIC_MODULES, STUDIO } from "../content/clinic";
+import { navigateToClinic } from "../lib/handoff";
 
 export function WebGLFallback() {
   return (
@@ -13,8 +14,12 @@ export function WebGLFallback() {
         {STUDIO.description} Your browser reported WebGL unavailable, so the interactive 3D showcase fell back gracefully to accessible HTML.
       </p>
       <div style={{ display: "flex", gap: "12px", flexWrap: "wrap", marginTop: "24px" }}>
-        <a href={STUDIO.liveAppUrl} className="btn-prism" target="_blank" rel="noreferrer">
-          Open FlakeClinic ↗
+        <a
+          href={STUDIO.liveAppUrl}
+          className="btn-prism"
+          onClick={(e) => navigateToClinic(STUDIO.liveAppUrl, e)}
+        >
+          Open FlakeClinic →
         </a>
         <a href={STUDIO.githubUrl} className="btn-ghost" target="_blank" rel="noreferrer">
           View GitHub Repository ↗

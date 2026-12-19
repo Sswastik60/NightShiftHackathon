@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { STUDIO } from "../content/clinic";
 import { audio } from "../lib/audio";
+import { navigateToClinic } from "../lib/handoff";
 import { pushRouteUrl } from "../lib/router";
 import { useSceneStore, type QualityTier } from "../store/useSceneStore";
 
@@ -86,11 +87,10 @@ export function HudOverlay({ onScrollTo }: HudOverlayProps) {
           </a>
           <a
             href={STUDIO.liveAppUrl}
-            target="_blank"
-            rel="noreferrer"
             className="hud-nav-btn hud-nav-live"
+            onClick={(e) => navigateToClinic(STUDIO.liveAppUrl, e)}
           >
-            Open FlakeClinic ↗
+            Open FlakeClinic →
           </a>
         </nav>
       </header>

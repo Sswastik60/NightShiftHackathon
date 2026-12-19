@@ -13,9 +13,11 @@ COPY --from=dockercli /usr/local/bin/docker /usr/local/bin/docker
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
+COPY showcase/package.json showcase/package-lock.json ./showcase/
+RUN npm --prefix showcase ci --no-audit --no-fund
 
 COPY . .
-RUN npm run build
+RUN npm run build && npm --prefix showcase run build
 
 ENV NODE_ENV=production \
     PORT=5173 \

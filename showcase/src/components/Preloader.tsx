@@ -9,19 +9,41 @@ interface PreloaderProps {
   onComplete: () => void;
 }
 
+function shouldSkipIntro(): boolean {
+  if (typeof window === "undefined") return false;
+  if (new URLSearchParams(window.location.search).get("from") === "app") return true;
+  try {
+    return sessionStorage.getItem("fc_seen_intro") === "1";
+  } catch {
+    return false;
+  }
+}
+
 export function Preloader({ onComplete }: PreloaderProps) {
   const { progress } = useProgress();
+  const skipNow = useRef(shouldSkipIntro());
   const [displayPct, setDisplayPct] = useState(0);
   const [ready, setReady] = useState(false);
   const [exiting, setExiting] = useState(false);
-  const [removed, setRemoved] = useState(false);
+  const [removed, setRemoved] = useState(() => skipNow.current);
   const reducedMotion = useSceneStore((s) => s.reducedMotion);
   const setSoundEnabled = useSceneStore((s) => s.setSoundEnabled);
   const startRef = useRef(Date.now());
   const finishedRef = useRef(false);
 
+  // Skip preloader immediately when returning from /app/ or after first view in session
+  useEffect(() => {
+    if (!skipNow.current || finishedRef.current) return;
+    finishedRef.current = true;
+    onComplete();
+    if (window.location.search.includes("from=app")) {
+      window.history.replaceState({}, "", window.location.pathname);
+    }
+  }, [onComplete]);
+
   // Tie counter to real drei useProgress + wall-clock floor so slower GPUs never stall the loader
   useEffect(() => {
+    if (skipNow.current) return;
     const id = window.setInterval(() => {
       const elapsed = Date.now() - startRef.current;
       const target = Math.max(progress, Math.min(100, Math.round((elapsed / TIMING.LOADER_MIN_MS) * 100)));
@@ -37,6 +59,11 @@ export function Preloader({ onComplete }: PreloaderProps) {
   const enter = (withSound: boolean) => {
     if (finishedRef.current) return;
     finishedRef.current = true;
+    try {
+      sessionStorage.setItem("fc_seen_intro", "1");
+    } catch {
+      // Ignore restricted storage
+    }
     setSoundEnabled(withSound);
     audio.setEnabled(withSound);
     if (withSound) audio.whoosh();

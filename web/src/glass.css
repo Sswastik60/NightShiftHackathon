@@ -28,6 +28,16 @@
 *::before,
 *::after {
   box-sizing: border-box;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+*::-webkit-scrollbar,
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 html,
@@ -107,22 +117,22 @@ summary:focus-visible {
   z-index: 0;
 }
 
-/* Boot laser hairline reveal (forged.mp4 f0_2.5s.png) */
+/* Boot laser hairline reveal matched to Dusk Wave handoff */
 .boot-overlay {
   position: fixed;
   inset: 0;
   z-index: 80;
   display: grid;
   place-items: center;
-  background: rgba(3, 3, 4, 0.96);
+  background: rgba(3, 8, 7, 0.96);
   pointer-events: none;
 }
 
 .boot-track {
   position: relative;
-  width: min(360px, 68vw);
+  width: min(320px, 68vw);
   height: 1px;
-  background: rgba(255, 255, 255, 0.14);
+  background: rgba(244, 247, 245, 0.12);
 }
 
 .boot-line {
@@ -130,8 +140,8 @@ summary:focus-visible {
   height: 1px;
   width: 100%;
   transform-origin: left center;
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.96));
-  box-shadow: 0 0 18px rgba(255, 255, 255, 0.45);
+  background: linear-gradient(90deg, #2fb5a5, #4fd18b, #ff9a85);
+  box-shadow: 0 0 18px rgba(79, 209, 139, 0.45);
 }
 
 .boot-line::after {
@@ -142,8 +152,8 @@ summary:focus-visible {
   width: 6px;
   height: 6px;
   border-radius: 999px;
-  background: #ffffff;
-  box-shadow: 0 0 16px 4px rgba(255, 255, 255, 0.65);
+  background: #ff9a85;
+  box-shadow: 0 0 14px 3px rgba(255, 111, 89, 0.55);
 }
 
 /* Floating top shell (forged.mp4 f1_7.9s.png, f7_47.0s.png) */
@@ -1893,6 +1903,12 @@ summary:focus-visible {
   }
 }
 
+@media (max-width: 540px) {
+  .pill-home-text {
+    display: none;
+  }
+}
+
 @media (max-width: 440px) {
   .top-shell {
     padding: 12px 12px 10px;
@@ -1910,9 +1926,9 @@ summary:focus-visible {
 
   .pill-tab {
     height: 29px;
-    padding: 0 9px;
+    padding: 0 8px;
     font-size: 10px;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.04em;
   }
 
   .agent-slab {

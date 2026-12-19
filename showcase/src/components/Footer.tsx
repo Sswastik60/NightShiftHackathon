@@ -1,6 +1,7 @@
 import { useId } from "react";
 import { STUDIO } from "../content/clinic";
 import { audio } from "../lib/audio";
+import { navigateToClinic } from "../lib/handoff";
 import { pushRouteUrl } from "../lib/router";
 import { useSceneStore } from "../store/useSceneStore";
 
@@ -54,18 +55,18 @@ export function Footer({ onScrollTo }: FooterProps) {
           <h4 className="mono">Engine</h4>
           <ul>
             <li>
-              <a href={STUDIO.liveAppUrl} target="_blank" rel="noreferrer">
-                Open FlakeClinic ↗
+              <a href={STUDIO.liveAppUrl} onClick={(e) => navigateToClinic(STUDIO.liveAppUrl, e)}>
+                Open FlakeClinic →
               </a>
             </li>
             <li>
-              <a href={`${STUDIO.liveAppUrl}/#connect`} target="_blank" rel="noreferrer">
-                Run a Scan ↗
+              <a href="/app/#connect" onClick={(e) => navigateToClinic("/app/#connect", e)}>
+                Run a Scan →
               </a>
             </li>
             <li>
-              <a href={`${STUDIO.liveAppUrl}/#report`} target="_blank" rel="noreferrer">
-                Morning Report ↗
+              <a href="/app/#report" onClick={(e) => navigateToClinic("/app/#report", e)}>
+                Morning Report →
               </a>
             </li>
             <li>

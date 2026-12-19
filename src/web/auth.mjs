@@ -50,7 +50,7 @@ export function authentication({ store, github, origin, app, local = true, publi
     store.setSecret(rotated.session.owner, grant);
     store.transfer(session.owner, rotated.session.owner);
     store.destroySession(session);
-    return { url: "/#connect", ...rotated };
+    return { url: "/app/#connect", ...rotated };
   }
 
   async function tokenFor(owner) {
