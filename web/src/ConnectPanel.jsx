@@ -288,9 +288,9 @@ export function ConnectPanel({
       <article
         className="optical-slab optical-hero"
         style={{
-          "--prism-a": "#78f3ea",
-          "--prism-b": "#a9f5d0",
-          "--prism-c": "#7ec7ff"
+          "--prism-a": "#2fb5a5",
+          "--prism-b": "#4fd18b",
+          "--prism-c": "#ff6f59"
         }}
       >
         <div className="optical-hero-inner hero-grid is-single">

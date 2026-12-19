@@ -26,7 +26,7 @@ export const STUDIO = {
   tagline: "Autonomous Overnight Test Reliability",
   description:
     "An autonomous five-agent repair clinic that stress-hunts flaky tests inside isolated Linux containers, cures root races in git worktrees, proves determinism, and delivers a candid Morning Report.",
-  liveAppUrl: "/app/",
+  liveAppUrl: "/app/#agents",
   githubUrl: "https://github.com/Sswastik60/NightShiftHackathon",
   ticker: [
     { date: "DEC 19", text: "FlakeClinic v2.0 interactive showcase online" },

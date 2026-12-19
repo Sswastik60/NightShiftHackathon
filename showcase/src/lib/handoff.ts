@@ -3,6 +3,13 @@ import { audio } from "./audio";
 
 let transitioning = false;
 
+if (typeof window !== "undefined") {
+  window.addEventListener("pageshow", () => {
+    transitioning = false;
+    document.querySelectorAll(".fc-handoff-veil").forEach((el) => el.remove());
+  });
+}
+
 /**
  * Smooth single-origin veil transition from the Dusk Wave landing page (/)
  * into the live FlakeClinic app (/app/). Preserves modifier clicks for new tabs.

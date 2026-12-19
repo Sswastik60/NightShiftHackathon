@@ -45,23 +45,23 @@ export function Footer({ onScrollTo }: FooterProps) {
                   onScrollTo("works", 0);
                 }}
               >
-                8 Glass Modules
+                8 Modules
               </button>
             </li>
           </ul>
         </div>
 
         <div className="footer-col">
-          <h4 className="mono">Engine</h4>
+          <h4 className="mono">FlakeClinic</h4>
           <ul>
             <li>
               <a href={STUDIO.liveAppUrl} onClick={(e) => navigateToClinic(STUDIO.liveAppUrl, e)}>
-                Open FlakeClinic →
+                Open App →
               </a>
             </li>
             <li>
               <a href="/app/#connect" onClick={(e) => navigateToClinic("/app/#connect", e)}>
-                Run a Scan →
+                Connect Repo →
               </a>
             </li>
             <li>
@@ -69,20 +69,26 @@ export function Footer({ onScrollTo }: FooterProps) {
                 Morning Report →
               </a>
             </li>
-            <li>
-              <a href={STUDIO.githubUrl} target="_blank" rel="noreferrer">
-                GitHub Source ↗
-              </a>
-            </li>
           </ul>
         </div>
 
         <div className="footer-col">
-          <h4 className="mono">Stack</h4>
+          <h4 className="mono">Resources</h4>
           <ul>
-            <li>Omega Durable Runtime</li>
-            <li>Headless Tirion Inference</li>
-            <li>SonarQube Cloud + Local Gate</li>
+            <li>
+              <a href={STUDIO.githubUrl} target="_blank" rel="noreferrer">
+                GitHub ↗
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://sonarcloud.io/project/overview?id=Sswastik60_NightShiftHackathon"
+                target="_blank"
+                rel="noreferrer"
+              >
+                SonarQube Cloud ↗
+              </a>
+            </li>
           </ul>
         </div>
       </div>
@@ -152,7 +158,7 @@ export function Footer({ onScrollTo }: FooterProps) {
 
       <div className="footer-bottom mono">
         <span>© 2026 FlakeClinic</span>
-        <span>Autonomous Reliability Lab</span>
+        <span>Omega · Tirion · Docker · SonarQube</span>
       </div>
     </footer>
   );

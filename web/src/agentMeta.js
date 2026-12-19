@@ -6,8 +6,8 @@ const AGENT_EXTRAS = {
     discipline: "STRESS RUNNER",
     shortName: "Chaos Scout",
     tagline: "Reproduces intermittent test failures inside an isolated Docker worker with randomized execution order.",
-    prism: ["#78f3ea", "#ffd18a", "#c8b6ff"],
-    dot: "#6ef2e6",
+    prism: ["#2fb5a5", "#4fd18b", "#ff6f59"],
+    dot: "#4fd18b",
     engine: "Docker Worker",
     roleSummary: "Runs randomized N× stress sweeps with --network=none and zero host secrets."
   },
@@ -16,8 +16,8 @@ const AGENT_EXTRAS = {
     discipline: "ROOT-CAUSE TRACE",
     shortName: "Diagnostician",
     tagline: "Separates real race conditions and timing drift from deterministic 0/N product bugs using strict schema output.",
-    prism: ["#ffd37a", "#8fe9ff", "#f3a8d4"],
-    dot: "#f7b955",
+    prism: ["#ff6f59", "#ff9a85", "#2fb5a5"],
+    dot: "#ff6f59",
     engine: "Tirion Read",
     roleSummary: "Inspects stack traces and AST structure before any patch is allowed to run."
   },
@@ -26,8 +26,8 @@ const AGENT_EXTRAS = {
     discipline: "WORKTREE PATCH",
     shortName: "Surgeon",
     tagline: "Crafts minimal root-cause patches inside isolated git worktree branches so main stays untouched overnight.",
-    prism: ["#6cf0b8", "#7bdcff", "#d3f792"],
-    dot: "#4ce6a6",
+    prism: ["#2fb5a5", "#4fd18b", "#ff9a85"],
+    dot: "#2fb5a5",
     engine: "Git Worktree",
     roleSummary: "Edits only targeted lines on flakeclinic/cure-* branches with exact single-match guards."
   },
@@ -36,8 +36,8 @@ const AGENT_EXTRAS = {
     discipline: "PROOF GATE",
     shortName: "Dual Verifier",
     tagline: "Blocks .skip hacks, weakened assertions, and static smells before running the full determinism proof.",
-    prism: ["#7ec7ff", "#a9f5d0", "#e6b8ff"],
-    dot: "#6cb8ff",
+    prism: ["#4fd18b", "#2fb5a5", "#ff6f59"],
+    dot: "#4fd18b",
     engine: "AST + Sonar",
     roleSummary: "Gates every patch on AST assertion integrity, SonarJS rules, and 50/50 reruns."
   },
@@ -46,8 +46,8 @@ const AGENT_EXTRAS = {
     discipline: "SHIFT HANDOVER",
     shortName: "Morning Officer",
     tagline: "Packages verified fixes, honest quarantines, crash recoveries, and spend totals into a calm Morning Report.",
-    prism: ["#f5f7fb", "#8ee9e2", "#ffd596"],
-    dot: "#e8edf5",
+    prism: ["#ff9a85", "#ff6f59", "#2fb5a5"],
+    dot: "#ff9a85",
     engine: "Omega Ledger",
     roleSummary: "Compiles the morning brief and surfaces one-click PR, merge, or discard controls."
   }
