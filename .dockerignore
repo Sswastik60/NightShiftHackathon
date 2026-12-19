@@ -1,0 +1,16 @@
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+.flakeclinic
+.omega
+.targets
+.vercel
+node_modules
+runs
+tmp
+coverage
+build
+web/dist
+*.log

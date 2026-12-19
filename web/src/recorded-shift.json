@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "shiftId": "shift-1797540842199",
+  "startedAt": "2026-12-17T20:54:02.199Z",
+  "completedAt": "2026-12-17T21:00:23.421Z",
+  "resumedFromCrashCount": 0,
+  "sweepsCompleted": 1,
+  "metrics": {
+    "primary": {
+      "name": "Verified Deterministic Cure Rate",
+      "curedFlakes": 1,
+      "flakyDetected": 3,
+      "cureRatePct": 33.3
+    },
+    "guardrails": {
+      "skippedOrWeakenedTests": 0,
+      "unapprovedMainMerges": 0,
+      "honestQuarantines": 4,
+      "maxShiftUsd": 2.5,
+      "spentUsd": 0.097855,
+      "budgetRespected": true
+    }
+  },
+  "sonarQube": {
+    "qualityGateStatus": "OK",
+    "openIssueCount": 0
+  },
+  "readyForApproval": [
+    {
+      "id": "test-cache-store.test.mjs",
+      "testFile": "test/cache-store.test.mjs",
+      "status": "READY_FOR_APPROVAL",
+      "initialClassification": "FLAKY",
+      "initialPassed": 1,
+      "initialTotal": 10,
+      "proofPassed": 20,
+      "proofTotal": 20,
+      "rootCauseCategory": "shared state (test side effect collision)",
+      "sonarPreGatePassed": true,
+      "branchName": "flakeclinic/cure-test-cache-store.test.mjs",
+      "commitSha": "5c5d61f68a68bc427111f59591b5d6f7f2b1ae8c",
+      "costUsd": 0.023684
+    }
+  ],
+  "quarantined": [
+    {
+      "id": "test-batch-order.test.mjs",
+      "testFile": "test/batch-order.test.mjs",
+      "status": "QUARANTINED",
+      "initialClassification": "FLAKY",
+      "initialPassed": 4,
+      "initialTotal": 10,
+      "proofPassed": 0,
+      "proofTotal": 20,
+      "rootCauseCategory": "async ordering",
+      "quarantineReason": "Surgeon run failed: agent error: interrupted by termination signal (SIGTERM)",
+      "costUsd": 0.036918
+    },
+    {
+      "id": "test-event-buffer.test.mjs",
+      "testFile": "test/event-buffer.test.mjs",
+      "status": "QUARANTINED",
+      "initialClassification": "FLAKY",
+      "initialPassed": 3,
+      "initialTotal": 10,
+      "proofPassed": 0,
+      "proofTotal": 20,
+      "rootCauseCategory": "timing race",
+      "quarantineReason": "Failed 20x determinism gate (0/1 passed): ✖ EventBuffer flushes pushed events asynchronously (16.8558ms)",
+      "costUsd": 0.037253
+    },
+    {
+      "id": "test-invoice-tax.test.mjs",
+      "testFile": "test/invoice-tax.test.mjs",
+      "status": "QUARANTINED",
+      "initialClassification": "DETERMINISTIC_FAIL",
+      "initialPassed": 0,
+      "initialTotal": 10,
+      "proofPassed": 0,
+      "proofTotal": 20,
+      "rootCauseCategory": "deterministic-app-bug",
+      "quarantineReason": "Deterministic 0/10 failure indicates a real product/spec bug, not test flakiness.",
+      "costUsd": 0
+    },
+    {
+      "id": "test-port-probe.test.mjs",
+      "testFile": "test/port-probe.test.mjs",
+      "status": "QUARANTINED",
+      "initialClassification": "DETERMINISTIC_FAIL",
+      "initialPassed": 0,
+      "initialTotal": 10,
+      "proofPassed": 0,
+      "proofTotal": 20,
+      "rootCauseCategory": "deterministic-app-bug",
+      "quarantineReason": "Deterministic 0/10 failure indicates a real product/spec bug, not test flakiness.",
+      "costUsd": 0
+    }
+  ],
+  "clean": [
+    {
+      "id": "test-token-bucket.test.mjs",
+      "testFile": "test/token-bucket.test.mjs",
+      "status": "CLEAN",
+      "initialClassification": "DETERMINISTIC_PASS",
+      "initialPassed": 10,
+      "initialTotal": 10,
+      "proofPassed": 10,
+      "proofTotal": 10,
+      "costUsd": 0
+    }
+  ]
+}

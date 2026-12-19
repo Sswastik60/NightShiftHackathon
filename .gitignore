@@ -27,3 +27,6 @@ tmp/
 Thumbs.db
 *.log
 !runs/*.log
+
+.vercel
+.env*

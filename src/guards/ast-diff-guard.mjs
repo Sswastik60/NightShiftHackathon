@@ -6,14 +6,16 @@ const PROTECTED_PATTERNS = [
 ];
 
 const BANNED_TEST_CHEATS = [
+  { regex: /\b(?:pytest\.(?:mark\.)?(?:skip(?:if)?|xfail)|unittest\.(?:skip(?:If|Unless)?|expectedFailure)|(?:x|f)(?:it|describe)|xtest)\b/, label: "Added skipped, focused or expected-failure test" },
+  { regex: /\b(?:test|it|describe)\.(?:todo|skipIf|runIf|fails)\b/, label: "Added test bypass" },
   { regex: /\b(?:it|test|describe)\.skip\s*\(/, label: "Added .skip() to bypass a test" },
   { regex: /\b(?:it|test|describe)\.only\s*\(/, label: "Added .only() narrowing test execution" },
   { regex: /\{\s*(?:skip|only|todo)\s*:\s*true/, label: "Added skip/only/todo option to test" },
   { regex: /\bprocess\.exit\s*\(\s*0\s*\)/, label: "Added process.exit(0) shortcut" }
 ];
 
-const SUSPICIOUS_SLEEP_REGEX = /\b(?:setTimeout|setInterval)\s*\(/;
-const ASSERTION_CALL_REGEX = /\b(?:assert(?:\.\w+)?|expect)\s*\(/;
+const SUSPICIOUS_SLEEP_REGEX = /\b(?:setTimeout|setInterval|sleep)\s*\(/;
+const ASSERTION_CALL_REGEX = /\b(?:assert(?:\.\w+)?|expect|self\.assert\w+)\s*\(|\bassert\s+\S/;
 
 function stripLineComment(code) {
   const commentIdx = code.indexOf("//");
@@ -25,7 +27,9 @@ function isTestFilePath(filePath) {
   if (normalized.startsWith("test/") || normalized.includes("/test/")) {
     return true;
   }
-  return [".test.mjs", ".test.js", ".test.cjs", ".test.ts"].some((suffix) => normalized.endsWith(suffix));
+  return /(?:^|\/)(?:tests|__tests__)\//.test(normalized)
+    || /\.(test|spec)\.[cm]?[jt]sx?$/.test(normalized)
+    || /(?:^|\/)test_.*\.py$|_test\.py$/.test(normalized);
 }
 
 function isProtectedPath(filePath) {

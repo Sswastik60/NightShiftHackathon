@@ -83,7 +83,7 @@ export function shuffleItems(items) {
  * @param {{ targetDir: string, testFile: string, timeoutMs?: number, iteration?: number }} opts
  * @returns {Promise<{ ok: boolean, durationMs: number, excerpt: string }>}
  */
-export function runSingleTestIteration({ targetDir, testFile, timeoutMs = 10_000, iteration = 1 }) {
+export function runSingleTestIteration({ targetDir, testFile, timeoutMs = 10_000, iteration = 1, env = process.env, signal }) {
   const started = Date.now();
   return new Promise((resolve) => {
     let stdout = "";
@@ -91,13 +91,14 @@ export function runSingleTestIteration({ targetDir, testFile, timeoutMs = 10_000
     let settled = false;
 
     const childEnv = {
-      ...process.env,
+      ...env,
       FLAKECLINIC_STRESS_ITERATION: String(iteration)
     };
     delete childEnv.NODE_TEST_CONTEXT;
 
     const child = spawn(process.execPath, ["--test", testFile], {
       cwd: targetDir,
+      signal, windowsHide: true,
       stdio: ["ignore", "pipe", "pipe"],
       env: childEnv
     });
@@ -155,9 +156,12 @@ export async function scoutRepository({
   runs = 20,
   filter = null,
   timeoutMs = 10_000,
+  files = null,
+  runIteration = runSingleTestIteration,
+  onIteration = null,
   onProgress = null
 }) {
-  const testFiles = discoverTestFiles(targetDir, filter);
+  const testFiles = files ?? discoverTestFiles(targetDir, filter);
   if (testFiles.length === 0) {
     throw new Error(`No test files found under ${targetDir}${filter ? ` matching "${filter}"` : ""}`);
   }
@@ -172,7 +176,7 @@ export async function scoutRepository({
   for (let i = 1; i <= runs; i += 1) {
     const ordered = shuffleItems(testFiles);
     for (const file of ordered) {
-      const outcome = await runSingleTestIteration({ targetDir, testFile: file, timeoutMs, iteration: i });
+      const outcome = await runIteration({ targetDir, testFile: file, timeoutMs, iteration: i });
       const entry = stats.get(file);
       entry.durationsMs.push(outcome.durationMs);
       if (outcome.ok) {
@@ -183,6 +187,7 @@ export async function scoutRepository({
           entry.sampleError = outcome.excerpt;
         }
       }
+      onIteration?.({ testFile: file, iteration: i, passed: entry.passed, total: runs, ok: outcome.ok });
     }
     if (onProgress) {
       onProgress({ iteration: i, totalRuns: runs, suiteCount: testFiles.length });
@@ -223,6 +228,8 @@ export async function verifyDeterminism({
   testFile,
   runs = 50,
   timeoutMs = 10_000,
+  runIteration = runSingleTestIteration,
+  onIteration = null,
   stopOnFailure = true
 }) {
   let passed = 0;
@@ -231,8 +238,9 @@ export async function verifyDeterminism({
   const durations = [];
 
   for (let i = 1; i <= runs; i += 1) {
-    const outcome = await runSingleTestIteration({ targetDir, testFile, timeoutMs, iteration: i });
+    const outcome = await runIteration({ targetDir, testFile, timeoutMs, iteration: i });
     durations.push(outcome.durationMs);
+    onIteration?.({ testFile, iteration: i, passed: passed + Number(outcome.ok), total: runs, ok: outcome.ok });
     if (outcome.ok) {
       passed += 1;
     } else {

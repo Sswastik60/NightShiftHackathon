@@ -1,4 +1,5 @@
 import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { cpSync, existsSync, mkdirSync, rmSync } from "node:fs";
 import { join, resolve } from "node:path";
 
@@ -27,7 +28,7 @@ function git(cwd, args) {
     cwd,
     encoding: "utf8",
     stdio: ["ignore", "pipe", "pipe"]
-  }).trim();
+  }).trimEnd();
 }
 
 export function slugifySuite(suitePath) {
@@ -38,6 +39,9 @@ export function slugifySuite(suitePath) {
     .toLowerCase();
   while (out.startsWith("-")) out = out.slice(1);
   while (out.endsWith("-")) out = out.slice(0, -1);
+  if (out.length > 90 || !out || out.startsWith(".") || out.includes("..")) {
+    return "suite-" + createHash("sha256").update(suitePath).digest("hex").slice(0, 20);
+  }
   return out;
 }
 
@@ -64,9 +68,12 @@ export function prepareTargetRepository({ sourceDir, sandboxDir, fresh = false }
       filter: (src) => !src.includes("node_modules") && !src.includes(".cache")
     });
     git(targetDir, ["init", "-b", "main"]);
+    git(targetDir, ["config", "core.autocrlf", "false"]);
+    git(targetDir, ["config", "core.hooksPath", ".git/disabled-hooks"]);
+    git(targetDir, ["config", "commit.gpgSign", "false"]);
     git(targetDir, ["config", "user.name", "FlakeClinic Bot"]);
     git(targetDir, ["config", "user.email", "flakeclinic@local.invalid"]);
-    git(targetDir, ["add", "-A"]);
+    git(targetDir, ["add", "-f", "-A"]);
     git(targetDir, ["commit", "-m", "chore: baseline target snapshot"]);
   }
   return targetDir;
@@ -112,9 +119,22 @@ export function ensureCureWorktree({ repoDir, suiteFile }) {
  */
 export function getCandidateDiff(worktreeDir) {
   git(worktreeDir, ["add", "-N", "."]);
-  const workingDiff = git(worktreeDir, ["diff", "HEAD"]);
+  const workingDiff = git(worktreeDir, ["diff", "--no-ext-diff", "--no-textconv", "HEAD"]);
   if (workingDiff) return workingDiff;
-  return git(worktreeDir, ["diff", "main...HEAD"]);
+  return git(worktreeDir, ["diff", "--no-ext-diff", "--no-textconv", "main...HEAD"]);
+}
+
+/** Read only the committed, reviewed patch. Never stage mutable workspace files for publication. */
+export function candidateChanges(repoDir, item) {
+  if (!/^[a-f0-9]{40}$/.test(item.commitSha)) throw new Error("Invalid candidate.");
+  const commit = item.commitSha;
+  const diff = git(repoDir, ["diff", "--no-ext-diff", "--no-textconv", commit + "^", commit]);
+  if (!diff || diff !== item.diff) throw new Error("The saved candidate changed.");
+  const names = git(repoDir, ["diff", "--name-only", "-z", commit + "^", commit]).split("\0").filter(Boolean);
+  const blob = (ref, file) => execFileSync(GIT_BIN, ["cat-file", "blob", ref + ":" + file], { cwd: repoDir });
+  return names.map(path => ({
+    path, before: blob(commit + "^", path), content: blob(commit, path).toString("utf8")
+  }));
 }
 
 /**

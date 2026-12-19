@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-17T21:00:23.467Z",
+  "shiftId": "shift-1797540842199",
+  "targetDir": "C:\\Users\\91700\\Desktop\\PROJECT\\NIGHT_SHIFT_HACKATHON\\.targets\\showcase-work",
+  "startedAt": "2026-12-17T20:54:02.199Z",
+  "completedAt": "2026-12-17T21:00:23.421Z",
+  "resumedFromCrashCount": 0,
+  "crashEvents": [],
+  "sweepsCompleted": 1,
+  "metrics": {
+    "primary": {
+      "name": "Verified Deterministic Cure Rate",
+      "curedFlakes": 1,
+      "flakyDetected": 3,
+      "cureRatePct": 33.3
+    },
+    "guardrails": {
+      "skippedOrWeakenedTests": 0,
+      "unapprovedMainMerges": 0,
+      "honestQuarantines": 4,
+      "maxShiftUsd": 2.5,
+      "spentUsd": 0.097855,
+      "budgetRespected": true
+    }
+  },
+  "usage": {
+    "totalCostUsd": 0.097855,
+    "totalInputTokens": 933837,
+    "totalOutputTokens": 4631
+  },
+  "sonarQube": {
+    "reachable": true,
+    "projectKey": "Sswastik60_NightShiftHackathon",
+    "qualityGateStatus": "OK",
+    "passed": true,
+    "conditions": [
+      {
+        "status": "OK",
+        "metricKey": "new_reliability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_maintainability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_duplicated_lines_density",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "3",
+        "actualValue": "1.3"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_hotspots_reviewed",
+        "comparator": "LT",
+        "periodIndex": 1,
+        "errorThreshold": "100",
+        "actualValue": "100.0"
+      }
+    ],
+    "openIssueCount": 0,
+    "openIssues": [],
+    "measures": {
+      "bugs": "0",
+      "duplicated_lines_density": "1.3",
+      "code_smells": "0",
+      "vulnerabilities": "0",
+      "security_hotspots": "0"
+    },
+    "checkedAt": "2026-12-17T21:00:23.421Z",
+    "syncNote": "Live SonarQube Cloud Quality Gate snapshot (async analysis settles after push to main)."
+  },
+  "executiveSummary": "Morning handover for shift-1797540842199: 1/3 flaky suites cured (33.3%), 4 quarantined, 0 crash recovery events, $0.097855 spent / $2.5 cap. [Omega verified]",
+  "readyForApproval": [
+    {
+      "id": "test-cache-store.test.mjs",
+      "testFile": "test/cache-store.test.mjs",
+      "status": "READY_FOR_APPROVAL",
+      "initialClassification": "FLAKY",
+      "initialPassed": 1,
+      "initialTotal": 10,
+      "proofPassed": 20,
+      "proofTotal": 20,
+      "rootCauseCategory": "shared state (test side effect collision)",
+      "diagnosisSummary": "The FileCache implementation uses a hardcoded shared file path ('.cache/shared-store.json') for all instances. The test concurrently spawns two instances of FileCache that operate on the same file, causing race conditions where 'session A' and 'session B' overwrite the same data.",
+      "fixStrategy": "Modify FileCache to accept a unique cache file path or implement isolated storage in tests. The most robust fix is allowing the constructor to optionally accept a file path, and updating the test to use distinct file paths for each session to avoid collision.",
+      "branchName": "flakeclinic/cure-test-cache-store.test.mjs",
+      "worktreeDir": "C:\\Users\\91700\\Desktop\\PROJECT\\NIGHT_SHIFT_HACKATHON\\.targets\\showcase-work\\.tmp-worktrees\\test-cache-store.test.mjs",
+      "commitSha": "5c5d61f68a68bc427111f59591b5d6f7f2b1ae8c",
+      "diffStats": {
+        "filesChanged": 1,
+        "changedFiles": [
+          "test/cache-store.test.mjs"
+        ],
+        "linesAdded": 2,
+        "linesRemoved": 2,
+        "addedAssertions": 0,
+        "removedAssertions": 0
+      },
+      "sonarPreGatePassed": true,
+      "tirionSessionId": "sess_fd92ad0ba140f2ea",
+      "costUsd": 0.023684,
+      "inputTokens": 245553,
+      "outputTokens": 1660
+    }
+  ],
+  "quarantined": [
+    {
+      "id": "test-batch-order.test.mjs",
+      "testFile": "test/batch-order.test.mjs",
+      "status": "QUARANTINED",
+      "initialClassification": "FLAKY",
+      "initialPassed": 4,
+      "initialTotal": 10,
+      "proofPassed": 0,
+      "proofTotal": 20,
+      "rootCauseCategory": "async ordering",
+      "diagnosisSummary": "The `processBatch` function uses `Promise.all` with `results.push` inside the map callback. Since `handler` is asynchronous with variable delays, the items are pushed to the `results` array in the order they complete, rather than the order of the input items.",
+      "quarantineReason": "Surgeon run failed: agent error: interrupted by termination signal (SIGTERM)",
+      "tirionSessionId": "sess_33c5b9b4a5bca36b",
+      "costUsd": 0.036918,
+      "inputTokens": 310411,
+      "outputTokens": 1118
+    },
+    {
+      "id": "test-event-buffer.test.mjs",
+      "testFile": "test/event-buffer.test.mjs",
+      "status": "QUARANTINED",
+      "initialClassification": "FLAKY",
+      "initialPassed": 3,
+      "initialTotal": 10,
+      "proofPassed": 0,
+      "proofTotal": 20,
+      "rootCauseCategory": "timing race",
+      "diagnosisSummary": "The test expects the EventBuffer to finish processing all items after a fixed 8ms wait, but the sink uses a random delay up to 16ms per item. This creates a race condition where the test sometimes inspects 'flushed' before all items have been processed.",
+      "quarantineReason": "Failed 20x determinism gate (0/1 passed): ✖ EventBuffer flushes pushed events asynchronously (16.8558ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 98.8635\n\n✖ failing tests:\n\ntest at test\\event-buffer.test.mjs:5:1\n✖ EventBuffer flushes p",
+      "tirionSessionId": "sess_14c23e3479fe240d",
+      "costUsd": 0.037253,
+      "inputTokens": 377873,
+      "outputTokens": 1853
+    },
+    {
+      "id": "test-invoice-tax.test.mjs",
+      "testFile": "test/invoice-tax.test.mjs",
+      "status": "QUARANTINED",
+      "initialClassification": "DETERMINISTIC_FAIL",
+      "initialPassed": 0,
+      "initialTotal": 10,
+      "proofPassed": 0,
+      "proofTotal": 20,
+      "rootCauseCategory": "deterministic-app-bug",
+      "diagnosisSummary": "Deterministic 0/10 failure indicates a real product/spec bug, not test flakiness.",
+      "quarantineReason": "Deterministic 0/10 failure indicates a real product/spec bug, not test flakiness.",
+      "tirionSessionId": null,
+      "costUsd": 0,
+      "inputTokens": 0,
+      "outputTokens": 0
+    },
+    {
+      "id": "test-port-probe.test.mjs",
+      "testFile": "test/port-probe.test.mjs",
+      "status": "QUARANTINED",
+      "initialClassification": "DETERMINISTIC_FAIL",
+      "initialPassed": 0,
+      "initialTotal": 10,
+      "proofPassed": 0,
+      "proofTotal": 20,
+      "rootCauseCategory": "deterministic-app-bug",
+      "diagnosisSummary": "Deterministic 0/10 failure indicates a real product/spec bug, not test flakiness.",
+      "quarantineReason": "Deterministic 0/10 failure indicates a real product/spec bug, not test flakiness.",
+      "tirionSessionId": null,
+      "costUsd": 0,
+      "inputTokens": 0,
+      "outputTokens": 0
+    }
+  ],
+  "clean": [
+    {
+      "id": "test-token-bucket.test.mjs",
+      "testFile": "test/token-bucket.test.mjs",
+      "status": "CLEAN",
+      "initialClassification": "DETERMINISTIC_PASS",
+      "initialPassed": 10,
+      "initialTotal": 10,
+      "proofPassed": 10,
+      "proofTotal": 10,
+      "costUsd": 0,
+      "inputTokens": 0,
+      "outputTokens": 0
+    }
+  ],
+  "needsHumanCount": 5
+}

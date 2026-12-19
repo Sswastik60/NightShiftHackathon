@@ -60,6 +60,7 @@ export function buildMorningReport(shiftState) {
     sonarQube: shiftState.sonarSnapshot || null,
     executiveSummary: shiftState.executiveSummary || null,
     readyForApproval: ready,
+    discarded: results.filter(r => r.status === "REVERTED"),
     quarantined,
     clean,
     needsHumanCount: ready.filter((r) => r.status === "READY_FOR_APPROVAL").length + quarantined.length

@@ -1,5 +1,6 @@
 import { appendFileSync, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { setTimeout as wait } from "node:timers/promises";
 import {
   AgentWorkflowRunner,
   FileWorkflowRunStore,
@@ -55,8 +56,11 @@ export function appendShiftLog(logPath, stage, message) {
   appendFileSync(logPath, line, "utf8");
 }
 
-function sleep(ms) {
-  return new Promise((resolve) => setTimeout(resolve, ms));
+async function getSonarSnapshot(config) {
+  if (config.skipProjectSnapshot) return null;
+  return fetchSonarCloudSnapshot({
+    hostUrl: config.sonarHostUrl, projectKey: config.sonarProjectKey, token: config.sonarToken
+  });
 }
 
 function buildCandidateWorkflow({ suiteSlug, tools, model }) {
@@ -105,6 +109,8 @@ function createCandidateTools({
       suite: { type: "object" }
     },
     execute: async ({ suite }) => {
+      config.signal?.throwIfAborted();
+      config.progress?.("diagnose", { testFile: suite.testFile, passed: suite.passed, total: suite.total });
       if (hangOnStep === "diagnose_draft") {
         appendShiftLog(logPath, "HANG_INJECTED", `Simulating stall inside diagnose_draft for ${suite.testFile}`);
         await new Promise(() => {
@@ -113,7 +119,7 @@ function createCandidateTools({
       }
 
       if (suite.classification === "DETERMINISTIC_FAIL") {
-        const reason = `Deterministic 0/${suite.total} failure indicates a real product/spec bug, not test flakiness.`;
+        const reason = `Deterministic 0/${suite.total} failure. Check the failure trace and environment before changing the code.`;
         appendShiftLog(logPath, "QUARANTINE", `${suite.testFile} (${reason})`);
         return {
           quarantined: true,
@@ -159,7 +165,7 @@ function createCandidateTools({
       ].join("\n\n");
 
       const runResult = customInvoker
-        ? await customInvoker({ role: "diagnose", workDir: repoDir, suite, taskPrompt: prompt })
+        ? await customInvoker({ role: "diagnose", workDir: repoDir, suite, taskPrompt: prompt, adapter })
         : await adapter.invoke({ role: "diagnose", workDir: repoDir, taskPrompt: prompt, timeoutSec: 75 });
 
       const costUsd = Number(runResult.usage?.costUsd || 0);
@@ -203,7 +209,7 @@ function createCandidateTools({
         };
       }
 
-      if (!parsed.safeToAutoFix) {
+      if (!parsed.safeToAutoFix || parsed.isDeterministicAppBug) {
         const reason = `Diagnostician flagged non-auto-fixable issue (${parsed.rootCauseCategory}): ${parsed.summary}`;
         appendShiftLog(logPath, "QUARANTINE", `${suite.testFile}: ${reason}`);
         return {
@@ -241,9 +247,14 @@ function createCandidateTools({
       diagnosis: { type: "object" }
     },
     execute: async ({ suite, diagnosis }) => {
+      config.signal?.throwIfAborted();
       if (diagnosis.quarantined) {
         return { skipped: true, quarantined: true };
       }
+      if (shiftState.spentUsd >= config.maxShiftUsd) {
+        return { ok: false, skipped: false, error: "Spend limit reached after diagnosis." };
+      }
+      config.progress?.("cure", { testFile: suite.testFile, summary: diagnosis.summary });
 
       const slug = slugifySuite(suite.testFile);
       const { branchName, worktreeDir, reusedExisting } = ensureCureWorktree({
@@ -290,6 +301,7 @@ function createCandidateTools({
       let runResult = customInvoker
         ? await customInvoker({
             role: "cure",
+            adapter,
             workDir: worktreeDir,
             suite,
             diagnosis,
@@ -372,6 +384,7 @@ function createCandidateTools({
       surgery: { type: "object" }
     },
     execute: async ({ suite, diagnosis, surgery }) => {
+      config.signal?.throwIfAborted();
       if (hangOnStep === "dual_verify") {
         appendShiftLog(logPath, "HANG_INJECTED", `Simulating stall inside dual_verify for ${suite.testFile}`);
         await new Promise(() => {
@@ -403,9 +416,9 @@ function createCandidateTools({
         };
       }
 
-      const rejectWithQuarantine = (reason) => {
+      const rejectWithQuarantine = (reason, proof = null) => {
         appendShiftLog(logPath, "VERIFY_REJECT", `${suite.testFile}: ${reason}`);
-        revertCandidate({
+        if (surgery.worktreeDir) revertCandidate({
           repoDir,
           branchName: surgery.branchName,
           worktreeDir: surgery.worktreeDir
@@ -417,7 +430,8 @@ function createCandidateTools({
           initialClassification: suite.classification,
           initialPassed: suite.passed,
           initialTotal: suite.total,
-          proofPassed: 0,
+          proofPassed: proof?.passed ?? 0,
+          proofExecuted: proof?.executedRuns ?? 0,
           proofTotal: config.proofRuns,
           rootCauseCategory: diagnosis.rootCauseCategory,
           diagnosisSummary: diagnosis.summary,
@@ -433,6 +447,7 @@ function createCandidateTools({
         return rejectWithQuarantine(`Surgeon run failed: ${surgery.error || "non-zero exit"}`);
       }
 
+      config.progress?.("verify", { testFile: suite.testFile, total: config.proofRuns });
       const diffText = getCandidateDiff(surgery.worktreeDir);
       const diffCheck = inspectCandidateDiff(diffText);
       if (!diffCheck.allowed) {
@@ -457,12 +472,17 @@ function createCandidateTools({
         targetDir: surgery.worktreeDir,
         testFile: suite.testFile,
         runs: config.proofRuns,
+        runIteration: config.runIteration,
+        onIteration: info => config.progress?.("proof", info),
         stopOnFailure: true
       });
       if (!proof.deterministic) {
         return rejectWithQuarantine(
-          `Failed ${config.proofRuns}x determinism gate (${proof.passed}/${proof.executedRuns} passed): ${proof.sampleError.slice(0, 240)}`
+          `Failed ${config.proofRuns}x determinism gate (${proof.passed}/${proof.executedRuns} passed): ${proof.sampleError.slice(0, 240)}`, proof
         );
+      }
+      if (getCandidateDiff(surgery.worktreeDir) !== diffText) {
+        return rejectWithQuarantine("The patch changed during verification. Review the test side effects.", proof);
       }
 
       const commitSha = commitCandidatePatch({
@@ -490,6 +510,7 @@ function createCandidateTools({
         branchName: surgery.branchName,
         worktreeDir: surgery.worktreeDir,
         commitSha,
+        ...(config.captureDiff ? { diff: diffText } : {}),
         diffStats: diffCheck.stats,
         sonarPreGatePassed: true,
         tirionSessionId: surgery.tirionSessionId || diagnosis.tirionSessionId,
@@ -561,11 +582,16 @@ export async function runNightShift({
   }
 
   // Step 1: Chaos Scout (skipped on resume if already saved to disk).
+  config.signal?.throwIfAborted();
+  if (isResume) config.progress?.("resume", { count: shiftState.crashRecoveryCount });
   if (!shiftState.scoutReport) {
     appendShiftLog(logPath, "SCOUT_START", `Hunting flaky tests (N=${config.huntRuns}${filter ? `, filter=${filter}` : ""})`);
     shiftState.scoutReport = await scoutRepository({
       targetDir: repoDir,
       runs: config.huntRuns,
+      files: config.testFiles,
+      runIteration: config.runIteration,
+      onIteration: info => config.progress?.("hunt", info),
       filter
     });
     for (const clean of shiftState.scoutReport.cleanSuites) {
@@ -582,8 +608,15 @@ export async function runNightShift({
         inputTokens: 0,
         outputTokens: 0
       });
+      config.progress?.("result", { testFile: clean.testFile, status: "CLEAN" });
     }
     writeJsonAtomic(shiftStatePath, shiftState);
+    config.progress?.("scout", {
+      total: shiftState.scoutReport.suites.length,
+      flaky: shiftState.scoutReport.flakySuites.length,
+      broken: shiftState.scoutReport.brokenSuites.length,
+      clean: shiftState.scoutReport.cleanSuites.length
+    });
     appendShiftLog(
       logPath,
       "SCOUT_DONE",
@@ -690,14 +723,18 @@ export async function runNightShift({
       }
 
       shiftState.suiteResults.push(runOutput.output);
+      config.progress?.("result", { testFile: suite.testFile, status: runOutput.output.status });
       writeJsonAtomic(shiftStatePath, shiftState);
     }
 
     shiftState.sweepsCompleted = Math.max(1, shiftState.sweepsCompleted + 1);
 
     // Optional unattended multi-hour regression watch sweeps (for 6+ hour continuous shift runs).
-    const targetEndMs = Date.now() + Math.max(0, hours) * 3600 * 1000;
-    while (hours > 0 && Date.now() < targetEndMs) {
+    const targetEndMs = shiftState.watchUntil ?? config.watchUntil ?? Date.now() + Math.max(0, hours) * 3600 * 1000;
+    shiftState.watchUntil = targetEndMs;
+    writeJsonAtomic(shiftStatePath, shiftState);
+    const shouldWatch = item => item.status === "READY_FOR_APPROVAL" || (config.watchClean && item.status === "CLEAN");
+    while (Date.now() < targetEndMs && shiftState.suiteResults.some(shouldWatch)) {
       const remainingMs = targetEndMs - Date.now();
       const waitMs = Math.min(sweepIntervalMs, remainingMs);
       if (waitMs <= 0) break;
@@ -706,38 +743,47 @@ export async function runNightShift({
         "SHIFT_SLEEP",
         `Next overnight regression watch sweep in ${Math.round(waitMs / 1000)}s`
       );
-      await sleep(waitMs);
+      config.progress?.("watch", { nextSweep: Date.now() + waitMs, until: targetEndMs });
+      await wait(waitMs, undefined, { signal: config.signal });
 
       shiftState.sweepsCompleted += 1;
       for (const item of shiftState.suiteResults) {
-        if (item.status !== "READY_FOR_APPROVAL" || !item.worktreeDir || !existsSync(item.worktreeDir)) {
+        if (!shouldWatch(item)) continue;
+        const clean = item.status === "CLEAN";
+        const targetDir = clean ? repoDir : item.worktreeDir;
+        if (!targetDir || !existsSync(targetDir)) {
+          item.status = "QUARANTINED";
+          item.quarantineReason = "The isolated worktree was unavailable during regression checks.";
           continue;
         }
         const recheck = await verifyDeterminism({
-          targetDir: item.worktreeDir,
+          targetDir,
           testFile: item.testFile,
           runs: Math.min(20, config.proofRuns),
+          runIteration: config.runIteration,
+          onIteration: info => config.progress?.("recheck", info),
           stopOnFailure: true
         });
+        item.lastRecheck = recheck;
+        if (!recheck.deterministic) {
+          item.status = "QUARANTINED";
+          if (clean) item.initialClassification = "FLAKY";
+          item.quarantineReason = (clean ? "A previously passing suite failed overnight. " : "The fix failed a later regression check. ") + recheck.sampleError.slice(0, 240);
+          config.progress?.("result", { testFile: item.testFile, status: item.status });
+        }
         appendShiftLog(
           logPath,
           "REGRESSION_WATCH",
           `sweep=${shiftState.sweepsCompleted} suite=${item.testFile} pass=${recheck.passed}/${recheck.executedRuns} deterministic=${recheck.deterministic}`
         );
       }
-      shiftState.sonarSnapshot = await fetchSonarCloudSnapshot({
-        hostUrl: config.sonarHostUrl,
-        projectKey: config.sonarProjectKey,
-        token: config.sonarToken
-      });
+      shiftState.sonarSnapshot = await getSonarSnapshot(config);
       writeJsonAtomic(shiftStatePath, shiftState);
     }
 
-    shiftState.sonarSnapshot = await fetchSonarCloudSnapshot({
-      hostUrl: config.sonarHostUrl,
-      projectKey: config.sonarProjectKey,
-      token: config.sonarToken
-    });
+    config.signal?.throwIfAborted();
+    config.progress?.("report", { suites: shiftState.suiteResults.length });
+    shiftState.sonarSnapshot = await getSonarSnapshot(config);
     shiftState.status = "COMPLETED";
     shiftState.completedAt = new Date().toISOString();
     shiftState.executiveSummary = await generateExecutiveHandover({

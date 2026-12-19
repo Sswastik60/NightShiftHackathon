@@ -11,6 +11,13 @@
     "flakeclinic": "./src/cli.mjs"
   },
   "scripts": {
+    "dev": "node src/web/server.mjs --dev",
+    "start": "node src/web/server.mjs",
+    "worker:build": "docker build -t flakeclinic-worker:1 worker",
+    "test:worker": "node --test test/integration/worker.test.mjs",
+    "build": "vite build web",
+    "build:offline": "npm run build && node web/standalone.mjs",
+    "preview": "node src/web/server.mjs",
     "test": "node --test test/*.test.mjs",
     "test:coverage": "node -e \"require('node:fs').mkdirSync('coverage',{recursive:true})\" && node --test --experimental-test-coverage --test-reporter=lcov --test-reporter-destination=coverage/lcov.info --test-reporter=spec --test-reporter-destination=stdout test/*.test.mjs",
     "shift": "node src/cli.mjs shift",
@@ -22,8 +29,23 @@
     "pull-plug-demo": "node src/cli.mjs pull-plug-demo"
   },
   "dependencies": {
+    "@babel/parser": "^8.1.8",
     "@future-agi/omega-core": "latest",
     "@future-agi/omega-memory": "latest",
-    "@future-agi/omega-sdk": "latest"
+    "@future-agi/omega-sdk": "latest",
+    "@lezer/python": "^1.1.22",
+    "tar-stream": "^3.3.0"
+  },
+  "devDependencies": {
+    "@fontsource-variable/instrument-sans": "^5.3.1",
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource/instrument-serif": "^5.3.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-react": "^6.3.1",
+    "framer-motion": "^15.0.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.4"
   }
 }

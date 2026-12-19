@@ -1,0 +1,38 @@
+zerops:
+  - setup: app
+    build:
+      deployFiles:
+        - Dockerfile
+        - docker-compose.yaml
+        - .dockerignore
+        - package.json
+        - package-lock.json
+        - src
+        - web
+        - worker
+        - showcase-target
+      addToRunPrepare:
+        - Dockerfile
+        - docker-compose.yaml
+        - .dockerignore
+        - package.json
+        - package-lock.json
+        - src
+        - web
+        - worker
+        - showcase-target
+    run:
+      base: alpine/docker@26.1
+      envVariables:
+        CLINIC_ORIGIN: "https://app-1ab4-5173.prg1.zerops.app"
+        CLINIC_PUBLIC_MODE: "1"
+        FLAKECLINIC_MAX_SHIFT_USD: "2.50"
+        FLAKECLINIC_HUNT_RUNS: "12"
+        FLAKECLINIC_PROOF_RUNS: "20"
+      prepareCommands:
+        - docker build -t flakeclinic-worker:1 ./worker
+        - docker compose build
+      start: docker compose up --force-recreate --remove-orphans
+      ports:
+        - port: 5173
+          httpSupport: true

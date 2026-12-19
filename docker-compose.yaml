@@ -1,0 +1,34 @@
+services:
+  flakeclinic:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    network_mode: host
+    restart: unless-stopped
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - flakeclinic_data:/data
+    environment:
+      NODE_ENV: production
+      PORT: "5173"
+      CLINIC_HOST: "0.0.0.0"
+      CLINIC_DATA_DIR: "/data"
+      CLINIC_ORIGIN: "${CLINIC_ORIGIN:-}"
+      CLINIC_PUBLIC_MODE: "${CLINIC_PUBLIC_MODE:-1}"
+      CLINIC_GITHUB_USERS: "${CLINIC_GITHUB_USERS:-}"
+      FLAKECLINIC_MAX_SHIFT_USD: "${FLAKECLINIC_MAX_SHIFT_USD:-2.50}"
+      FLAKECLINIC_HUNT_RUNS: "${FLAKECLINIC_HUNT_RUNS:-12}"
+      FLAKECLINIC_PROOF_RUNS: "${FLAKECLINIC_PROOF_RUNS:-20}"
+      GITHUB_APP_CLIENT_ID: "${GITHUB_APP_CLIENT_ID:-}"
+      GITHUB_APP_CLIENT_SECRET: "${GITHUB_APP_CLIENT_SECRET:-}"
+      GITHUB_APP_SLUG: "${GITHUB_APP_SLUG:-}"
+      GEMINI_API_KEY: "${GEMINI_API_KEY:-}"
+      GROQ_API_KEY: "${GROQ_API_KEY:-}"
+      SONAR_REGION: "${SONAR_REGION:-eu}"
+      SONAR_HOST_URL: "${SONAR_HOST_URL:-https://sonarcloud.io}"
+      SONAR_ORG: "${SONAR_ORG:-sswastik60}"
+      SONAR_PROJECT_KEY: "${SONAR_PROJECT_KEY:-Sswastik60_NightShiftHackathon}"
+      SONAR_TOKEN: "${SONAR_TOKEN:-}"
+
+volumes:
+  flakeclinic_data:

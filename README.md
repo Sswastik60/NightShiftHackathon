@@ -5,7 +5,14 @@
 
 FlakeClinic runs unattended overnight inside your repository: it detects intermittent flaky tests (without touching deterministic product bugs), diagnoses their timing/ordering/state root causes through **Tirion** inside isolated git worktrees, gates every candidate fix with an **AST/diff guard**, **SonarQube static rules**, and **multi-iteration determinism proofs** (`N=50` by default), survives hard `SIGKILL` crashes mid-surgery via **Omega durable checkpoints**, and holds every fix safely in `READY_FOR_APPROVAL` until you explicitly run `approve` or `revert` in the morning.
 
-> **Current Milestone:** Core Engine, CLI, Omega Durable Workflows, Headless Tirion Supervision, SonarQube Gates, and Automated Test Suite are complete. The optional web Workbench UI is intentionally deferred to the final polish phase per team roadmap ([tasks/plan.md](tasks/plan.md)).
+## Live Web Clinic & Illustrated Street
+
+Run `npm install`, `npm run build` (or `npm run dev` for hot reload), and `npm start` (or `npm run worker:build` once for Docker-isolated GitHub repo scanning), then open `http://127.0.0.1:5173`.
+
+- **Explore (`#street`)**: A day, golden-hour, and midnight *ligne claire* San Francisco street with time-of-day & opt-in local weather (Open-Meteo) controls. Hover or tap neighbors to inspect test clues.
+- **Connect (`#connect`)**: Connect your GitHub account (via one-click GitHub App setup for private repos & PR publishing) or enter any public GitHub repository URL, automatically detect Node/Vitest/Jest/pytest test suites, schedule an immediate or overnight shift, or launch the built-in 6-suite Sample API shift.
+- **Live Clinic (`#clinic`)**: A Pixel-Agents-inspired 5-agent clinic interior driven by live SSE events where **Chaos Scout**, **Diagnostician**, **Surgeon**, **Dual Verifier**, and **Morning Officer** walk between workstations, hand off cases across the central counter, and stream real-time logs on click.
+- **Morning Report (`#report`)**: Automatically opens when a finished shift awaits your return. Inspect root-cause diagnoses, failure traces, and unified diffs, then **Create PR / Approve & Merge** or **Discard** fixes in one click. Also supports importing local `runs/morning-report.json` files or running offline via `npm run build:offline` (`build/FlakeClinic.html`).
 
 ---
 
@@ -121,7 +128,7 @@ npm run sonar-status
 
 - **SonarQube Cloud Free Plan Branch Behavior:** SonarCloud Free analyzes the default `main` branch after pushes rather than ephemeral feature branches. FlakeClinic addresses this cleanly with `runLocalSonarPreGate` inside candidate worktrees before commit and `fetchSonarCloudSnapshot` against `main` after merges.
 - **Provider Free-Tier Rate Limits:** Back-to-back multi-turn agent loops can trigger free-tier per-minute token caps (`250K TPM` on `gemini-3.1-flash-lite`). `TirionSupervisorAdapter` detects rate-limit refusals (`429` / `Quota exceeded`) and automatically falls back to configured secondary models (`gemini-3.5-flash-lite`).
-- **UI Deferred:** Per hackathon execution plan, only the engine, CLI, durability layer, and verification suite exist at this stage.
+- **Report scope** — The street can represent up to 14 distinct suites. The report lists every clean, quarantined, staged and merged suite in the file. The local SonarJS check applies to a candidate patch. The SonarQube Cloud status describes the main branch at report time.
 
 ---
 
@@ -130,3 +137,4 @@ npm run sonar-status
 - **Tirion (`v0.5.0.983`):** Core autonomous diagnosis & patch runtime executed by FlakeClinic workers via Omega `CommandSubagentRunner` + `SubagentSupervisor`.
 - **Future AGI Omega (`@future-agi/omega-core`, `omega-sdk`, `omega-memory`):** Durable checkpoint workflow engine (`AgentWorkflowRunner`, `FileWorkflowRunStore`), sandboxed subagent supervisor, and `MorningOfficer` handover agent.
 - **Antigravity:** Coding assistant used alongside the developer to scaffold architecture, unit tests, and verification scripts.
+- **OpenAI Codex** helped implement and test the illustrated street and report reader. OpenAI’s built-in image generator produced the [street illustrations](web/ARTWORK.md).
