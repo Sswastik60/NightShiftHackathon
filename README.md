@@ -1,7 +1,7 @@
 # FlakeClinic
 
 > **Autonomous Overnight Flaky-Test Triage, Worktree Cure, and Human-Gated Verification Engine**  
-> Built for the **WeMakeDevs Night Shift Hackathon** using **Tirion**, **Future AGI Omega**, **SonarQube Cloud**, and **Docker on Zerops**.
+> Built for the **WeMakeDevs Night Shift Hackathon** using **Tirion**, **Future AGI Omega**, **SonarQube Cloud**, and **Docker**.
 
 [![Live App on Zerops](https://img.shields.io/badge/Live%20Flow-Start%20at%20Landing%20Page-4fd18b?style=for-the-badge)](https://app-1ab4-5173.prg1.zerops.app)
 [![Open FlakeClinic](https://img.shields.io/badge/Try%20It-Scan%20a%20Repo-%23ff6f59?style=for-the-badge)](https://app-1ab4-5173.prg1.zerops.app/app/#connect)
