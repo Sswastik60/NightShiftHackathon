@@ -92,6 +92,11 @@ export class ClinicStore {
     return rows.map(row => ({ ...JSON.parse(row.data), owner: row.owner }));
   }
 
+  recentJobs(sinceMs) {
+    const rows = this.db.prepare("SELECT owner,data FROM jobs WHERE created >= ? ORDER BY created DESC").all(sinceMs);
+    return rows.map(row => ({ ...JSON.parse(row.data), owner: row.owner }));
+  }
+
   append(id, stage, detail) {
     const event = { at: Date.now(), stage, ...detail };
     const inserted = this.db.prepare("INSERT INTO events(job,data) VALUES (?,?)").run(id, JSON.stringify(event));

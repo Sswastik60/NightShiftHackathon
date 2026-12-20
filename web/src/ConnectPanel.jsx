@@ -51,6 +51,12 @@ export function ConnectPanel({
   const manifestForm = useRef(null);
 
   const activeShift = state?.shifts?.find(s => ["scheduled", "queued", "running"].includes(s.status));
+  const ai = state?.ai || null;
+  const aiBlocked = Boolean(ai && (!ai.available || ai.blockedReason));
+
+  useEffect(() => {
+    if (aiBlocked && repair) setRepair(false);
+  }, [aiBlocked, repair]);
 
   useEffect(() => {
     if (urlError) setError(urlError);
@@ -128,7 +134,7 @@ export function ConnectPanel({
       const firstSupported = data.projects.find(p => p.runner !== "unsupported") || data.projects[0];
       if (firstSupported) {
         setSelectedProjectKey(firstSupported.key);
-        setSelectedFiles(firstSupported.files.slice(0, 20));
+        setSelectedFiles(firstSupported.files.slice(0, ai?.enforced ? ai.maxAiFiles : 20));
       } else {
         setSelectedProjectKey("");
         setSelectedFiles([]);
@@ -165,7 +171,7 @@ export function ConnectPanel({
 
   function selectProject(project) {
     setSelectedProjectKey(project.key);
-    setSelectedFiles(project.files.slice(0, 20));
+    setSelectedFiles(project.files.slice(0, ai?.enforced ? ai.maxAiFiles : 20));
   }
 
   function toggleFile(file) {
@@ -246,6 +252,7 @@ export function ConnectPanel({
   }
 
   const currentProject = inspection?.projects?.find(p => p.key === selectedProjectKey) || null;
+  const overAiFileCap = Boolean(ai?.enforced && repair && selectedFiles.length > ai.maxAiFiles);
 
   return (
     <motion.main
@@ -278,8 +285,22 @@ export function ConnectPanel({
             </button>
           </div>
         ) : (
-          <span className="status-pill" data-tone="slate">
-            {offline ? "Offline preview" : state?.publicMode && !state?.local ? "Public clinic ready" : "Local clinic ready"}
+          <span
+            className="status-pill"
+            data-tone={offline ? "slate" : ai && !aiBlocked ? "green" : aiBlocked ? "amber" : "slate"}
+          >
+            <span className={ai && !aiBlocked ? "live-dot is-active" : "live-dot"} />
+            {offline
+              ? "Offline preview"
+              : ai && !aiBlocked
+                ? `Tirion AI Live · $${ai.perShiftUsdCap.toFixed(2)}/shift cap`
+                : ai && !ai.available
+                  ? "Detection Only (AI key unset)"
+                  : ai?.blockedReason
+                    ? "AI Cap Reached · Detection Open"
+                    : state?.publicMode && !state?.local
+                      ? "Public clinic ready"
+                      : "Local clinic ready"}
           </span>
         )}
       </div>
@@ -533,15 +554,58 @@ export function ConnectPanel({
 
               <div className="options-two-col">
                 <div className="setup-box">
-                  <p className="field-kicker">Repair behavior</p>
-                  <label className="radio-row">
-                    <input type="radio" name="repair" checked={repair} onChange={() => setRepair(true)} />
-                    <span><strong>Diagnose & Auto-Fix (Tirion)</strong> — isolated worktree patches gated by AST + SonarJS + {state?.defaults?.proof ?? 50}× proof</span>
+                  <p className="field-kicker">Repair behavior &amp; strict spend caps</p>
+                  <label className="radio-row" style={aiBlocked ? { opacity: 0.55 } : undefined}>
+                    <input
+                      type="radio"
+                      name="repair"
+                      checked={repair}
+                      disabled={aiBlocked}
+                      onChange={() => setRepair(true)}
+                    />
+                    <span>
+                      <strong>Diagnose &amp; Auto-Fix (Tirion)</strong> — isolated worktree patches gated by AST + SonarJS + {state?.defaults?.proof ?? 50}× proof
+                    </span>
                   </label>
                   <label className="radio-row">
                     <input type="radio" name="repair" checked={!repair} onChange={() => setRepair(false)} />
                     <span><strong>Detection Only</strong> — stress-test in isolated Docker worker without invoking AI patches</span>
                   </label>
+
+                  {ai && (
+                    <div className="cap-strip" aria-label="AI auto-fix rate and spend limits">
+                      <div className="cap-grid">
+                        <div className="cap-item">
+                          <span>Per-shift cap</span>
+                          <strong className="tabular">${ai.perShiftUsdCap.toFixed(2)}</strong>
+                        </div>
+                        <div className="cap-item">
+                          <span>Daily budget (UTC)</span>
+                          <strong className="tabular">
+                            ${(ai.dailySpendUsd + (ai.dailyReservedUsd || 0)).toFixed(2)} / ${ai.dailyUsdCap.toFixed(2)}
+                          </strong>
+                        </div>
+                        <div className="cap-item">
+                          <span>Hourly rate limit</span>
+                          <strong className="tabular">
+                            {ai.userAiShiftsLastHour}/{ai.perUserPerHour} you · {ai.globalAiShiftsLastHour}/{ai.globalPerHour} global
+                          </strong>
+                        </div>
+                        <div className="cap-item">
+                          <span>Max AI suites</span>
+                          <strong className="tabular">{ai.maxAiFiles} per shift</strong>
+                        </div>
+                      </div>
+                      {ai.blockedReason && (
+                        <p className="cap-warn" role="status">{ai.blockedReason}</p>
+                      )}
+                      {overAiFileCap && (
+                        <p className="cap-warn" role="status">
+                          Public AI auto-fix is capped at {ai.maxAiFiles} suites per shift ({selectedFiles.length} selected). Uncheck extra suites or switch to Detection Only.
+                        </p>
+                      )}
+                    </div>
+                  )}
                 </div>
 
                 <div className="setup-box">
@@ -580,11 +644,12 @@ export function ConnectPanel({
               <footer className="doc-footer">
                 <p className="muted-note">
                   Defaults: {state?.defaults?.hunt ?? 20}× hunt · {state?.defaults?.proof ?? 50}× proof · <code>--network=none</code> Docker sandbox
+                  {ai?.enforced ? ` · Hard cap $${ai.perShiftUsdCap.toFixed(2)}/shift` : ""}
                 </p>
                 <button
                   type="button"
                   className="glass-btn is-solid"
-                  disabled={Boolean(busy) || Boolean(activeShift) || !currentProject || currentProject.runner === "unsupported" || !selectedFiles.length}
+                  disabled={Boolean(busy) || Boolean(activeShift) || !currentProject || currentProject.runner === "unsupported" || !selectedFiles.length || overAiFileCap}
                   onClick={() => launchShift(false)}
                 >
                   {busy || (scheduleMode === "later" ? "Schedule Night Shift" : "Start Night Shift")}

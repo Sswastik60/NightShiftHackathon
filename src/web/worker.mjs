@@ -158,9 +158,10 @@ export async function createWorker({ source, project, signal, progress }) {
     volumeCreated = true;
     const name = volume + "-install";
     try {
+      const installCmd = plan.command + (project.runner === "vitest" ? " && mkdir -p /work/node_modules/.vite-temp /work/node_modules/.vite" : "");
       const built = await docker([
         "run", "-i", "--rm", "--name", name, ...limits, mount, "-w", "/work",
-        image, "timeout", "-k", "5", "180", "sh", "-ec", "tar -xf - && " + plan.command
+        image, "timeout", "-k", "5", "180", "sh", "-ec", "tar -xf - && " + installCmd
       ], { input: await packFiles(plan.entries), timeoutMs: 195_000, name, signal });
       requireThat(built.code === 0, "Dependency setup failed. " + scrub(built.output.slice(-600)));
     } catch (err) {
@@ -184,6 +185,10 @@ export async function createWorker({ source, project, signal, progress }) {
     const result = await docker([
       "run", "-i", "--rm", "--name", name, ...limits, "--network=none",
       ...(plan ? [mount + ",readonly"] : []),
+      ...(plan && project.runner === "vitest" ? [
+        "--tmpfs=/work/node_modules/.vite-temp:rw,nosuid,nodev,size=32m,uid=1000,gid=1000,mode=0700",
+        "--tmpfs=/work/node_modules/.vite:rw,nosuid,nodev,size=32m,uid=1000,gid=1000,mode=0700"
+      ] : []),
       "--tmpfs=/work/project:rw,nosuid,nodev,size=384m,uid=1000,gid=1000,mode=0700",
       "-e", "FLAKECLINIC_STRESS_ITERATION=" + iteration,
       image, "timeout", "-k", "2", "35", "sh", "-ec",

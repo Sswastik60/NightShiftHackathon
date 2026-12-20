@@ -156,7 +156,9 @@ export function Report({
             <div className="hero-meta-item">
               <span>Shift cost</span>
               <strong className="tabular">
-                {report.spent !== null ? `$${report.spent.toFixed(4)}` : "—"}
+                {report.spent !== null
+                  ? `$${report.spent.toFixed(4)}${report.budget ? ` / $${report.budget.toFixed(2)}` : ""}`
+                  : "—"}
               </strong>
             </div>
           </div>

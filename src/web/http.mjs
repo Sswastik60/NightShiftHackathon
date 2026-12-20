@@ -149,7 +149,8 @@ export function createHandler({ origin, local, publicMode = false, auth, github,
           user: session.user, csrf: session.csrf, connected: !!(session.user && store.secret(session.owner)),
           appConfigured: Boolean(auth.credentials()), local, publicMode,
           shifts: store.jobs(session.owner).map(summary),
-          defaults: { hunt: config.huntRuns, proof: config.proofRuns, budget: config.maxShiftUsd }
+          defaults: { hunt: config.huntRuns, proof: config.proofRuns, budget: config.maxShiftUsd },
+          ai: typeof clinic.quota === "function" ? clinic.quota(session.owner) : null
         });
       }
       if (post) requireThat(req.headers.origin === origin && req.headers["x-clinic-csrf"] === session.csrf,

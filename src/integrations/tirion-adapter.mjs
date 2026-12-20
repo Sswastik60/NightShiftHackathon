@@ -1,3 +1,4 @@
+import { spawnSync } from "node:child_process";
 import { randomBytes } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -36,6 +37,8 @@ function buildWindowsSafeEnv() {
     "APPDATA",
     "USERPROFILE",
     "HOME",
+    "XDG_CONFIG_HOME",
+    "XDG_DATA_HOME",
     "SystemRoot",
     "COMSPEC",
     "TIRION_HOME",
@@ -48,7 +51,94 @@ function buildWindowsSafeEnv() {
       env[key] = process.env[key];
     }
   }
+  const googleKey = process.env.TIRION_GOOGLE_KEY || process.env.GOOGLE_API_KEY || process.env.GEMINI_API_KEY;
+  if (googleKey) {
+    env.GOOGLE_API_KEY = googleKey;
+    env.TIRION_GOOGLE_KEY = googleKey;
+  }
+  const groqKey = process.env.TIRION_GROQ_KEY || process.env.GROQ_API_KEY;
+  if (groqKey) {
+    env.GROQ_API_KEY = groqKey;
+    env.TIRION_GROQ_KEY = groqKey;
+  }
   return env;
+}
+
+/**
+ * Configure Tirion credentials inside TIRION_HOME from environment variables (piped via stdin,
+ * never via CLI args or logs) and report whether live AI auto-fix is ready on this host.
+ * On local developer machines, leaves existing user credentials untouched.
+ */
+export function bootstrapTirionAuth(config, { local = false } = {}) {
+  const provider = config.tirionProvider || "google";
+  const model = config.tirionModel || "gemini-3.1-flash-lite";
+  const fallbackModels = config.tirionFallbackModels || [];
+  const env = buildWindowsSafeEnv();
+  const ver = spawnSync(config.tirionBin, ["--version"], {
+    env,
+    encoding: "utf8",
+    timeout: 8000,
+    windowsHide: true
+  });
+  const binaryFound = ver.status === 0;
+  if (!binaryFound) {
+    return {
+      binaryFound: false,
+      available: false,
+      provider,
+      model,
+      fallbackModels,
+      reason: "Tirion runtime is not installed on this server."
+    };
+  }
+
+  const googleKey = env.GOOGLE_API_KEY || "";
+  const groqKey = env.GROQ_API_KEY || "";
+  const configured = new Set();
+  const pairs = [
+    ["google", googleKey],
+    ["groq", groqKey]
+  ];
+  for (const [name, value] of pairs) {
+    if (!value) continue;
+    if (local) {
+      configured.add(name);
+      continue;
+    }
+    const setRes = spawnSync(config.tirionBin, ["auth", "set", name], {
+      env,
+      input: value + "\n",
+      encoding: "utf8",
+      timeout: 15_000,
+      windowsHide: true
+    });
+    if (setRes.status === 0) configured.add(name);
+  }
+
+  if (!local && !configured.has(provider)) {
+    const statusRes = spawnSync(config.tirionBin, ["auth", "status"], {
+      env,
+      encoding: "utf8",
+      timeout: 10_000,
+      windowsHide: true
+    });
+    const pattern = new RegExp(`^${provider}\\s+\\+\\s+ok\\b`, "m");
+    if (pattern.test(statusRes.stdout || "")) {
+      configured.add(provider);
+    }
+  }
+
+  const available = local ? true : configured.has(provider);
+  return {
+    binaryFound: true,
+    available,
+    provider,
+    model,
+    fallbackModels,
+    reason: available
+      ? null
+      : `Add ${provider === "google" ? "GEMINI_API_KEY (or GOOGLE_API_KEY)" : `${provider.toUpperCase()}_API_KEY`} in server environment variables to enable live AI auto-fix.`
+  };
 }
 
 /**

@@ -74,13 +74,90 @@ export function selection(body, inspection, now = Date.now()) {
 }
 
 export class Clinic extends EventEmitter {
-  constructor({ store, root, config, github, tokenFor, worker = createWorker, maxWorkers = 2 }) {
+  constructor({ store, root, config, github, tokenFor, worker = createWorker, maxWorkers = 2, aiStatus = null, publicMode = false }) {
     super();
     this.setMaxListeners(100);
-    Object.assign(this, { store, root, config, github, tokenFor, worker, maxWorkers });
+    Object.assign(this, { store, root, config, github, tokenFor, worker, maxWorkers, publicMode });
+    this.aiStatus = aiStatus || {
+      available: true,
+      binaryFound: true,
+      provider: config.tirionProvider || "google",
+      model: config.tirionModel || "gemini-3.1-flash-lite",
+      reason: null
+    };
     this.active = new Map();
     this.deciding = new Set();
     this.closing = false;
+  }
+
+  quota(owner, now = Date.now()) {
+    const perShiftUsdCap = Number(this.config.maxShiftUsd ?? 2.5);
+    const dailyUsdCap = Number(this.config.dailyUsdCap ?? 1.0);
+    const perUserPerHour = Math.max(1, Math.floor(Number(this.config.maxAiShiftsPerHour ?? 2)));
+    const globalPerHour = Math.max(1, Math.floor(Number(this.config.globalAiShiftsPerHour ?? 6)));
+    const maxAiFiles = Math.max(1, Math.floor(Number(this.config.maxAiFiles ?? 8)));
+    const enforceCaps = Boolean(this.publicMode || this.config.enforceAiCaps);
+
+    const utcDayStart = Date.UTC(new Date(now).getUTCFullYear(), new Date(now).getUTCMonth(), new Date(now).getUTCDate());
+    const hourStart = now - 3600_000;
+    const recent = typeof this.store.recentJobs === "function" ? this.store.recentJobs(Math.min(utcDayStart, hourStart)) : [];
+    const aiJobs = recent.filter(job => !job.demo && job.repair);
+
+    let dailySpendUsd = 0;
+    let dailyReservedUsd = 0;
+    let userAiShiftsLastHour = 0;
+    let globalAiShiftsLastHour = 0;
+
+    for (const job of aiJobs) {
+      if (job.created >= utcDayStart) {
+        if (active.has(job.status)) {
+          dailyReservedUsd += Number(job.budgetCap ?? perShiftUsdCap);
+        } else {
+          dailySpendUsd += Number(job.report?.usage?.totalCostUsd ?? 0);
+        }
+      }
+      if (job.created >= hourStart && job.status !== "cancelled") {
+        globalAiShiftsLastHour++;
+        if (owner && job.owner === owner) userAiShiftsLastHour++;
+      }
+    }
+
+    dailySpendUsd = Number(dailySpendUsd.toFixed(4));
+    dailyReservedUsd = Number(dailyReservedUsd.toFixed(4));
+    const dailyRemainingUsd = Math.max(0, Number((dailyUsdCap - dailySpendUsd - dailyReservedUsd).toFixed(4)));
+
+    let blockedReason = null;
+    let blockedStatus = 429;
+    if (!this.aiStatus.available) {
+      blockedReason = this.aiStatus.reason || "Live AI auto-fix is unavailable on this server.";
+      blockedStatus = 503;
+    } else if (enforceCaps && dailyRemainingUsd < 0.005) {
+      blockedReason = `Daily AI spend cap reached ($${dailySpendUsd.toFixed(2)} / $${dailyUsdCap.toFixed(2)} UTC). Resets at 00:00 UTC — Detection Only remains open.`;
+    } else if (enforceCaps && userAiShiftsLastHour >= perUserPerHour) {
+      blockedReason = `Hourly limit reached (${userAiShiftsLastHour}/${perUserPerHour} AI auto-fix shifts/hr). Try again later or run Detection Only.`;
+    } else if (enforceCaps && globalAiShiftsLastHour >= globalPerHour) {
+      blockedReason = `Global hourly AI limit reached (${globalAiShiftsLastHour}/${globalPerHour} shifts/hr). Try again shortly or run Detection Only.`;
+    }
+
+    return {
+      available: Boolean(this.aiStatus.available),
+      provider: this.aiStatus.provider,
+      model: this.aiStatus.model,
+      reason: this.aiStatus.reason || null,
+      enforced: enforceCaps,
+      perShiftUsdCap: Number(perShiftUsdCap.toFixed(2)),
+      dailyUsdCap: Number(dailyUsdCap.toFixed(2)),
+      dailySpendUsd,
+      dailyReservedUsd,
+      dailyRemainingUsd,
+      perUserPerHour,
+      userAiShiftsLastHour,
+      globalPerHour,
+      globalAiShiftsLastHour,
+      maxAiFiles,
+      blockedReason,
+      blockedStatus
+    };
   }
 
   start() {
@@ -99,8 +176,19 @@ export class Clinic extends EventEmitter {
   create(session, body) {
     requireThat(!this.store.jobs(session.owner).some(job => active.has(job.status)), "You already have a shift in progress.", 409);
     const opts = selection(body, session.inspection);
+    let budgetCap = Number(this.config.maxShiftUsd ?? 2.5);
+    if (!opts.demo && opts.repair) {
+      const q = this.quota(session.owner);
+      requireThat(!q.blockedReason, q.blockedReason, q.blockedStatus);
+      if (q.enforced) {
+        requireThat(opts.files.length <= q.maxAiFiles,
+          `Public AI auto-fix is capped at ${q.maxAiFiles} test suites per shift (you selected ${opts.files.length}). Trim your selection or switch to Detection Only.`, 400);
+        budgetCap = Math.min(q.perShiftUsdCap, q.dailyRemainingUsd);
+      }
+    }
     const job = {
       ...opts, id: randomUUID(), owner: session.owner, created: Date.now(),
+      budgetCap,
       huntRuns: this.config.huntRuns, proofRuns: this.config.proofRuns,
       totalFiles: opts.files.length, status: opts.startAt > Date.now() ? "scheduled" : "queued"
     };
@@ -163,6 +251,7 @@ export class Clinic extends EventEmitter {
       let completed = 0;
       const config = {
         ...this.config, rootDir: dir, skipProjectSnapshot: true, captureDiff: true,
+        maxShiftUsd: job.budgetCap ?? this.config.maxShiftUsd,
         slackWebhookUrl: null, discordWebhookUrl: null, restrictedRepair: true, useOutputSchema: true,
         signal, watchUntil: job.watchUntil, watchClean: true, testFiles: job.files,
         huntRuns: job.huntRuns, proofRuns: job.proofRuns,

@@ -104,7 +104,12 @@ flowchart TD
   - `0` skipped, disabled, or weakened assertions (`.skip`, `.only`, `todo`, `process.exit(0)`, test `setTimeout` padding, or net assertion removals are automatically rejected and reverted).
   - `0` silent writes to `main` (all fixes stay isolated on `flakeclinic/cure-*` branches until explicit `npm run approve -- <id>`).
   - **Honest Quarantine:** Deterministic `0/N` product bugs (e.g., `showcase-target/test/invoice-tax.test.mjs`) are escalated immediately at Scout with `$0` LLM spend rather than guessed over.
-  - **Hard Spend Cap:** Enforces `FLAKECLINIC_MAX_SHIFT_USD` (default `$2.50`) before invoking LLM steps.
+  - **Hard Spend & Public Rate Caps (Visible Live in `/app/#connect`):**
+  - Per-shift cap: `FLAKECLINIC_MAX_SHIFT_USD` (`$0.15` on public Zerops, `$2.50` default CLI).
+  - Global daily UTC budget: `FLAKECLINIC_DAILY_USD_CAP` (`$1.00/day` on public Zerops; active shifts reserve their cap upfront to prevent concurrent overshoot).
+  - Rate limits: `FLAKECLINIC_MAX_AI_SHIFTS_PER_HOUR` (`2/hr` per visitor) and `FLAKECLINIC_GLOBAL_AI_SHIFTS_PER_HOUR` (`6/hr` globally).
+  - Suite cap: `FLAKECLINIC_MAX_AI_FILES` (`8` suites per public AI auto-fix shift; Detection Only stays open).
+- **Real-World Validation:** See [`docs/REAL_WORLD_RESULTS.md`](docs/REAL_WORLD_RESULTS.md) for full before/after screenshots, diffs, and honest quarantines across 3 public repos (`BlaZe08-Dev/flakeprint-demo-node`, `BlaZe08-Dev/flakeprint-demo-python`, and `shayki-organization/flaky-demo-jest` — 17 suites tested for **`$0.0319`** total spend).
   - **SSRF, CSRF & Secret Protection:** Validates target/webhook URLs against loopback/private IP ranges, protects sessions with HttpOnly cookies, and keeps credentials out of git and sandboxed worker/inference environments.
 
 ---

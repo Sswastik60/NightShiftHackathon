@@ -1978,3 +1978,51 @@ summary:focus-visible {
       opacity 0.2s ease;
   }
 }
+
+.cap-strip {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: rgba(7, 32, 28, 0.55);
+}
+
+.cap-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 14px;
+}
+
+.cap-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cap-item span {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.cap-item strong {
+  font-size: 12.5px;
+  font-weight: 550;
+  color: var(--ink);
+}
+
+.cap-warn {
+  margin: 10px 0 0;
+  padding-top: 9px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  line-height: 1.45;
+  color: #ff9a85;
+}
+
+@media (max-width: 540px) {
+  .cap-grid {
+    grid-template-columns: 1fr;
+  }
+}

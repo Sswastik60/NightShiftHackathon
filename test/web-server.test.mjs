@@ -240,3 +240,95 @@ test("web server API handles session CSRF, public repo inspect, SSE live stream,
   assert.equal(manifestPayload.manifest.default_permissions.pull_requests, "write");
   assert.equal(createHash("sha256").update("ok").digest("hex").length, 64);
 });
+
+test("public AI auto-fix enforces availability, max files, hourly limits, and daily USD spend cap", async (t) => {
+  const { Clinic } = await import("../src/web/clinic.mjs");
+  const { ClinicStore } = await import("../src/web/store.mjs");
+  const dir = mkdtempSync(join(tmpdir(), "flakeclinic-cap-test-"));
+  const store = new ClinicStore(dir);
+  t.after(() => {
+    store.close();
+    rmSync(dir, { recursive: true, force: true });
+  });
+
+  const makeInspection = (files) => ({
+    repo: "owner/repo",
+    branch: "main",
+    sha: "a".repeat(40),
+    authenticated: false,
+    canWrite: false,
+    expires: Date.now() + 60_000,
+    projects: [{ key: "js:", dir: "", runner: "node", files }]
+  });
+  const baseBody = (files, repair = true) => ({
+    demo: false,
+    repo: "owner/repo",
+    branch: "main",
+    sha: "a".repeat(40),
+    project: "js:",
+    runner: "node",
+    files,
+    repair,
+    startAt: Date.now() + 600_000
+  });
+  const config = {
+    maxShiftUsd: 0.15,
+    dailyUsdCap: 0.25,
+    maxAiShiftsPerHour: 2,
+    globalAiShiftsPerHour: 3,
+    maxAiFiles: 2,
+    huntRuns: 4,
+    proofRuns: 6
+  };
+
+  // 1) Unavailable AI rejects repair:true with 503 while repair:false still works
+  const offlineClinic = new Clinic({
+    store,
+    root: join(dir, "shifts"),
+    config,
+    publicMode: true,
+    aiStatus: { available: false, binaryFound: false, provider: "google", model: "gemini-3.1-flash-lite", reason: "No key." }
+  });
+  const s1 = store.createSession().session;
+  s1.inspection = makeInspection(["test/a.test.mjs", "test/b.test.mjs", "test/c.test.mjs"]);
+  assert.throws(() => offlineClinic.create(s1, baseBody(["test/a.test.mjs"], true)), (err) => err.status === 503);
+  const detectOnly = offlineClinic.create(s1, baseBody(["test/a.test.mjs", "test/b.test.mjs", "test/c.test.mjs"], false));
+  assert.equal(detectOnly.status, "scheduled");
+  offlineClinic.cancel(s1, detectOnly.id);
+
+  // 2) Enforces maxAiFiles, per-shift daily reservation, and per-user/global hourly caps
+  const liveClinic = new Clinic({
+    store,
+    root: join(dir, "shifts"),
+    config,
+    publicMode: true,
+    aiStatus: { available: true, binaryFound: true, provider: "google", model: "gemini-3.1-flash-lite", reason: null }
+  });
+  assert.throws(() => liveClinic.create(s1, baseBody(["test/a.test.mjs", "test/b.test.mjs", "test/c.test.mjs"], true)),
+    (err) => err.status === 400 && /capped at 2/.test(err.message));
+
+  const j1 = liveClinic.create(s1, baseBody(["test/a.test.mjs"], true));
+  const qAfter1 = liveClinic.quota(s1.owner);
+  assert.equal(qAfter1.dailyReservedUsd, 0.15);
+  assert.equal(qAfter1.dailyRemainingUsd, 0.1);
+  assert.equal(qAfter1.userAiShiftsLastHour, 1);
+
+  // Second user can still run one clamped shift ($0.10 left of $0.25 daily cap)
+  const s2 = store.createSession().session;
+  s2.inspection = makeInspection(["test/a.test.mjs"]);
+  const j2 = liveClinic.create(s2, baseBody(["test/a.test.mjs"], true));
+  assert.equal(store.job(j2.id).budgetCap, 0.1);
+  assert.equal(liveClinic.quota(s2.owner).dailyRemainingUsd, 0);
+
+  // Third user is blocked by the global daily budget cap (429) while Detection Only stays open
+  const s3 = store.createSession().session;
+  s3.inspection = makeInspection(["test/a.test.mjs"]);
+  assert.throws(() => liveClinic.create(s3, baseBody(["test/a.test.mjs"], true)), (err) => err.status === 429 && /Daily AI spend cap/.test(err.message));
+  const j3Detect = liveClinic.create(s3, baseBody(["test/a.test.mjs"], false));
+  assert.equal(j3Detect.status, "scheduled");
+
+  liveClinic.cancel(s1, j1.id);
+  liveClinic.cancel(s2, j2.id);
+  liveClinic.cancel(s3, j3Detect.id);
+  assert.equal(liveClinic.quota(s1.owner).dailyReservedUsd, 0);
+});

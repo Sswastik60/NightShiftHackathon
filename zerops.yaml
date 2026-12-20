@@ -28,7 +28,11 @@ zerops:
       envVariables:
         CLINIC_ORIGIN: "https://app-1ab4-5173.prg1.zerops.app"
         CLINIC_PUBLIC_MODE: "1"
-        FLAKECLINIC_MAX_SHIFT_USD: "2.50"
+        FLAKECLINIC_MAX_SHIFT_USD: "0.15"
+        FLAKECLINIC_DAILY_USD_CAP: "1.00"
+        FLAKECLINIC_MAX_AI_SHIFTS_PER_HOUR: "2"
+        FLAKECLINIC_GLOBAL_AI_SHIFTS_PER_HOUR: "6"
+        FLAKECLINIC_MAX_AI_FILES: "8"
         FLAKECLINIC_HUNT_RUNS: "12"
         FLAKECLINIC_PROOF_RUNS: "20"
       prepareCommands:

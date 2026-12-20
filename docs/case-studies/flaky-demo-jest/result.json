@@ -1,0 +1,684 @@
+{
+  "repo": "shayki-organization/flaky-demo-jest",
+  "slug": "flaky-demo-jest",
+  "shiftId": "3fdb20ac-e487-4836-9511-dfc5fdc00704",
+  "elapsedSec": 86,
+  "details": {
+    "id": "3fdb20ac-e487-4836-9511-dfc5fdc00704",
+    "created": 1797711582266,
+    "status": "completed",
+    "repo": "shayki-organization/flaky-demo-jest",
+    "branch": "main",
+    "sha": "311464241fc52511255fdb0dba5ac3e57cbf085e",
+    "demo": false,
+    "runner": "jest",
+    "startAt": 1797711582265,
+    "watchUntil": 0,
+    "started": 1797711582269,
+    "finished": 1797711668647,
+    "canWrite": false,
+    "repair": true,
+    "huntRuns": 12,
+    "proofRuns": 20,
+    "last": {
+      "at": 1797711668647,
+      "stage": "completed",
+      "seq": 477
+    },
+    "totalFiles": 2,
+    "dir": "",
+    "files": [
+      "broken/broken.test.js",
+      "src/timeparse.test.js"
+    ],
+    "report": {
+      "shiftId": "3fdb20ac-e487-4836-9511-dfc5fdc00704",
+      "startedAt": "2026-12-19T20:19:54.842Z",
+      "completedAt": "2026-12-19T20:21:08.641Z",
+      "recoveries": 0,
+      "sweeps": 1,
+      "executiveSummary": "Morning handover for shift-1797711594842: 1/1 flaky suites cured (100%), 1 quarantined, 0 crash recovery events, $0.004141 spent / $2.5 cap. [Omega verified]",
+      "sonarQube": null,
+      "usage": {
+        "totalCostUsd": 0.004141,
+        "totalInputTokens": 11498,
+        "totalOutputTokens": 845
+      },
+      "budget": 2.5,
+      "items": [
+        {
+          "id": "src-timeparse.test.js",
+          "testFile": "src/timeparse.test.js",
+          "status": "READY_FOR_APPROVAL",
+          "initialClassification": "FLAKY",
+          "initialPassed": 2,
+          "initialTotal": 12,
+          "proofPassed": 20,
+          "proofTotal": 20,
+          "rootCauseCategory": "flaky_test",
+          "diagnosisSummary": "The test file 'src/timeparse.test.js' contains tests that intentionally fail based on 'Math.random()' and 'process.env.GITHUB_RUN_ATTEMPT', simulating non-deterministic behavior that causes flaky test results.",
+          "fixStrategy": "Remove the artificial 'Math.random()' failure conditions and the environment-variable-based failure check in the 'flaky timeparse' describe block, as these do not represent actual bugs in the application code.",
+          "branchName": "flakeclinic/cure-src-timeparse.test.js",
+          "commitSha": "935d2ca4cba12f5908ce6af3d9d321d61489fe00",
+          "diff": "diff --git a/src/timeparse.test.js b/src/timeparse.test.js\nindex 359ee60..3ec5652 100644\n--- a/src/timeparse.test.js\n+++ b/src/timeparse.test.js\n@@ -20,30 +20,18 @@ describe('timeparse', () => {\n \n describe('flaky timeparse', () => {\n   it('flaky: parses timestamp under load', () => {\n-    if (Math.random() < 0.4) {\n-      throw new Error('flaky: simulated timeout while parsing timestamp');\n-    }\n     expect(parseTimestamp('2026-01-01T00:00:00Z')).toBe(Date.parse('2026-01-01T00:00:00Z'));\n   });\n \n   it('flaky: formats timestamp under contention', () => {\n-    if (Math.random() < 0.4) {\n-      throw new Error('flaky: simulated cache miss while formatting');\n-    }\n     expect(formatTimestamp(0)).toBe('1970-01-01T00:00:00.000Z');\n   });\n \n   it('flaky: fails on first attempt only', () => {\n-    if (process.env.GITHUB_RUN_ATTEMPT === '1') {\n-      throw new Error('flaky: simulated first-attempt failure (GITHUB_RUN_ATTEMPT=1)');\n-    }\n     expect(parseTimestamp('2026-01-01T00:00:00Z')).toBe(Date.parse('2026-01-01T00:00:00Z'));\n   });\n \n   it('flaky: validates input under race', () => {\n-    if (Math.random() < 0.4) {\n-      throw new Error('flaky: simulated race in validator');\n-    }\n     expect(() => parseTimestamp('???')).toThrow('invalid timestamp');\n   });\n });",
+          "diffStats": {
+            "filesChanged": 1,
+            "changedFiles": [
+              "src/timeparse.test.js"
+            ],
+            "linesAdded": 0,
+            "linesRemoved": 12,
+            "addedAssertions": 0,
+            "removedAssertions": 0
+          },
+          "sonarPreGatePassed": true,
+          "costUsd": 0.004141,
+          "inputTokens": 11498,
+          "outputTokens": 845,
+          "quarantineReason": "",
+          "sampleError": "\n    ✕ flaky: validates input under race (1 ms)\n\n  ● flaky timeparse › flaky: formats timestamp under contention\n\n    flaky: simulated cache miss while formatting\n\n      29 |   it('flaky: formats timestamp under contention', () => {\n      30 |     if (Math.random() < 0.4) {\n    > 31 |       throw new Error('flaky: simulated cache miss while formatting');\n         |             ^\n      32 |     }\n      33 |     expect(formatTimestamp(0)).toBe('1970-01-01T00:00:00.000Z');\n      34 |   });\n\n      at Object.<anonymous> (src/timeparse.test.js:31:13)\n\n  ● flaky timeparse › flaky: validates input under race\n\n    flaky: simulated race in validator\n\n      43 |   it('flaky: validates input under race', () => {\n      44 |     if (Math.random() < 0.4) {\n    > 45 |       throw new Error('flaky: simulated race in validator');\n         |             ^\n      46 |     }\n      47 |     expect(() => parseTimestamp('???')).toThrow('invalid timestamp');\n      48 |   });\n\n      at Object.<anonymous> (src/timeparse.test.js:45:13)\n\nTest Suites: 1 failed, 1 total\nTests:       2 failed, 6 passed, 8 total\nSnapshots:   0 total\nTime:        0.683 s\nRan all test suites within paths \"./src/timeparse.test.js\".\n",
+          "avgMs": 1667,
+          "proofExecuted": 20
+        },
+        {
+          "id": "broken-broken.test.js",
+          "testFile": "broken/broken.test.js",
+          "status": "QUARANTINED",
+          "initialClassification": "DETERMINISTIC_FAIL",
+          "initialPassed": 0,
+          "initialTotal": 12,
+          "proofPassed": 0,
+          "proofTotal": 20,
+          "rootCauseCategory": "deterministic-app-bug",
+          "diagnosisSummary": "Deterministic 0/12 failure. Check the failure trace and environment before changing the code.",
+          "quarantineReason": "Deterministic 0/12 failure. Check the failure trace and environment before changing the code.",
+          "costUsd": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "sampleError": "No tests found, exiting with code 1\nRun with `--passWithNoTests` to exit with code 0\nNo files found in /work/project.\nMake sure Jest's configuration does not exclude this directory.\nTo set up Jest, make sure a package.json file exists.\nJest Documentation: https://jestjs.io/docs/configuration\nFiles: \"./broken/broken.test.js\"\n",
+          "avgMs": 1080,
+          "proofExecuted": 0
+        }
+      ]
+    },
+    "events": [
+      {
+        "seq": 421,
+        "at": 1797711582266,
+        "stage": "queued"
+      },
+      {
+        "seq": 422,
+        "at": 1797711582269,
+        "stage": "prepare",
+        "resume": false
+      },
+      {
+        "seq": 423,
+        "at": 1797711583526,
+        "stage": "download",
+        "files": 11,
+        "skipped": 0
+      },
+      {
+        "seq": 424,
+        "at": 1797711583794,
+        "stage": "install",
+        "runner": "jest"
+      },
+      {
+        "seq": 425,
+        "at": 1797711596884,
+        "stage": "hunt",
+        "testFile": "src/timeparse.test.js",
+        "iteration": 1,
+        "passed": 0,
+        "total": 12,
+        "ok": false,
+        "completed": 1,
+        "attempts": 24
+      },
+      {
+        "seq": 426,
+        "at": 1797711598347,
+        "stage": "hunt",
+        "testFile": "broken/broken.test.js",
+        "iteration": 1,
+        "passed": 0,
+        "total": 12,
+        "ok": false,
+        "completed": 2,
+        "attempts": 24
+      },
+      {
+        "seq": 427,
+        "at": 1797711599739,
+        "stage": "hunt",
+        "testFile": "broken/broken.test.js",
+        "iteration": 2,
+        "passed": 0,
+        "total": 12,
+        "ok": false,
+        "completed": 3,
+        "attempts": 24
+      },
+      {
+        "seq": 428,
+        "at": 1797711601660,
+        "stage": "hunt",
+        "testFile": "src/timeparse.test.js",
+        "iteration": 2,
+        "passed": 0,
+        "total": 12,
+        "ok": false,
+        "completed": 4,
+        "attempts": 24
+      },
+      {
+        "seq": 429,
+        "at": 1797711603166,
+        "stage": "hunt",
+        "testFile": "src/timeparse.test.js",
+        "iteration": 3,
+        "passed": 0,
+        "total": 12,
+        "ok": false,
+        "completed": 5,
+        "attempts": 24
+      },
+      {
+        "seq": 430,
+        "at": 1797711604090,
+        "stage": "hunt",
+        "testFile": "broken/broken.test.js",
+        "iteration": 3,
+        "passed": 0,
+        "total": 12,
+        "ok": false,
+        "completed": 6,
+        "attempts": 24
+      },
+      {
+        "seq": 431,
+        "at": 1797711605037,
+        "stage": "hunt",
+        "testFile": "broken/broken.test.js",
+        "iteration": 4,
+        "passed": 0,
+        "total": 12,
+        "ok": false,
+        "completed": 7,
+        "attempts": 24
+      },
+      {
+        "seq": 432,
+        "at": 1797711606433,
+        "stage": "hunt",
+        "testFile": "src/timeparse.test.js",
+        "iteration": 4,
+        "passed": 1,
+        "total": 12,
+        "ok": true,
+        "completed": 8,
+        "attempts": 24
+      },
+      {
+        "seq": 433,
+        "at": 1797711608036,
+        "stage": "hunt",
+        "testFile": "src/timeparse.test.js",
+        "iteration": 5,
+        "passed": 2,
+        "total": 12,
+        "ok": true,
+        "completed": 9,
+        "attempts": 24
+      },
+      {
+        "seq": 434,
+        "at": 1797711609242,
+        "stage": "hunt",
+        "testFile": "broken/broken.test.js",
+        "iteration": 5,
+        "passed": 0,
+        "total": 12,
+        "ok": false,
+        "completed": 10,
+        "attempts": 24
+      },
+      {
+        "seq": 435,
+        "at": 1797711611074,
+        "stage": "hunt",
+        "testFile": "src/timeparse.test.js",
+        "iteration": 6,
+        "passed": 2,
+        "total": 12,
+        "ok": false,
+        "completed": 11,
+        "attempts": 24
+      },
+      {
+        "seq": 436,
+        "at": 1797711612144,
+        "stage": "hunt",
+        "testFile": "broken/broken.test.js",
+        "iteration": 6,
+        "passed": 0,
+        "total": 12,
+        "ok": false,
+        "completed": 12,
+        "attempts": 24
+      },
+      {
+        "seq": 437,
+        "at": 1797711613833,
+        "stage": "hunt",
+        "testFile": "src/timeparse.test.js",
+        "iteration": 7,
+        "passed": 2,
+        "total": 12,
+        "ok": false,
+        "completed": 13,
+        "attempts": 24
+      },
+      {
+        "seq": 438,
+        "at": 1797711614798,
+        "stage": "hunt",
+        "testFile": "broken/broken.test.js",
+        "iteration": 7,
+        "passed": 0,
+        "total": 12,
+        "ok": false,
+        "completed": 14,
+        "attempts": 24
+      },
+      {
+        "seq": 439,
+        "at": 1797711616472,
+        "stage": "hunt",
+        "testFile": "src/timeparse.test.js",
+        "iteration": 8,
+        "passed": 2,
+        "total": 12,
+        "ok": false,
+        "completed": 15,
+        "attempts": 24
+      },
+      {
+        "seq": 440,
+        "at": 1797711617636,
+        "stage": "hunt",
+        "testFile": "broken/broken.test.js",
+        "iteration": 8,
+        "passed": 0,
+        "total": 12,
+        "ok": false,
+        "completed": 16,
+        "attempts": 24
+      },
+      {
+        "seq": 441,
+        "at": 1797711619276,
+        "stage": "hunt",
+        "testFile": "src/timeparse.test.js",
+        "iteration": 9,
+        "passed": 2,
+        "total": 12,
+        "ok": false,
+        "completed": 17,
+        "attempts": 24
+      },
+      {
+        "seq": 442,
+        "at": 1797711620255,
+        "stage": "hunt",
+        "testFile": "broken/broken.test.js",
+        "iteration": 9,
+        "passed": 0,
+        "total": 12,
+        "ok": false,
+        "completed": 18,
+        "attempts": 24
+      },
+      {
+        "seq": 443,
+        "at": 1797711621199,
+        "stage": "hunt",
+        "testFile": "broken/broken.test.js",
+        "iteration": 10,
+        "passed": 0,
+        "total": 12,
+        "ok": false,
+        "completed": 19,
+        "attempts": 24
+      },
+      {
+        "seq": 444,
+        "at": 1797711622894,
+        "stage": "hunt",
+        "testFile": "src/timeparse.test.js",
+        "iteration": 10,
+        "passed": 2,
+        "total": 12,
+        "ok": false,
+        "completed": 20,
+        "attempts": 24
+      },
+      {
+        "seq": 445,
+        "at": 1797711624459,
+        "stage": "hunt",
+        "testFile": "src/timeparse.test.js",
+        "iteration": 11,
+        "passed": 2,
+        "total": 12,
+        "ok": false,
+        "completed": 21,
+        "attempts": 24
+      },
+      {
+        "seq": 446,
+        "at": 1797711625392,
+        "stage": "hunt",
+        "testFile": "broken/broken.test.js",
+        "iteration": 11,
+        "passed": 0,
+        "total": 12,
+        "ok": false,
+        "completed": 22,
+        "attempts": 24
+      },
+      {
+        "seq": 447,
+        "at": 1797711626871,
+        "stage": "hunt",
+        "testFile": "src/timeparse.test.js",
+        "iteration": 12,
+        "passed": 2,
+        "total": 12,
+        "ok": false,
+        "completed": 23,
+        "attempts": 24
+      },
+      {
+        "seq": 448,
+        "at": 1797711627875,
+        "stage": "hunt",
+        "testFile": "broken/broken.test.js",
+        "iteration": 12,
+        "passed": 0,
+        "total": 12,
+        "ok": false,
+        "completed": 24,
+        "attempts": 24
+      },
+      {
+        "seq": 449,
+        "at": 1797711627881,
+        "stage": "scout",
+        "total": 2,
+        "flaky": 1,
+        "broken": 1,
+        "clean": 0
+      },
+      {
+        "seq": 450,
+        "at": 1797711627891,
+        "stage": "diagnose",
+        "testFile": "src/timeparse.test.js",
+        "passed": 2,
+        "total": 12
+      },
+      {
+        "seq": 451,
+        "at": 1797711632290,
+        "stage": "cure",
+        "testFile": "src/timeparse.test.js",
+        "summary": "The test file 'src/timeparse.test.js' contains tests that intentionally fail based on 'Math.random()' and 'process.env.GITHUB_RUN_ATTEMPT', simulating non-deterministic behavior that causes flaky test results."
+      },
+      {
+        "seq": 452,
+        "at": 1797711638490,
+        "stage": "verify",
+        "testFile": "src/timeparse.test.js",
+        "total": 20
+      },
+      {
+        "seq": 453,
+        "at": 1797711640377,
+        "stage": "proof",
+        "testFile": "src/timeparse.test.js",
+        "iteration": 1,
+        "passed": 1,
+        "total": 20,
+        "ok": true
+      },
+      {
+        "seq": 454,
+        "at": 1797711641863,
+        "stage": "proof",
+        "testFile": "src/timeparse.test.js",
+        "iteration": 2,
+        "passed": 2,
+        "total": 20,
+        "ok": true
+      },
+      {
+        "seq": 455,
+        "at": 1797711643273,
+        "stage": "proof",
+        "testFile": "src/timeparse.test.js",
+        "iteration": 3,
+        "passed": 3,
+        "total": 20,
+        "ok": true
+      },
+      {
+        "seq": 456,
+        "at": 1797711644738,
+        "stage": "proof",
+        "testFile": "src/timeparse.test.js",
+        "iteration": 4,
+        "passed": 4,
+        "total": 20,
+        "ok": true
+      },
+      {
+        "seq": 457,
+        "at": 1797711646252,
+        "stage": "proof",
+        "testFile": "src/timeparse.test.js",
+        "iteration": 5,
+        "passed": 5,
+        "total": 20,
+        "ok": true
+      },
+      {
+        "seq": 458,
+        "at": 1797711647684,
+        "stage": "proof",
+        "testFile": "src/timeparse.test.js",
+        "iteration": 6,
+        "passed": 6,
+        "total": 20,
+        "ok": true
+      },
+      {
+        "seq": 459,
+        "at": 1797711649059,
+        "stage": "proof",
+        "testFile": "src/timeparse.test.js",
+        "iteration": 7,
+        "passed": 7,
+        "total": 20,
+        "ok": true
+      },
+      {
+        "seq": 460,
+        "at": 1797711650518,
+        "stage": "proof",
+        "testFile": "src/timeparse.test.js",
+        "iteration": 8,
+        "passed": 8,
+        "total": 20,
+        "ok": true
+      },
+      {
+        "seq": 461,
+        "at": 1797711651912,
+        "stage": "proof",
+        "testFile": "src/timeparse.test.js",
+        "iteration": 9,
+        "passed": 9,
+        "total": 20,
+        "ok": true
+      },
+      {
+        "seq": 462,
+        "at": 1797711653367,
+        "stage": "proof",
+        "testFile": "src/timeparse.test.js",
+        "iteration": 10,
+        "passed": 10,
+        "total": 20,
+        "ok": true
+      },
+      {
+        "seq": 463,
+        "at": 1797711654876,
+        "stage": "proof",
+        "testFile": "src/timeparse.test.js",
+        "iteration": 11,
+        "passed": 11,
+        "total": 20,
+        "ok": true
+      },
+      {
+        "seq": 464,
+        "at": 1797711656358,
+        "stage": "proof",
+        "testFile": "src/timeparse.test.js",
+        "iteration": 12,
+        "passed": 12,
+        "total": 20,
+        "ok": true
+      },
+      {
+        "seq": 465,
+        "at": 1797711657773,
+        "stage": "proof",
+        "testFile": "src/timeparse.test.js",
+        "iteration": 13,
+        "passed": 13,
+        "total": 20,
+        "ok": true
+      },
+      {
+        "seq": 466,
+        "at": 1797711659178,
+        "stage": "proof",
+        "testFile": "src/timeparse.test.js",
+        "iteration": 14,
+        "passed": 14,
+        "total": 20,
+        "ok": true
+      },
+      {
+        "seq": 467,
+        "at": 1797711660705,
+        "stage": "proof",
+        "testFile": "src/timeparse.test.js",
+        "iteration": 15,
+        "passed": 15,
+        "total": 20,
+        "ok": true
+      },
+      {
+        "seq": 468,
+        "at": 1797711662283,
+        "stage": "proof",
+        "testFile": "src/timeparse.test.js",
+        "iteration": 16,
+        "passed": 16,
+        "total": 20,
+        "ok": true
+      },
+      {
+        "seq": 469,
+        "at": 1797711663706,
+        "stage": "proof",
+        "testFile": "src/timeparse.test.js",
+        "iteration": 17,
+        "passed": 17,
+        "total": 20,
+        "ok": true
+      },
+      {
+        "seq": 470,
+        "at": 1797711665114,
+        "stage": "proof",
+        "testFile": "src/timeparse.test.js",
+        "iteration": 18,
+        "passed": 18,
+        "total": 20,
+        "ok": true
+      },
+      {
+        "seq": 471,
+        "at": 1797711666653,
+        "stage": "proof",
+        "testFile": "src/timeparse.test.js",
+        "iteration": 19,
+        "passed": 19,
+        "total": 20,
+        "ok": true
+      },
+      {
+        "seq": 472,
+        "at": 1797711668042,
+        "stage": "proof",
+        "testFile": "src/timeparse.test.js",
+        "iteration": 20,
+        "passed": 20,
+        "total": 20,
+        "ok": true
+      },
+      {
+        "seq": 473,
+        "at": 1797711668608,
+        "stage": "result",
+        "testFile": "src/timeparse.test.js",
+        "status": "READY_FOR_APPROVAL"
+      },
+      {
+        "seq": 474,
+        "at": 1797711668614,
+        "stage": "diagnose",
+        "testFile": "broken/broken.test.js",
+        "passed": 0,
+        "total": 12
+      },
+      {
+        "seq": 475,
+        "at": 1797711668635,
+        "stage": "result",
+        "testFile": "broken/broken.test.js",
+        "status": "QUARANTINED"
+      },
+      {
+        "seq": 476,
+        "at": 1797711668640,
+        "stage": "report",
+        "suites": 2
+      },
+      {
+        "seq": 477,
+        "at": 1797711668647,
+        "stage": "completed"
+      }
+    ]
+  },
+  "errors": []
+}

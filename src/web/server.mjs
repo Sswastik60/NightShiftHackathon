@@ -3,6 +3,7 @@ import { existsSync, mkdirSync, readFileSync, unlinkSync, writeFileSync } from "
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { loadConfig, REPO_ROOT } from "../config/env.mjs";
+import { bootstrapTirionAuth } from "../integrations/tirion-adapter.mjs";
 import { authentication } from "./auth.mjs";
 import { Clinic } from "./clinic.mjs";
 import { createGitHub } from "./github.mjs";
@@ -49,7 +50,8 @@ export async function startServer(options = {}) {
     store = new ClinicStore(dir);
     const github = options.github || createGitHub();
     const auth = authentication({ store, github, origin, app, local, publicMode, allowedUsers });
-    clinic = new Clinic({ root: join(dir, "shifts"), store, config, github, tokenFor: auth.tokenFor, worker: options.worker });
+    const aiStatus = options.aiStatus ?? bootstrapTirionAuth(config, { local });
+    clinic = new Clinic({ root: join(dir, "shifts"), store, config, github, tokenFor: auth.tokenFor, worker: options.worker, aiStatus, publicMode });
     if (options.dev) {
       const web = join(REPO_ROOT, "web");
       const { createServer: createVite } = await import("vite");
