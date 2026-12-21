@@ -1,0 +1,128 @@
+<template>
+  <style>
+    
+@font-face {
+  font-family: 'SF UI Display';
+  src: url('assets/fonts/SFUIDisplay-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: 'SF UI Display';
+  src: url('assets/fonts/SFUIDisplay-Black.otf') format('opentype');
+  font-weight: 900;
+  font-style: normal;
+  font-display: block;
+}
+:root {
+  --font-sf: 'SF UI Display', -apple-system, BlinkMacSystemFont, sans-serif;
+  --ink: #0B1210;
+  --ink-muted: rgba(11, 18, 16, 0.72);
+  --emerald-dark: #0A684F;
+  --vermilion: #C9361F;
+  --fg: #F5F7F6;
+  --fg-muted: rgba(245, 247, 246, 0.78);
+  --emerald: #49D697;
+  --coral: #FF6448;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { font-family: var(--font-sf); font-synthesis: none; }
+
+    #root {
+      position: absolute; inset: 0; overflow: hidden; background: transparent;
+      font-family: var(--font-sf); font-synthesis: none; pointer-events: none;
+    }
+    /* Phase A: Ivory blueprint / crystal build (20.00 - 25.90s) -> unobstructed center glass cross */
+    #a6-top {
+      position: absolute; left: 96px; right: 96px; top: 52px;
+      display: flex; align-items: baseline; justify-content: space-between;
+      color: var(--ink);
+    }
+    .top-brand {
+      display: flex; align-items: baseline; gap: 14px;
+    }
+    .top-name {
+      font-size: 40px; font-weight: 900; letter-spacing: -0.018em; color: var(--ink);
+    }
+    .top-ver {
+      font-size: 28px; font-weight: 400; letter-spacing: 0.04em; color: var(--emerald-dark);
+    }
+    .top-stack {
+      font-size: 28px; font-weight: 400; letter-spacing: 0.06em; color: rgba(11, 18, 16, 0.72);
+    }
+    /* Phase B: Dark cosmos left stage (26.25 - 30.00s) beside crystal hex cross on right (x >= 874px) */
+    #a6-dark {
+      position: absolute; left: 108px; top: 205px; width: 740px;
+      display: flex; flex-direction: column; align-items: flex-start; gap: 22px;
+      opacity: 0; visibility: hidden; color: var(--fg);
+    }
+    .d-eye {
+      font-size: 28px; font-weight: 400; letter-spacing: 0.14em; color: var(--emerald);
+    }
+    .d-hero {
+      font-size: 118px; font-weight: 900; letter-spacing: -0.022em; line-height: 0.96;
+      color: var(--fg);
+    }
+    .d-tag {
+      font-size: 44px; font-weight: 400; letter-spacing: -0.02em; line-height: 1.14;
+      color: rgba(245, 247, 246, 0.94);
+    }
+    .chips {
+      display: flex; flex-wrap: nowrap; gap: 14px; margin-top: 6px;
+    }
+    .chip {
+      padding: 10px 24px; border-radius: 999px;
+      border: 1.5px solid rgba(245, 247, 246, 0.28);
+      background: rgba(245, 247, 246, 0.06);
+      font-size: 28px; font-weight: 400; letter-spacing: 0.01em; color: var(--fg);
+      white-space: nowrap;
+    }
+    .d-rule {
+      width: 140px; height: 2px; background: rgba(73, 214, 151, 0.55); margin-top: 4px;
+      transform-origin: 0% 50%;
+    }
+    .d-guard {
+      font-size: 28px; font-weight: 400; letter-spacing: 0.01em; line-height: 1.38;
+      color: rgba(245, 247, 246, 0.78);
+    }
+  </style>
+  <div id="root" data-composition-id="act6-reveal" data-width="1920" data-height="1080">
+    <div id="a6-top">
+      <div class="top-brand">
+        <span class="top-name">FlakeClinic</span>
+        <span class="top-ver">v2.0</span>
+      </div>
+      <div class="top-stack">Omega · Tirion · SonarQube</div>
+    </div>
+
+    <div id="a6-dark">
+      <div class="d-eye">v2.0 · OVERNIGHT RELIABILITY LAB</div>
+      <div class="d-hero">FlakeClinic</div>
+      <div class="d-tag">Flaky tests cured<br/>while you sleep.</div>
+      <div class="chips" id="a6-chips">
+        <span class="chip">Omega</span>
+        <span class="chip">Tirion</span>
+        <span class="chip">SonarQube</span>
+      </div>
+      <div class="d-rule" id="a6-rule"></div>
+      <div class="d-guard" id="a6-guard">Isolated sandboxes · No .skip hacks<br/>Human-approved merges</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Phase A (global 20.00 - 25.90s -> local 0.00 - 5.90s)
+    tl.fromTo("#a6-top", { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.42, ease: "expo.out" }, 0.08);
+    tl.to("#a6-top", { autoAlpha: 0, duration: 0.34, ease: "power2.in" }, 5.60);
+
+    // Phase B (global 26.25 - 30.00s -> local 6.25 - 10.00s) — arrives smoothly as eclipse finishes!
+    tl.fromTo("#a6-dark", { autoAlpha: 0, x: -24 }, { autoAlpha: 1, x: 0, duration: 0.56, ease: "expo.out" }, 6.28);
+    tl.fromTo("#a6-chips", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.42, ease: "expo.out" }, 6.56);
+    tl.fromTo("#a6-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.44, ease: "expo.out" }, 6.82);
+    // Guardrails land right with the 27.12s chime!
+    tl.fromTo("#a6-guard", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.44, ease: "expo.out" }, 7.05);
+    // Subtle living drift to 30.00s so ending never feels frozen
+    tl.to("#a6-dark", { y: -8, duration: 3.1, ease: "power1.inOut" }, 6.85);
+    window.__timelines["act6-reveal"] = tl;
+  </script>
+</template>

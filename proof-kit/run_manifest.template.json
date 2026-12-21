@@ -1,0 +1,143 @@
+{
+  "$schema": "https://flakeclinic.local/schemas/run_manifest.v1.json",
+  "manifestVersion": "1.0.0",
+  "runId": "REPLACE_WITH_UTC_RUN_ID_e.g._2026-12-22T0200Z",
+  "status": "PRE_REGISTERED_BEFORE_RUN",
+  "preRegisteredAtUtc": "REPLACE_WITH_ISO8601_UTC",
+  "publicRegistrationCommitUrl": "REPLACE_WITH_GITHUB_COMMIT_URL_BEFORE_START",
+  "flakeClinic": {
+    "repository": "https://github.com/Sswastik60/NightShiftHackathon",
+    "commitSha": "REPLACE_WITH_EXACT_GIT_SHA",
+    "version": "2.0.0",
+    "workerImageDigest": "REPLACE_WITH_FULL_DIGEST_local_tag_flakeclinic-worker:1_id_053e3905fa88",
+    "dockerIsolationFlags": [
+      "--read-only",
+      "--cap-drop=ALL",
+      "--network=none",
+      "--cpus=1",
+      "--memory=1g"
+    ]
+  },
+  "config": {
+    "mode": "default_with_listed_cap_overrides",
+    "defaults": {
+      "cliDefaults_envMjs": {
+        "huntRuns": 20,
+        "proofRuns": 50,
+        "maxShiftUsd": 2.50,
+        "dailyUsdCap": 1.00,
+        "maxAiShiftsPerHour": 2,
+        "globalAiShiftsPerHour": 6,
+        "maxAiFilesPerShift": 8
+      },
+      "zeropsWebDefaults_zeropsYaml": {
+        "huntRuns": 12,
+        "proofRuns": 20,
+        "maxShiftUsd": 0.15,
+        "dailyUsdCap": 1.00,
+        "maxAiShiftsPerHour": 2,
+        "globalAiShiftsPerHour": 6,
+        "maxAiFilesPerShift": 8
+      }
+    },
+    "overrides": [
+      {
+        "key": "FLAKECLINIC_MAX_SHIFT_USD",
+        "defaultValue": "0.15",
+        "benchmarkValue": "REPLACE_e.g._2.00",
+        "reason": "Multi-repo overnight benchmark requires higher shift cap; shown on screen."
+      },
+      {
+        "key": "FLAKECLINIC_DAILY_USD_CAP",
+        "defaultValue": "1.00",
+        "benchmarkValue": "REPLACE_e.g._5.00",
+        "reason": "Covers all pre-registered repos in one continuous UTC window."
+      },
+      {
+        "key": "FLAKECLINIC_MAX_AI_SHIFTS_PER_HOUR",
+        "defaultValue": "2",
+        "benchmarkValue": "REPLACE_e.g._10",
+        "reason": "Prevents throttling sequential repos in the benchmark runner."
+      },
+      {
+        "key": "FLAKECLINIC_MAX_AI_FILES",
+        "defaultValue": "8",
+        "benchmarkValue": "REPLACE_e.g._20",
+        "reason": "Only override if a pre-registered repo has >8 flaky suites."
+      }
+    ]
+  },
+  "wildcardSelectionRule": {
+    "writtenBeforeSelection": true,
+    "ruleText": "REPLACE_WITH_EXACT_RULE_e.g._First_Python_repo_from_GitHub_search_topic:pytest_stars:50..500_pushed_in_last_90_days_with_open_issue_mentioning_flaky_excluding_archived_and_demo_repos"
+  },
+  "repos": [
+    {
+      "id": "pydu-prefix",
+      "role": "upstream_fix_replay",
+      "url": "https://github.com/REPLACE/pydu",
+      "commitSha": "REPLACE_PRE_FIX_COMMIT_SHA",
+      "upstreamFixReference": "REPLACE_FIX_COMMIT_OR_PR_URL",
+      "language": "python",
+      "testCommand": "pytest",
+      "groundTruthFile": "ground_truth/pydu-prefix.md",
+      "groundTruthSha256": "REPLACE_WITH_SHA256_BEFORE_RUN"
+    },
+    {
+      "id": "randomfiletree",
+      "role": "known_low_rate_flaky",
+      "url": "https://github.com/REPLACE/RandomFileTree",
+      "commitSha": "REPLACE_COMMIT_SHA",
+      "language": "python",
+      "testCommand": "pytest",
+      "groundTruthFile": "ground_truth/randomfiletree.md",
+      "groundTruthSha256": "REPLACE_WITH_SHA256_BEFORE_RUN"
+    },
+    {
+      "id": "yamicache",
+      "role": "known_order_dependent",
+      "url": "https://github.com/REPLACE/yamicache",
+      "commitSha": "REPLACE_COMMIT_SHA",
+      "language": "python",
+      "testCommand": "pytest",
+      "groundTruthFile": "ground_truth/yamicache.md",
+      "groundTruthSha256": "REPLACE_WITH_SHA256_BEFORE_RUN"
+    },
+    {
+      "id": "penman-control",
+      "role": "negative_control",
+      "expectedOutcome": "no_flakiness_found",
+      "url": "https://github.com/REPLACE/penman",
+      "commitSha": "REPLACE_COMMIT_SHA",
+      "language": "python",
+      "testCommand": "pytest",
+      "groundTruthFile": "ground_truth/penman-control.md",
+      "groundTruthSha256": "REPLACE_WITH_SHA256_BEFORE_RUN"
+    },
+    {
+      "id": "wildcard",
+      "role": "wildcard",
+      "url": "REPLACE_AFTER_APPLYING_RULE_BEFORE_RUN",
+      "commitSha": "REPLACE_COMMIT_SHA",
+      "language": "python",
+      "testCommand": "pytest",
+      "groundTruthFile": "ground_truth/wildcard.md",
+      "groundTruthSha256": "REPLACE_WITH_SHA256_BEFORE_RUN"
+    }
+  ],
+  "reverification": {
+    "runsPerState": 300,
+    "freshProcessPerRun": true,
+    "randomizeOrderAndHashSeed": true,
+    "confidenceInterval": "95% Wilson score interval",
+    "note": "Independent of FlakeClinic's internal proof counter."
+  },
+  "recording": {
+    "resolution": "1920x1080",
+    "fps": 30,
+    "wallClockOverlay": "local + UTC",
+    "eventLogPath": "logs/events.jsonl",
+    "manualInterventionsLogPath": "logs/manual_interventions.jsonl",
+    "rule": "Any hidden manual intervention invalidates the run."
+  }
+}

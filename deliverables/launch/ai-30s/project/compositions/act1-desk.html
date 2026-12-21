@@ -1,0 +1,87 @@
+<template>
+  <style>
+    
+@font-face {
+  font-family: 'SF UI Display';
+  src: url('assets/fonts/SFUIDisplay-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: 'SF UI Display';
+  src: url('assets/fonts/SFUIDisplay-Black.otf') format('opentype');
+  font-weight: 900;
+  font-style: normal;
+  font-display: block;
+}
+:root {
+  --font-sf: 'SF UI Display', -apple-system, BlinkMacSystemFont, sans-serif;
+  --ink: #0B1210;
+  --ink-muted: rgba(11, 18, 16, 0.72);
+  --emerald-dark: #0A684F;
+  --vermilion: #C9361F;
+  --fg: #F5F7F6;
+  --fg-muted: rgba(245, 247, 246, 0.78);
+  --emerald: #49D697;
+  --coral: #FF6448;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { font-family: var(--font-sf); font-synthesis: none; }
+
+    #root {
+      position: absolute; inset: 0; overflow: hidden; background: transparent;
+      font-family: var(--font-sf); font-synthesis: none; pointer-events: none;
+    }
+    .box-stage {
+      position: absolute; left: 735px; top: 214px; width: 450px; height: 382px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .state {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; gap: 10px;
+    }
+    .kicker {
+      font-size: 30px; font-weight: 400; letter-spacing: 0.06em; color: rgba(11, 18, 16, 0.74);
+    }
+    .num-row {
+      display: flex; align-items: center; justify-content: center; gap: 12px;
+      font-size: 108px; font-weight: 900; letter-spacing: -0.02em; line-height: 0.94;
+      color: var(--ink); font-variant-numeric: tabular-nums;
+    }
+    .sub-green {
+      font-size: 46px; font-weight: 400; letter-spacing: -0.015em; color: var(--emerald-dark); line-height: 1.08;
+    }
+    .cmd-line {
+      margin-top: 8px; padding-top: 12px; border-top: 1.5px solid rgba(10, 104, 79, 0.35);
+      font-size: 30px; font-weight: 400; letter-spacing: -0.01em; color: var(--ink);
+      white-space: nowrap;
+    }
+    .cmd-strike {
+      position: absolute; left: 0; right: 0; top: 50%; height: 3px; background: var(--vermilion);
+      opacity: 0; transform-origin: 0% 50%;
+    }
+  </style>
+  <div id="root" data-composition-id="act1-desk" data-width="1920" data-height="1080">
+    <div class="box-stage" id="a1-box">
+      <div id="a1-pass" class="state">
+        <div class="kicker" id="a1-kick">LOCAL · 7a9f3c2</div>
+        <div class="num-row" id="a1-num"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" style="display:inline-block;vertical-align:middle;flex-shrink:0;" aria-hidden="true"><path id="chk-path" d="M5 12.5L9.5 17L19 7.5" stroke="#0A684F" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>247</span></div>
+        <div class="sub-green" id="a1-sub">tests passed</div>
+        <div class="cmd-line" id="a1-cmd" style="position:relative;">git push origin main<span id="a1-strike" class="cmd-strike"></span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Track subtle camera push in Clip 1 (0 -> 2.45s)
+    tl.fromTo("#a1-box", { scale: 0.96, y: 8 }, { scale: 1.04, y: -10, duration: 2.26, ease: "power1.inOut" }, 0);
+    // Exact VO "Fails on yours." at 2.00s + glitch SFX at 1.96s: color-snap to vermilion & strike as room plunges dark!
+    tl.to("#a1-num, #a1-sub", { color: "#C9361F", duration: 0.08 }, 1.96);
+    tl.to("#chk-path", { attr: { stroke: "#C9361F" }, duration: 0.08 }, 1.96);
+    tl.fromTo("#a1-strike", { opacity: 1, scaleX: 0 }, { scaleX: 1, duration: 0.16, ease: "expo.out" }, 1.96);
+    tl.to("#a1-box", { autoAlpha: 0, duration: 0.18, ease: "power2.in" }, 2.26);
+    window.__timelines["act1-desk"] = tl;
+  </script>
+</template>

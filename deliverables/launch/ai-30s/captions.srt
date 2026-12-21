@@ -1,0 +1,59 @@
+1
+00:00:00,033 --> 00:00:01,041
+It works on my machine.
+
+2
+00:00:02,000 --> 00:00:02,882
+Fails on yours.
+
+3
+00:00:03,500 --> 00:00:05,903
+Same code. Same commit. Different result.
+
+4
+00:00:07,000 --> 00:00:08,104
+If you build software,
+
+5
+00:00:08,162 --> 00:00:08,814
+you've lived this.
+
+6
+00:00:10,000 --> 00:00:11,079
+It's called a flaky test.
+
+7
+00:00:11,667 --> 00:00:13,184
+At Atlassian they cost over
+
+8
+00:00:13,196 --> 00:00:14,579
+a hundred and fifty thousand
+
+9
+00:00:14,567 --> 00:00:15,781
+developer hours a year.
+
+10
+00:00:17,533 --> 00:00:18,673
+So we built the fix.
+
+11
+00:00:20,000 --> 00:00:21,930
+FlakeClinic. Autonomous agents
+
+12
+00:00:21,877 --> 00:00:23,334
+that find the flaky test,
+
+13
+00:00:23,457 --> 00:00:24,549
+cure the root cause,
+
+14
+00:00:24,670 --> 00:00:25,464
+and verify it,
+
+15
+00:00:25,633 --> 00:00:26,978
+overnight, while you sleep.

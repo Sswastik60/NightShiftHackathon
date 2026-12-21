@@ -1,0 +1,59 @@
+<template>
+  <style>
+    
+@font-face {
+  font-family: 'SF UI Display';
+  src: url('assets/fonts/SFUIDisplay-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: 'SF UI Display';
+  src: url('assets/fonts/SFUIDisplay-Black.otf') format('opentype');
+  font-weight: 900;
+  font-style: normal;
+  font-display: block;
+}
+:root {
+  --font-sf: 'SF UI Display', -apple-system, BlinkMacSystemFont, sans-serif;
+  --ink: #0B1210;
+  --ink-muted: rgba(11, 18, 16, 0.72);
+  --emerald-dark: #0A684F;
+  --vermilion: #C9361F;
+  --fg: #F5F7F6;
+  --fg-muted: rgba(245, 247, 246, 0.78);
+  --emerald: #49D697;
+  --coral: #FF6448;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { font-family: var(--font-sf); font-synthesis: none; }
+
+    #root {
+      position: absolute; inset: 0; overflow: hidden; background: transparent;
+      font-family: var(--font-sf); font-synthesis: none; pointer-events: none;
+    }
+    .ill-tag {
+      position: absolute; right: 64px; top: 52px;
+      font-size: 28px; font-weight: 400; letter-spacing: 0.14em;
+      padding: 8px 22px; border-radius: 999px;
+      color: var(--ink); border: 1.5px solid rgba(11, 18, 16, 0.28);
+      background: rgba(246, 243, 238, 0.80);
+    }
+  </style>
+  <div id="root" data-composition-id="badge" data-width="1920" data-height="1080">
+    <div id="ill-pill" class="ill-tag">ILLUSTRATIVE</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Flip daylight -> obsidian exactly at Clip 1 plunge (2.45s)!
+    tl.set("#ill-pill", {
+      color: "rgba(245, 247, 246, 0.86)",
+      borderColor: "rgba(245, 247, 246, 0.28)",
+      backgroundColor: "rgba(6, 12, 11, 0.72)",
+    }, 2.45);
+    // OFF cleanly right before verified Atlassian stat (10.00s)
+    tl.set("#ill-pill", { autoAlpha: 0 }, 9.99);
+    window.__timelines["badge"] = tl;
+  </script>
+</template>

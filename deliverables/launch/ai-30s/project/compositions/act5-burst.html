@@ -1,0 +1,68 @@
+<template>
+  <style>
+    
+@font-face {
+  font-family: 'SF UI Display';
+  src: url('assets/fonts/SFUIDisplay-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: 'SF UI Display';
+  src: url('assets/fonts/SFUIDisplay-Black.otf') format('opentype');
+  font-weight: 900;
+  font-style: normal;
+  font-display: block;
+}
+:root {
+  --font-sf: 'SF UI Display', -apple-system, BlinkMacSystemFont, sans-serif;
+  --ink: #0B1210;
+  --ink-muted: rgba(11, 18, 16, 0.72);
+  --emerald-dark: #0A684F;
+  --vermilion: #C9361F;
+  --fg: #F5F7F6;
+  --fg-muted: rgba(245, 247, 246, 0.78);
+  --emerald: #49D697;
+  --coral: #FF6448;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { font-family: var(--font-sf); font-synthesis: none; }
+
+    #root {
+      position: absolute; inset: 0; overflow: hidden; background: transparent;
+      font-family: var(--font-sf); font-synthesis: none; pointer-events: none; color: var(--ink);
+    }
+    .sky-lockup {
+      position: absolute; left: 112px; top: 300px; width: 660px;
+      display: flex; flex-direction: column; gap: 20px;
+    }
+    .eyebrow {
+      font-size: 28px; font-weight: 400; letter-spacing: 0.20em; color: var(--emerald-dark);
+    }
+    .hero {
+      font-size: 112px; font-weight: 900; letter-spacing: -0.024em; line-height: 0.98;
+      color: var(--ink);
+    }
+    .rule {
+      width: 120px; height: 4px; background: var(--emerald-dark); transform-origin: 0% 50%;
+    }
+  </style>
+  <div id="root" data-composition-id="act5-burst" data-width="1920" data-height="1080">
+    <div id="a5-lockup" class="sky-lockup">
+      <div class="eyebrow">FLAKECLINIC</div>
+      <div class="hero">So we built<br/>the fix.</div>
+      <div id="a5-rule" class="rule"></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // VO "So we built the fix." starts 17.53s -> local 0.03s!
+    tl.fromTo("#a5-lockup", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.42, ease: "expo.out" }, 0.14);
+    tl.fromTo("#a5-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.48, ease: "expo.out" }, 0.30);
+    // Start drift strictly after entrance completes (0.56s) -> zero tween overlap!
+    tl.to("#a5-lockup", { y: -14, duration: 1.60, ease: "power1.inOut" }, 0.56);
+    tl.to("#a5-lockup", { autoAlpha: 0, duration: 0.26, ease: "power2.in" }, 2.18);
+    window.__timelines["act5-burst"] = tl;
+  </script>
+</template>

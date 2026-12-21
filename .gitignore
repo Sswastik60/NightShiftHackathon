@@ -38,3 +38,34 @@ video/assets/audio/premix.wav
 video/assets/audio/premix_nomusic.wav
 video/assets/audio/sfx.wav
 video/assets/audio/vo_raw.wav
+video-90s/.hyperframes/
+video-90s/assets/audio/music_bed.wav
+video-90s/assets/audio/premix.wav
+video-90s/assets/audio/premix_nomusic.wav
+video-90s/assets/audio/sfx.wav
+video-90s/assets/audio/vo_raw.wav
+
+# Python bytecode
+**/__pycache__/
+*.pyc
+
+# Local media/reference caches, proprietary Apple fonts, and superseded drafts
+reference/
+**/.hyperframes/
+**/.media/
+deliverables/launch/*/qa/raw_*.mp4
+deliverables/launch/*/qa/premix*.wav
+deliverables/launch/*/qa/dc_*.png
+deliverables/launch/*/qa/ref_*.png
+deliverables/launch/*/qa/c*_*.png
+deliverables/launch/*/qa/c*_*.jpg
+deliverables/launch/*/qa/sheet_*.jpg
+deliverables/launch/*/storyboard/
+deliverables/launch/*/storyboard-v2/
+deliverables/launch/*/project/assets/fonts/*.otf
+deliverables/launch/FlakeClinic-Gate-2-Brian.zip
+deliverables/launch/gate-2/
+deliverables/launch/hook-v2/
+deliverables/launch/banger-30s/
+.agents/
+skills-lock.json

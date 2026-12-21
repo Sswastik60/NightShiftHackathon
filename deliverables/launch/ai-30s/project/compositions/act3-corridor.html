@@ -1,0 +1,66 @@
+<template>
+  <style>
+    
+@font-face {
+  font-family: 'SF UI Display';
+  src: url('assets/fonts/SFUIDisplay-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: 'SF UI Display';
+  src: url('assets/fonts/SFUIDisplay-Black.otf') format('opentype');
+  font-weight: 900;
+  font-style: normal;
+  font-display: block;
+}
+:root {
+  --font-sf: 'SF UI Display', -apple-system, BlinkMacSystemFont, sans-serif;
+  --ink: #0B1210;
+  --ink-muted: rgba(11, 18, 16, 0.72);
+  --emerald-dark: #0A684F;
+  --vermilion: #C9361F;
+  --fg: #F5F7F6;
+  --fg-muted: rgba(245, 247, 246, 0.78);
+  --emerald: #49D697;
+  --coral: #FF6448;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { font-family: var(--font-sf); font-synthesis: none; }
+
+    #root {
+      position: absolute; inset: 0; overflow: hidden; background: transparent;
+      font-family: var(--font-sf); font-synthesis: none; pointer-events: none; color: var(--fg);
+    }
+    .portal {
+      position: absolute; left: 620px; top: 420px; width: 680px; height: 270px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; gap: 10px;
+    }
+    .line1 {
+      font-size: 40px; font-weight: 400; letter-spacing: -0.015em; color: rgba(245, 247, 246, 0.90);
+      line-height: 1.1;
+    }
+    .line2 {
+      font-size: 62px; font-weight: 900; letter-spacing: -0.018em; color: var(--fg);
+      line-height: 1.04;
+    }
+  </style>
+  <div id="root" data-composition-id="act3-corridor" data-width="1920" data-height="1080">
+    <div id="a3-portal" class="portal">
+      <div id="a3-l1" class="line1">If you build software,</div>
+      <div id="a3-l2" class="line2">you&#x27;ve lived this.</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#a3-l1", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.34, ease: "expo.out" }, 0.02);
+    // "you've lived this." global 8.16s -> local 1.16s
+    tl.fromTo("#a3-l2", { opacity: 0, y: 14, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.30, ease: "expo.out" }, 1.12);
+    tl.fromTo("#a3-portal", { scale: 0.95 }, { scale: 1.03, duration: 2.30, ease: "power1.inOut" }, 0.0);
+    // Clear cleanly BEFORE bright cream portal zooms full-frame at 9.65s (non-overlapping!)
+    tl.to("#a3-portal", { autoAlpha: 0, scale: 1.08, duration: 0.24, ease: "power2.in" }, 2.34);
+    window.__timelines["act3-corridor"] = tl;
+  </script>
+</template>

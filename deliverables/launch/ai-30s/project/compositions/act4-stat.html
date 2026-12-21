@@ -1,0 +1,141 @@
+<template>
+  <style>
+    
+@font-face {
+  font-family: 'SF UI Display';
+  src: url('assets/fonts/SFUIDisplay-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: 'SF UI Display';
+  src: url('assets/fonts/SFUIDisplay-Black.otf') format('opentype');
+  font-weight: 900;
+  font-style: normal;
+  font-display: block;
+}
+:root {
+  --font-sf: 'SF UI Display', -apple-system, BlinkMacSystemFont, sans-serif;
+  --ink: #0B1210;
+  --ink-muted: rgba(11, 18, 16, 0.72);
+  --emerald-dark: #0A684F;
+  --vermilion: #C9361F;
+  --fg: #F5F7F6;
+  --fg-muted: rgba(245, 247, 246, 0.78);
+  --emerald: #49D697;
+  --coral: #FF6448;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { font-family: var(--font-sf); font-synthesis: none; }
+
+    #root {
+      position: absolute; inset: 0; overflow: hidden; background: transparent;
+      font-family: var(--font-sf); font-synthesis: none; pointer-events: none; color: var(--ink);
+    }
+    .phase {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding-bottom: 120px;
+    }
+    #a4-def { text-align: center; gap: 22px; }
+    .def-eye {
+      font-size: 28px; font-weight: 400; letter-spacing: 0.18em; color: rgba(11, 18, 16, 0.56);
+    }
+    .def-hero {
+      font-size: 108px; font-weight: 900; letter-spacing: -0.022em; line-height: 1.0;
+      color: var(--ink);
+    }
+    #a4-data { opacity: 0; visibility: hidden; gap: 48px; }
+    .stats-grid {
+      display: flex; align-items: center; justify-content: center; gap: 84px;
+      width: 1520px;
+    }
+    .stat-col {
+      flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px;
+    }
+    .big-num {
+      font-size: 152px; font-weight: 900; letter-spacing: -0.026em; line-height: 0.96;
+      font-variant-numeric: tabular-nums; white-space: nowrap;
+    }
+    .big-red { color: var(--vermilion); }
+    .big-ink { color: var(--ink); }
+    .stat-main {
+      font-size: 38px; font-weight: 900; letter-spacing: -0.012em; color: var(--ink); line-height: 1.12;
+    }
+    .stat-sub {
+      font-size: 32px; font-weight: 400; letter-spacing: -0.005em; color: var(--ink-muted); line-height: 1.18;
+    }
+    .v-divider {
+      width: 1.5px; height: 240px; background: rgba(11, 18, 16, 0.22); flex-shrink: 0;
+    }
+    .source-bar {
+      display: flex; flex-direction: column; align-items: center; gap: 18px;
+    }
+    .h-rule {
+      width: 160px; height: 2px; background: rgba(11, 18, 16, 0.28);
+    }
+    .source-txt {
+      font-size: 28px; font-weight: 400; letter-spacing: 0.12em; color: rgba(11, 18, 16, 0.72);
+    }
+  </style>
+  <div id="root" data-composition-id="act4-stat" data-width="1920" data-height="1080">
+    <div id="a4-def" class="phase">
+      <div class="def-eye">THE REAL COST</div>
+      <div class="def-hero">It&#x27;s called a flaky test.</div>
+    </div>
+    <div id="a4-data" class="phase" data-layout-allow-overflow>
+      <div class="stats-grid">
+        <div class="stat-col" id="a4-c1">
+          <div class="big-num big-red">~15%</div>
+          <div class="stat-main">of Jira backend failures</div>
+          <div class="stat-sub">come from flaky tests</div>
+        </div>
+        <div class="v-divider" id="a4-div"></div>
+        <div class="stat-col" id="a4-c2">
+          <div class="big-num big-ink" id="a4-counter">0+</div>
+          <div class="stat-main">developer hours wasted</div>
+          <div class="stat-sub">every year on reruns</div>
+        </div>
+      </div>
+      <div class="source-bar" id="a4-src">
+        <div class="h-rule"></div>
+        <div class="source-txt">SOURCE · ATLASSIAN ENGINEERING BLOG · DEC 8, 2025</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Phase A (global 10.00 - 11.65s -> local 0.00 - 1.65s)
+    tl.fromTo("#a4-def", { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.34, ease: "expo.out" }, 0.04);
+    tl.to("#a4-def", { autoAlpha: 0, y: -16, duration: 0.24, ease: "power2.in" }, 1.42);
+
+    // Phase B (global 11.65 - 16.20s -> local 1.65 - 6.20s)
+    tl.set("#a4-data", { autoAlpha: 1 }, 1.66);
+    tl.fromTo("#a4-c1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.36, ease: "expo.out" }, 1.66);
+    tl.fromTo("#a4-div", { scaleY: 0 }, { scaleY: 1, duration: 0.32, ease: "expo.out", transformOrigin: "50% 50%" }, 1.72);
+    tl.fromTo("#a4-c2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.36, ease: "expo.out" }, 1.76);
+    tl.fromTo("#a4-src", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.34, ease: "expo.out" }, 1.88);
+
+    // Deterministic counter roll-up 0 -> 150,000+ synced to rapid clicks (global 11.82 - 13.45 -> local 1.82 - 3.45)
+    const counterEl = document.getElementById("a4-counter");
+    const cObj = { val: 0 };
+    tl.to(cObj, {
+      val: 150000,
+      duration: 1.62,
+      ease: "power3.out",
+      onUpdate: () => {
+        const rounded = Math.round(cObj.val / 1000) * 1000;
+        counterEl.textContent = rounded.toLocaleString("en-US") + "+";
+      },
+      onComplete: () => {
+        counterEl.textContent = "150,000+";
+      }
+    }, 1.82);
+
+    // Subtle slow breathe + clean exit RIGHT BEFORE obsidian canyon waves arrive (global 16.10s -> local 6.10s)
+    tl.to("#a4-data", { scale: 1.022, duration: 4.0, ease: "power1.inOut" }, 1.85);
+    tl.to("#a4-data", { autoAlpha: 0, duration: 0.24, ease: "power2.in" }, 5.88);
+    window.__timelines["act4-stat"] = tl;
+  </script>
+</template>

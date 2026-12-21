@@ -1,0 +1,1056 @@
+{
+  "duration": 30.0,
+  "phrases": [
+    {
+      "scene": "A",
+      "nativeStart": 0.24358,
+      "nativeEnd": 1.25117,
+      "placed": 0.03333,
+      "speechEnd": 1.04092,
+      "text": "It works on my machine."
+    },
+    {
+      "scene": "A",
+      "nativeStart": 1.73575,
+      "nativeEnd": 2.61725,
+      "placed": 2.0,
+      "speechEnd": 2.8815,
+      "text": "Fails on yours."
+    },
+    {
+      "scene": "A",
+      "nativeStart": 3.11492,
+      "nativeEnd": 3.73254,
+      "placed": 3.5,
+      "speechEnd": 4.11762,
+      "text": "Same code."
+    },
+    {
+      "scene": "A",
+      "nativeStart": 4.20654,
+      "nativeEnd": 4.70638,
+      "placed": 4.4,
+      "speechEnd": 4.89984,
+      "text": "Same commit."
+    },
+    {
+      "scene": "A",
+      "nativeStart": 5.21429,
+      "nativeEnd": 5.85058,
+      "placed": 5.267,
+      "speechEnd": 5.90329,
+      "text": "Different result."
+    },
+    {
+      "scene": "A",
+      "nativeStart": 6.35758,
+      "nativeEnd": 8.17108,
+      "placed": 7.0,
+      "speechEnd": 8.8135,
+      "text": "If you build software, you've lived this."
+    },
+    {
+      "scene": "A",
+      "nativeStart": 8.66121,
+      "nativeEnd": 9.74063,
+      "placed": 10.0,
+      "speechEnd": 11.07942,
+      "text": "It's called a flaky test."
+    },
+    {
+      "scene": "A",
+      "nativeStart": 10.23942,
+      "nativeEnd": 14.35354,
+      "placed": 11.66667,
+      "speechEnd": 15.78079,
+      "text": "At Atlassian they cost over a hundred and fifty thousand developer hours a year."
+    },
+    {
+      "scene": "B",
+      "nativeStart": 0.25992,
+      "nativeEnd": 1.39979,
+      "placed": 17.53333,
+      "speechEnd": 18.6732,
+      "text": "So we built the fix."
+    },
+    {
+      "scene": "B",
+      "nativeStart": 1.90933,
+      "nativeEnd": 2.48733,
+      "placed": 20.0,
+      "speechEnd": 20.578,
+      "text": "FlakeClinic."
+    },
+    {
+      "scene": "B",
+      "nativeStart": 2.99046,
+      "nativeEnd": 5.52438,
+      "placed": 20.8,
+      "speechEnd": 23.33392,
+      "text": "Autonomous agents that find the flaky test,"
+    },
+    {
+      "scene": "B",
+      "nativeStart": 5.66017,
+      "nativeEnd": 6.75292,
+      "placed": 23.45667,
+      "speechEnd": 24.54942,
+      "text": "cure the root cause,"
+    },
+    {
+      "scene": "B",
+      "nativeStart": 6.89329,
+      "nativeEnd": 7.68758,
+      "placed": 24.67,
+      "speechEnd": 25.46429,
+      "text": "and verify it,"
+    },
+    {
+      "scene": "B",
+      "nativeStart": 7.86746,
+      "nativeEnd": 8.37758,
+      "placed": 25.63333,
+      "speechEnd": 26.14345,
+      "text": "overnight,"
+    },
+    {
+      "scene": "B",
+      "nativeStart": 8.52775,
+      "nativeEnd": 9.21563,
+      "placed": 26.29,
+      "speechEnd": 26.97788,
+      "text": "while you sleep."
+    }
+  ],
+  "groups": [
+    {
+      "text": "It works on my machine.",
+      "words": [
+        {
+          "text": "It",
+          "start": 0.0333,
+          "end": 0.1918,
+          "scene": "A",
+          "whisper": -0.2102,
+          "edge": 0.0333
+        },
+        {
+          "text": "works",
+          "start": 0.1508,
+          "end": 0.4183,
+          "scene": "A",
+          "whisper": 0.1098,
+          "edge": 0.2031
+        },
+        {
+          "text": "on",
+          "start": 0.3636,
+          "end": 0.5315,
+          "scene": "A",
+          "whisper": 0.2697,
+          "edge": 0.4296
+        },
+        {
+          "text": "my",
+          "start": 0.5131,
+          "end": 0.6334,
+          "scene": "A",
+          "whisper": 0.4897,
+          "edge": 0.5428
+        },
+        {
+          "text": "machine.",
+          "start": 0.6363,
+          "end": 1.0409,
+          "scene": "A",
+          "whisper": 0.6297,
+          "edge": 0.6447
+        }
+      ],
+      "start": 0,
+      "end": 35
+    },
+    {
+      "text": "Fails on yours.",
+      "words": [
+        {
+          "text": "Fails",
+          "start": 2.0,
+          "end": 2.3548,
+          "scene": "A",
+          "whisper": 2.0843,
+          "edge": 2.0
+        },
+        {
+          "text": "on",
+          "start": 2.2995,
+          "end": 2.473,
+          "scene": "A",
+          "whisper": 2.2043,
+          "edge": 2.3655
+        },
+        {
+          "text": "yours.",
+          "start": 2.4616,
+          "end": 2.8815,
+          "scene": "A",
+          "whisper": 2.4442,
+          "edge": 2.4838
+        }
+      ],
+      "start": 60,
+      "end": 90
+    },
+    {
+      "text": "Same code. Same commit. Different result.",
+      "words": [
+        {
+          "text": "Same",
+          "start": 3.5,
+          "end": 3.8036,
+          "scene": "A",
+          "whisper": 3.6251,
+          "edge": 3.5
+        },
+        {
+          "text": "code.",
+          "start": 3.7642,
+          "end": 4.1176,
+          "scene": "A",
+          "whisper": 3.7251,
+          "edge": 3.814
+        },
+        {
+          "text": "Same",
+          "start": 4.4,
+          "end": 4.645,
+          "scene": "A",
+          "whisper": 4.4735,
+          "edge": 4.4
+        },
+        {
+          "text": "commit.",
+          "start": 4.6317,
+          "end": 4.8998,
+          "scene": "A",
+          "whisper": 4.6135,
+          "edge": 4.6548
+        },
+        {
+          "text": "Different",
+          "start": 5.3333,
+          "end": 5.57,
+          "scene": "A",
+          "whisper": 5.2927,
+          "edge": 5.267
+        },
+        {
+          "text": "result.",
+          "start": 5.52,
+          "end": 5.9033,
+          "scene": "A",
+          "whisper": 5.4727,
+          "edge": 5.5801
+        }
+      ],
+      "start": 105,
+      "end": 181
+    },
+    {
+      "text": "If you build software,",
+      "words": [
+        {
+          "text": "If",
+          "start": 7.0,
+          "end": 7.1744,
+          "scene": "A",
+          "whisper": 7.0224,
+          "edge": 7.0
+        },
+        {
+          "text": "you",
+          "start": 7.128,
+          "end": 7.2906,
+          "scene": "A",
+          "whisper": 7.0824,
+          "edge": 7.186
+        },
+        {
+          "text": "build",
+          "start": 7.2575,
+          "end": 7.5347,
+          "scene": "A",
+          "whisper": 7.2224,
+          "edge": 7.3022
+        },
+        {
+          "text": "software,",
+          "start": 7.4882,
+          "end": 8.1044,
+          "scene": "A",
+          "whisper": 7.4424,
+          "edge": 7.5464
+        }
+      ],
+      "start": 210,
+      "end": 244
+    },
+    {
+      "text": "you've lived this.",
+      "words": [
+        {
+          "text": "you've",
+          "start": 8.1625,
+          "end": 8.3136,
+          "scene": "A",
+          "whisper": 8.1624,
+          "edge": 8.1625
+        },
+        {
+          "text": "lived",
+          "start": 8.3237,
+          "end": 8.5113,
+          "scene": "A",
+          "whisper": 8.3224,
+          "edge": 8.3253
+        },
+        {
+          "text": "this.",
+          "start": 8.5002,
+          "end": 8.8135,
+          "scene": "A",
+          "whisper": 8.4824,
+          "edge": 8.5229
+        }
+      ],
+      "start": 244,
+      "end": 268
+    },
+    {
+      "text": "It's called a flaky test.",
+      "words": [
+        {
+          "text": "It's",
+          "start": 10.0,
+          "end": 10.1799,
+          "scene": "A",
+          "whisper": 9.9388,
+          "edge": 10.0
+        },
+        {
+          "text": "called",
+          "start": 10.1506,
+          "end": 10.3823,
+          "scene": "A",
+          "whisper": 10.1188,
+          "edge": 10.1911
+        },
+        {
+          "text": "a",
+          "start": 10.3405,
+          "end": 10.4385,
+          "scene": "A",
+          "whisper": 10.2988,
+          "edge": 10.3935
+        },
+        {
+          "text": "flaky",
+          "start": 10.4436,
+          "end": 10.6971,
+          "scene": "A",
+          "whisper": 10.4388,
+          "edge": 10.4498
+        },
+        {
+          "text": "test.",
+          "start": 10.6694,
+          "end": 11.0794,
+          "scene": "A",
+          "whisper": 10.6388,
+          "edge": 10.7084
+        }
+      ],
+      "start": 300,
+      "end": 336
+    },
+    {
+      "text": "At Atlassian they cost over",
+      "words": [
+        {
+          "text": "At",
+          "start": 11.6667,
+          "end": 11.8608,
+          "scene": "A",
+          "whisper": 11.6672,
+          "edge": 11.6667
+        },
+        {
+          "text": "Atlassian",
+          "start": 11.8138,
+          "end": 12.407,
+          "scene": "A",
+          "whisper": 11.7672,
+          "edge": 11.873
+        },
+        {
+          "text": "they",
+          "start": 12.4237,
+          "end": 12.5405,
+          "scene": "A",
+          "whisper": 12.4272,
+          "edge": 12.4191
+        },
+        {
+          "text": "cost",
+          "start": 12.516,
+          "end": 12.9167,
+          "scene": "A",
+          "whisper": 12.4872,
+          "edge": 12.5526
+        },
+        {
+          "text": "over",
+          "start": 12.8628,
+          "end": 13.1837,
+          "scene": "A",
+          "whisper": 12.7472,
+          "edge": 12.9288
+        }
+      ],
+      "start": 349,
+      "end": 395
+    },
+    {
+      "text": "a hundred and fifty thousand",
+      "words": [
+        {
+          "text": "a",
+          "start": 13.1958,
+          "end": 13.2444,
+          "scene": "A",
+          "whisper": null,
+          "edge": 13.1958
+        },
+        {
+          "text": "hundred",
+          "start": 13.2565,
+          "end": 13.6813,
+          "scene": "A",
+          "whisper": null,
+          "edge": 13.2565
+        },
+        {
+          "text": "and",
+          "start": 13.6934,
+          "end": 13.8148,
+          "scene": "A",
+          "whisper": null,
+          "edge": 13.6934
+        },
+        {
+          "text": "fifty",
+          "start": 13.8269,
+          "end": 14.1667,
+          "scene": "A",
+          "whisper": null,
+          "edge": 13.8269
+        },
+        {
+          "text": "thousand",
+          "start": 14.1,
+          "end": 14.5793,
+          "scene": "A",
+          "whisper": null,
+          "edge": 14.1788
+        }
+      ],
+      "start": 395,
+      "end": 436
+    },
+    {
+      "text": "developer hours a year.",
+      "words": [
+        {
+          "text": "developer",
+          "start": 14.5667,
+          "end": 15.1254,
+          "scene": "A",
+          "whisper": 14.5473,
+          "edge": 14.5915
+        },
+        {
+          "text": "hours",
+          "start": 14.9667,
+          "end": 15.4046,
+          "scene": "A",
+          "whisper": 14.8273,
+          "edge": 15.1376
+        },
+        {
+          "text": "a",
+          "start": 15.3507,
+          "end": 15.4531,
+          "scene": "A",
+          "whisper": 15.2872,
+          "edge": 15.4167
+        },
+        {
+          "text": "year.",
+          "start": 15.4888,
+          "end": 15.7808,
+          "scene": "A",
+          "whisper": 15.5073,
+          "edge": 15.4653
+        }
+      ],
+      "start": 436,
+      "end": 477
+    },
+    {
+      "text": "So we built the fix.",
+      "words": [
+        {
+          "text": "So",
+          "start": 17.5333,
+          "end": 17.8036,
+          "scene": "B",
+          "whisper": 17.2734,
+          "edge": 17.5333
+        },
+        {
+          "text": "we",
+          "start": 17.8031,
+          "end": 17.9329,
+          "scene": "B",
+          "whisper": 17.7934,
+          "edge": 17.8154
+        },
+        {
+          "text": "built",
+          "start": 17.9159,
+          "end": 18.1562,
+          "scene": "B",
+          "whisper": 17.8934,
+          "edge": 17.9446
+        },
+        {
+          "text": "the",
+          "start": 18.115,
+          "end": 18.2502,
+          "scene": "B",
+          "whisper": 18.0734,
+          "edge": 18.1679
+        },
+        {
+          "text": "fix.",
+          "start": 18.2683,
+          "end": 18.6732,
+          "scene": "B",
+          "whisper": 18.2734,
+          "edge": 18.2619
+        }
+      ],
+      "start": 526,
+      "end": 564
+    },
+    {
+      "text": "FlakeClinic. Autonomous agents",
+      "words": [
+        {
+          "text": "FlakeClinic.",
+          "start": 20.0,
+          "end": 20.578,
+          "scene": "B",
+          "whisper": 20.1107,
+          "edge": 20.0
+        },
+        {
+          "text": "Autonomous",
+          "start": 20.8,
+          "end": 21.4459,
+          "scene": "B",
+          "whisper": 20.8895,
+          "edge": 20.8
+        },
+        {
+          "text": "agents",
+          "start": 21.3333,
+          "end": 21.9303,
+          "scene": "B",
+          "whisper": 21.2495,
+          "edge": 21.4707
+        }
+      ],
+      "start": 600,
+      "end": 655
+    },
+    {
+      "text": "that find the flaky test,",
+      "words": [
+        {
+          "text": "that",
+          "start": 21.8767,
+          "end": 22.0794,
+          "scene": "B",
+          "whisper": 21.7295,
+          "edge": 21.9427
+        },
+        {
+          "text": "find",
+          "start": 22.0569,
+          "end": 22.4396,
+          "scene": "B",
+          "whisper": 22.0295,
+          "edge": 22.0918
+        },
+        {
+          "text": "the",
+          "start": 22.386,
+          "end": 22.5265,
+          "scene": "B",
+          "whisper": 22.3295,
+          "edge": 22.452
+        },
+        {
+          "text": "flaky",
+          "start": 22.5449,
+          "end": 22.8992,
+          "scene": "B",
+          "whisper": 22.5495,
+          "edge": 22.539
+        },
+        {
+          "text": "test,",
+          "start": 22.8768,
+          "end": 23.3339,
+          "scene": "B",
+          "whisper": 22.8495,
+          "edge": 22.9116
+        }
+      ],
+      "start": 655,
+      "end": 703
+    },
+    {
+      "text": "cure the root cause,",
+      "words": [
+        {
+          "text": "cure",
+          "start": 23.4567,
+          "end": 23.7022,
+          "scene": "B",
+          "whisper": 23.2365,
+          "edge": 23.4567
+        },
+        {
+          "text": "the",
+          "start": 23.6596,
+          "end": 23.8005,
+          "scene": "B",
+          "whisper": 23.6165,
+          "edge": 23.7145
+        },
+        {
+          "text": "root",
+          "start": 23.8036,
+          "end": 24.0583,
+          "scene": "B",
+          "whisper": 23.7965,
+          "edge": 23.8127
+        },
+        {
+          "text": "cause,",
+          "start": 24.0291,
+          "end": 24.5494,
+          "scene": "B",
+          "whisper": 23.9965,
+          "edge": 24.0706
+        }
+      ],
+      "start": 703,
+      "end": 739
+    },
+    {
+      "text": "and verify it,",
+      "words": [
+        {
+          "text": "and",
+          "start": 24.67,
+          "end": 24.7903,
+          "scene": "B",
+          "whisper": 24.3967,
+          "edge": 24.67
+        },
+        {
+          "text": "verify",
+          "start": 24.7992,
+          "end": 25.3439,
+          "scene": "B",
+          "whisper": 24.7967,
+          "edge": 24.8024
+        },
+        {
+          "text": "it,",
+          "start": 25.3004,
+          "end": 25.4643,
+          "scene": "B",
+          "whisper": 25.2567,
+          "edge": 25.356
+        }
+      ],
+      "start": 739,
+      "end": 768
+    },
+    {
+      "text": "overnight, while you sleep.",
+      "words": [
+        {
+          "text": "overnight,",
+          "start": 25.6333,
+          "end": 26.1435,
+          "scene": "B",
+          "whisper": 25.5259,
+          "edge": 25.6333
+        },
+        {
+          "text": "while",
+          "start": 26.1333,
+          "end": 26.4765,
+          "scene": "B",
+          "whisper": 25.9823,
+          "edge": 26.29
+        },
+        {
+          "text": "you",
+          "start": 26.4625,
+          "end": 26.6048,
+          "scene": "B",
+          "whisper": 26.4423,
+          "edge": 26.4882
+        },
+        {
+          "text": "sleep.",
+          "start": 26.6309,
+          "end": 26.9779,
+          "scene": "B",
+          "whisper": 26.6423,
+          "edge": 26.6164
+        }
+      ],
+      "start": 768,
+      "end": 810
+    }
+  ],
+  "whisperWords": [
+    {
+      "word": "It",
+      "start": 0.0,
+      "end": 0.14
+    },
+    {
+      "word": "works",
+      "start": 0.14,
+      "end": 0.28
+    },
+    {
+      "word": "on",
+      "start": 0.28,
+      "end": 0.48
+    },
+    {
+      "word": "my",
+      "start": 0.48,
+      "end": 0.64
+    },
+    {
+      "word": "machine,",
+      "start": 0.64,
+      "end": 0.96
+    },
+    {
+      "word": "fails",
+      "start": 2.04,
+      "end": 2.18
+    },
+    {
+      "word": "on",
+      "start": 2.18,
+      "end": 2.44
+    },
+    {
+      "word": "yours,",
+      "start": 2.44,
+      "end": 2.72
+    },
+    {
+      "word": "same",
+      "start": 3.62,
+      "end": 3.72
+    },
+    {
+      "word": "code,",
+      "start": 3.72,
+      "end": 4.06
+    },
+    {
+      "word": "same",
+      "start": 4.5,
+      "end": 4.6
+    },
+    {
+      "word": "commit,",
+      "start": 4.6,
+      "end": 4.88
+    },
+    {
+      "word": "different",
+      "start": 5.24,
+      "end": 5.48
+    },
+    {
+      "word": "result.",
+      "start": 5.48,
+      "end": 5.84
+    },
+    {
+      "word": "If",
+      "start": 6.92,
+      "end": 7.1
+    },
+    {
+      "word": "you",
+      "start": 7.1,
+      "end": 7.22
+    },
+    {
+      "word": "build",
+      "start": 7.22,
+      "end": 7.44
+    },
+    {
+      "word": "software,",
+      "start": 7.44,
+      "end": 7.94
+    },
+    {
+      "word": "you've",
+      "start": 7.94,
+      "end": 8.34
+    },
+    {
+      "word": "lived",
+      "start": 8.34,
+      "end": 8.48
+    },
+    {
+      "word": "this.",
+      "start": 8.48,
+      "end": 8.82
+    },
+    {
+      "word": "It's",
+      "start": 9.82,
+      "end": 10.12
+    },
+    {
+      "word": "called",
+      "start": 10.12,
+      "end": 10.3
+    },
+    {
+      "word": "a",
+      "start": 10.3,
+      "end": 10.42
+    },
+    {
+      "word": "flaky",
+      "start": 10.42,
+      "end": 10.64
+    },
+    {
+      "word": "test.",
+      "start": 10.64,
+      "end": 11.02
+    },
+    {
+      "word": "At",
+      "start": 11.68,
+      "end": 11.78
+    },
+    {
+      "word": "Atlassian,",
+      "start": 11.78,
+      "end": 12.18
+    },
+    {
+      "word": "they",
+      "start": 12.46,
+      "end": 12.48
+    },
+    {
+      "word": "cost",
+      "start": 12.48,
+      "end": 12.74
+    },
+    {
+      "word": "over",
+      "start": 12.74,
+      "end": 13.1
+    },
+    {
+      "word": "150",
+      "start": 13.1,
+      "end": 13.94
+    },
+    {
+      "word": ",000",
+      "start": 13.94,
+      "end": 14.54
+    },
+    {
+      "word": "developer",
+      "start": 14.54,
+      "end": 14.86
+    },
+    {
+      "word": "hours",
+      "start": 14.86,
+      "end": 15.3
+    },
+    {
+      "word": "a",
+      "start": 15.3,
+      "end": 15.5
+    },
+    {
+      "word": "year.",
+      "start": 15.5,
+      "end": 15.7
+    },
+    {
+      "word": "So",
+      "start": 17.16,
+      "end": 17.72
+    },
+    {
+      "word": "we",
+      "start": 17.72,
+      "end": 17.88
+    },
+    {
+      "word": "built",
+      "start": 17.88,
+      "end": 18.08
+    },
+    {
+      "word": "the",
+      "start": 18.08,
+      "end": 18.26
+    },
+    {
+      "word": "fix.",
+      "start": 18.26,
+      "end": 18.54
+    },
+    {
+      "word": "Flay",
+      "start": 20.12,
+      "end": 20.2
+    },
+    {
+      "word": "Clinic,",
+      "start": 20.2,
+      "end": 20.46
+    },
+    {
+      "word": "autonomous",
+      "start": 20.86,
+      "end": 21.2
+    },
+    {
+      "word": "agents",
+      "start": 21.2,
+      "end": 21.72
+    },
+    {
+      "word": "that",
+      "start": 21.72,
+      "end": 22.02
+    },
+    {
+      "word": "find",
+      "start": 22.02,
+      "end": 22.34
+    },
+    {
+      "word": "the",
+      "start": 22.34,
+      "end": 22.54
+    },
+    {
+      "word": "flaky",
+      "start": 22.54,
+      "end": 22.84
+    },
+    {
+      "word": "test,",
+      "start": 22.84,
+      "end": 23.26
+    },
+    {
+      "word": "cure",
+      "start": 23.44,
+      "end": 23.64
+    },
+    {
+      "word": "the",
+      "start": 23.64,
+      "end": 23.82
+    },
+    {
+      "word": "root",
+      "start": 23.82,
+      "end": 24.02
+    },
+    {
+      "word": "cause",
+      "start": 24.02,
+      "end": 24.4
+    },
+    {
+      "word": "and",
+      "start": 24.4,
+      "end": 24.8
+    },
+    {
+      "word": "verify",
+      "start": 24.8,
+      "end": 25.26
+    },
+    {
+      "word": "it",
+      "start": 25.26,
+      "end": 25.52
+    },
+    {
+      "word": "overnight",
+      "start": 25.52,
+      "end": 26.0
+    },
+    {
+      "word": "while",
+      "start": 26.0,
+      "end": 26.42
+    },
+    {
+      "word": "you",
+      "start": 26.42,
+      "end": 26.66
+    },
+    {
+      "word": "sleep.",
+      "start": 26.66,
+      "end": 26.92
+    }
+  ]
+}

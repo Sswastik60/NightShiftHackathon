@@ -1,0 +1,134 @@
+<template>
+  <style>
+    
+@font-face {
+  font-family: 'SF UI Display';
+  src: url('assets/fonts/SFUIDisplay-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: 'SF UI Display';
+  src: url('assets/fonts/SFUIDisplay-Black.otf') format('opentype');
+  font-weight: 900;
+  font-style: normal;
+  font-display: block;
+}
+:root {
+  --font-sf: 'SF UI Display', -apple-system, BlinkMacSystemFont, sans-serif;
+  --ink: #0B1210;
+  --ink-muted: rgba(11, 18, 16, 0.72);
+  --emerald-dark: #0A684F;
+  --vermilion: #C9361F;
+  --fg: #F5F7F6;
+  --fg-muted: rgba(245, 247, 246, 0.78);
+  --emerald: #49D697;
+  --coral: #FF6448;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { font-family: var(--font-sf); font-synthesis: none; }
+
+    #root {
+      position: absolute; inset: 0; overflow: hidden; background: transparent;
+      font-family: var(--font-sf); font-synthesis: none; pointer-events: none; color: var(--fg);
+    }
+    .aperture {
+      position: absolute; left: 650px; top: 270px; width: 620px; height: 500px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .layer {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; gap: 15px;
+    }
+    #a2-b { opacity: 0; visibility: hidden; }
+    .eyebrow {
+      font-size: 28px; font-weight: 400; letter-spacing: 0.12em; color: var(--fg-muted);
+    }
+    .ci-file {
+      font-size: 46px; font-weight: 900; letter-spacing: -0.018em; color: var(--fg);
+      line-height: 1.08;
+    }
+    .ci-fail {
+      display: flex; align-items: center; justify-content: center; gap: 12px;
+      font-size: 62px; font-weight: 900; letter-spacing: -0.02em; color: var(--coral);
+      line-height: 1.0;
+    }
+    .hairline {
+      width: 120px; height: 2px; background: rgba(255, 100, 72, 0.55); margin: 4px 0;
+    }
+    .blocked {
+      font-size: 32px; font-weight: 400; letter-spacing: 0.04em; color: #FF9A87;
+    }
+    .clock-row {
+      display: flex; align-items: center; justify-content: center;
+      font-size: 48px; font-weight: 900; letter-spacing: -0.018em;
+      font-variant-numeric: tabular-nums; color: var(--fg); white-space: nowrap;
+    }
+    .same-line {
+      font-size: 30px; font-weight: 400; letter-spacing: -0.005em; color: var(--fg-muted);
+    }
+    .runs {
+      display: flex; align-items: center; justify-content: center; gap: 12px;
+      margin-top: 6px;
+    }
+    .run-pill {
+      width: 108px; padding: 11px 0; border-radius: 999px;
+      font-size: 28px; font-weight: 900; letter-spacing: 0.03em;
+      border: 1.5px solid rgba(245, 247, 246, 0.25);
+      background: rgba(12, 18, 17, 0.65); color: rgba(245, 247, 246, 0.45);
+      opacity: 0.40;
+    }
+    .diff-line {
+      font-size: 38px; font-weight: 900; letter-spacing: -0.015em;
+      color: var(--coral); margin-top: 6px; opacity: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="act2-tunnel" data-width="1920" data-height="1080">
+    <div class="aperture" id="a2-ap">
+      <div id="a2-a" class="layer">
+        <div class="eyebrow">CI RUN · 7a9f3c2</div>
+        <div class="ci-file">payments.test.ts</div>
+        <div class="ci-fail"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" style="display:inline-block;vertical-align:middle;flex-shrink:0;" aria-hidden="true"><path d="M6.5 6.5L17.5 17.5M17.5 6.5L6.5 17.5" stroke="#FF6448" stroke-width="2.8" stroke-linecap="round"/></svg><span>failed.</span></div>
+        <div class="hairline"></div>
+        <div class="blocked">Release blocked</div>
+      </div>
+      <div id="a2-b" class="layer">
+        <div class="clock-row"><span>11:48 PM</span><svg width="28" height="22" viewBox="0 0 24 20" fill="none" style="display:inline-block;vertical-align:middle;flex-shrink:0;margin:0 6px;" aria-hidden="true"><path d="M2 10H20M14 4L20.5 10L14 16" stroke="#FF6448" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>2:14 AM</span></div>
+        <div class="same-line">Same code. Same commit.</div>
+        <div class="runs">
+          <div id="r1" class="run-pill">FAIL</div>
+          <div id="r2" class="run-pill">FAIL</div>
+          <div id="r3" class="run-pill">PASS</div>
+          <div id="r4" class="run-pill">FAIL</div>
+        </div>
+        <div id="diff-word" class="diff-line">Different result.</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Beat A (global 2.45 - 3.60s -> local 0.00 - 1.15s) visible immediately on cut for crisp 1.05s+ hold!
+    tl.fromTo("#a2-a", { autoAlpha: 1, scale: 0.96 }, { autoAlpha: 1, scale: 1.0, duration: 0.24, ease: "expo.out" }, 0.0);
+    tl.to("#a2-a", { autoAlpha: 0, y: -12, duration: 0.16, ease: "power2.in" }, 0.98);
+
+    // Beat B (global 3.60 - 7.00s -> local 1.15 - 4.55s)
+    tl.fromTo("#a2-b", { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.24, ease: "expo.out" }, 1.15);
+    // Sync 4 run pills to exact audio clicks (global 3.75, 4.55, 5.38, 6.15 -> local 1.30, 2.10, 2.93, 3.70)
+    tl.to("#r1", { opacity: 1, color: "#FF6448", borderColor: "#FF6448", backgroundColor: "rgba(255,100,72,0.16)", scale: 1.06, duration: 0.14, ease: "expo.out" }, 1.30);
+    tl.to("#r1", { scale: 1.0, duration: 0.16 }, 1.44);
+    tl.to("#r2", { opacity: 1, color: "#FF6448", borderColor: "#FF6448", backgroundColor: "rgba(255,100,72,0.16)", scale: 1.06, duration: 0.14, ease: "expo.out" }, 2.10);
+    tl.to("#r2", { scale: 1.0, duration: 0.16 }, 2.24);
+    tl.to("#r3", { opacity: 1, color: "#49D697", borderColor: "#49D697", backgroundColor: "rgba(73,214,151,0.16)", scale: 1.06, duration: 0.14, ease: "expo.out" }, 2.93);
+    tl.to("#r3", { scale: 1.0, duration: 0.16 }, 3.07);
+    tl.to("#r4", { opacity: 1, color: "#FF6448", borderColor: "#FF6448", backgroundColor: "rgba(255,100,72,0.16)", scale: 1.06, duration: 0.14, ease: "expo.out" }, 3.70);
+    tl.to("#r4", { scale: 1.0, duration: 0.16 }, 3.84);
+    // "Different result." global 5.33s -> local 2.88s
+    tl.fromTo("#diff-word", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.24, ease: "expo.out" }, 2.88);
+    // Subtle restrained push so clock stays well inside dark glass aperture
+    tl.to("#a2-ap", { scale: 1.02, duration: 3.10, ease: "power1.inOut" }, 1.15);
+    tl.to("#a2-b", { autoAlpha: 0, duration: 0.24, ease: "power2.in" }, 4.26);
+    window.__timelines["act2-tunnel"] = tl;
+  </script>
+</template>
