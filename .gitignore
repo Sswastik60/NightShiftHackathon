@@ -30,3 +30,11 @@ Thumbs.db
 
 .vercel
 .env*
+
+# HyperFrames render caches & uncompressed intermediate audio stems
+video/.hyperframes/
+video/assets/audio/music_bed.wav
+video/assets/audio/premix.wav
+video/assets/audio/premix_nomusic.wav
+video/assets/audio/sfx.wav
+video/assets/audio/vo_raw.wav

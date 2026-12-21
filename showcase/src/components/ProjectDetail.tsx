@@ -91,7 +91,7 @@ export function ProjectDetail({ onBackToStack }: ProjectDetailProps) {
 
         <section className="project-meta-grid" aria-label="Module metadata">
           <div>
-            <span className="mono meta-label">Client</span>
+            <span className="mono meta-label">System</span>
             <span className="meta-value">{mod.client}</span>
           </div>
           <div>
@@ -99,12 +99,12 @@ export function ProjectDetail({ onBackToStack }: ProjectDetailProps) {
             <span className="meta-value">{mod.discipline}</span>
           </div>
           <div>
-            <span className="mono meta-label">Year</span>
+            <span className="mono meta-label">Version</span>
             <span className="meta-value">{mod.year}</span>
           </div>
           <div>
             <span className="mono meta-label">Status</span>
-            <span className="meta-value">Verified in production</span>
+            <span className="meta-value">{mod.buildStatus}</span>
           </div>
         </section>
 

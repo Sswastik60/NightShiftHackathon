@@ -1,0 +1,15 @@
+{
+  "voice": "en-US-AndrewNeural",
+  "rate": "-4%",
+  "totalWords": 352,
+  "durations": {
+    "cold-open": 5.16,
+    "problem": 19.56,
+    "reveal": 10.8,
+    "how-it-works": 24.672,
+    "agents": 42.792,
+    "proof": 24.96,
+    "trust": 18.024,
+    "close": 6.264
+  }
+}

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="assets/js/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #030807;
+      }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="153.348" data-width="1920" data-height="1080">
+      <div style="position:absolute;inset:0;background:#030807;z-index:0;"></div>
+      <div id="cold-open" class="clip" data-composition-id="cold-open" data-composition-src="compositions/cold-open.html" data-start="0.000" data-duration="5.790" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:1;"></div>
+      <div id="problem" class="clip" data-composition-id="problem" data-composition-src="compositions/problem.html" data-start="5.790" data-duration="20.240" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:1;"></div>
+      <div id="reveal" class="clip" data-composition-id="reveal" data-composition-src="compositions/reveal.html" data-start="26.030" data-duration="11.630" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:1;"></div>
+      <div id="how-it-works" class="clip" data-composition-id="how-it-works" data-composition-src="compositions/how-it-works.html" data-start="37.660" data-duration="19.062" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:1;"></div>
+      <div id="agents" class="clip" data-composition-id="agents" data-composition-src="compositions/agents.html" data-start="56.722" data-duration="43.522" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:1;"></div>
+      <div id="proof" class="clip" data-composition-id="proof" data-composition-src="compositions/proof.html" data-start="100.244" data-duration="24.756" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:1;"></div>
+      <div id="trust" class="clip" data-composition-id="trust" data-composition-src="compositions/trust.html" data-start="125.000" data-duration="18.704" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:1;"></div>
+      <div id="close" class="clip" data-composition-id="close" data-composition-src="compositions/close.html" data-start="143.704" data-duration="9.644" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:1;"></div>
+      <div id="captions" class="clip" data-composition-id="captions"
+           data-composition-src="compositions/captions.html"
+           data-start="0" data-duration="153.348"
+           data-track-index="2" data-track-kind="captions"
+           data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:10;"></div>
+      <audio id="master-audio" class="clip" src="assets/audio/final_mix.wav"
+             data-start="0" data-duration="153.348" data-volume="1" data-track-index="3"></audio>
+    </div>
+    <script>
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

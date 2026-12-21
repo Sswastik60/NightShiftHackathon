@@ -1,0 +1,327 @@
+1
+00:00:00,280 --> 00:00:01,120
+Same code.
+
+2
+00:00:01,720 --> 00:00:02,260
+Same commit.
+
+3
+00:00:02,900 --> 00:00:03,460
+Different result.
+
+4
+00:00:04,080 --> 00:00:04,920
+That's a flaky test.
+
+5
+00:00:05,970 --> 00:00:07,970
+Teams retry, add dot-skip,
+
+6
+00:00:08,210 --> 00:00:09,530
+and stop trusting red builds.
+
+7
+00:00:10,250 --> 00:00:11,390
+Back in 2016,
+
+8
+00:00:12,210 --> 00:00:14,010
+Google reported that almost sixteen
+
+9
+00:00:14,010 --> 00:00:15,230
+percent of its tests show
+
+10
+00:00:15,230 --> 00:00:15,950
+some flakiness.
+
+11
+00:00:16,690 --> 00:00:19,210
+In 2025, Atlassian attributed about
+
+12
+00:00:19,210 --> 00:00:20,990
+fifteen percent of Jira backend
+
+13
+00:00:20,990 --> 00:00:23,020
+failures to flakes over one
+
+14
+00:00:23,020 --> 00:00:24,690
+hundred fifty thousand developer hours
+
+15
+00:00:24,690 --> 00:00:25,070
+a year.
+
+16
+00:00:26,210 --> 00:00:27,870
+FlakeClinic works the night shift
+
+17
+00:00:27,870 --> 00:00:28,390
+instead.
+
+18
+00:00:29,150 --> 00:00:30,330
+Flaky tests cured while you
+
+19
+00:00:30,330 --> 00:00:30,630
+sleep.
+
+20
+00:00:31,270 --> 00:00:31,870
+Built on Omega,
+
+21
+00:00:32,550 --> 00:00:35,070
+Tirion, and SonarQube running inside
+
+22
+00:00:35,070 --> 00:00:36,350
+isolated Linux containers.
+
+23
+00:00:37,840 --> 00:00:39,700
+Six stages run every shift.
+
+24
+00:00:40,480 --> 00:00:41,580
+Detect shuffles test order.
+
+25
+00:00:42,240 --> 00:00:44,380
+Isolate locks suites inside network-off
+
+26
+00:00:44,380 --> 00:00:45,260
+Docker containers.
+
+27
+00:00:46,140 --> 00:00:48,080
+Diagnose extracts strict JSON root
+
+28
+00:00:48,080 --> 00:00:48,560
+causes.
+
+29
+00:00:49,320 --> 00:00:51,040
+Cure patches isolated worktrees.
+
+30
+00:00:51,800 --> 00:00:53,700
+Verify runs AST guards and
+
+31
+00:00:53,700 --> 00:00:54,140
+reruns.
+
+32
+00:00:54,800 --> 00:00:55,780
+Report awaits your review.
+
+33
+00:00:56,902 --> 00:00:58,962
+Chaos Scout replays suites in
+
+34
+00:00:58,962 --> 00:01:01,022
+shuffled order, separating flakes from
+
+35
+00:01:01,022 --> 00:01:01,642
+real bugs.
+
+36
+00:01:02,422 --> 00:01:04,462
+Diagnostician strips tools and credentials,
+
+37
+00:01:04,922 --> 00:01:06,862
+returning strict JSON root causes.
+
+38
+00:01:07,702 --> 00:01:09,402
+Surgeon applies minimal edits on
+
+39
+00:01:09,402 --> 00:01:11,842
+isolated branches, leaving main untouched.
+
+40
+00:01:12,762 --> 00:01:14,242
+Dual Verifier blocks skips,
+
+41
+00:01:14,582 --> 00:01:16,202
+sleeps, and dropped assertions,
+
+42
+00:01:16,622 --> 00:01:17,822
+then reruns up to fifty
+
+43
+00:01:17,822 --> 00:01:19,442
+times, depending on the gate.
+
+44
+00:01:20,222 --> 00:01:21,622
+Morning Officer packages scores,
+
+45
+00:01:22,222 --> 00:01:24,482
+diffs, quarantines, and exact spend
+
+46
+00:01:24,482 --> 00:01:25,262
+into one report.
+
+47
+00:01:25,262 --> 00:01:27,862
+Omega Recovery saves checkpoints and
+
+48
+00:01:27,862 --> 00:01:29,982
+resumes mid-surgery after a crash.
+
+49
+00:01:30,722 --> 00:01:32,402
+SonarQube Gate checks static rules
+
+50
+00:01:32,402 --> 00:01:34,162
+and keeps bugs and vulnerabilities
+
+51
+00:01:34,162 --> 00:01:35,302
+at zero on main.
+
+52
+00:01:36,162 --> 00:01:37,902
+Docker Sandbox runs suites read-only
+
+53
+00:01:37,902 --> 00:01:39,182
+with network turned off.
+
+54
+00:01:40,424 --> 00:01:42,224
+We tested three seeded demo
+
+55
+00:01:42,224 --> 00:01:43,624
+repos across Vitest,
+
+56
+00:01:44,084 --> 00:01:46,204
+pytest, and Jest seventeen suites
+
+57
+00:01:46,204 --> 00:01:47,564
+for just over three cents.
+
+58
+00:01:48,324 --> 00:01:50,584
+On flakeprint-demo-node, payments moved from
+
+59
+00:01:50,584 --> 00:01:51,644
+ten of twelve to twenty
+
+60
+00:01:51,644 --> 00:01:53,064
+of twenty by awaiting done
+
+61
+00:01:53,064 --> 00:01:53,984
+instead of sleeping.
+
+62
+00:01:54,964 --> 00:01:56,424
+Live, notifier went from nine
+
+63
+00:01:56,424 --> 00:01:57,484
+of twelve to twenty of
+
+64
+00:01:57,484 --> 00:01:59,844
+twenty verified across twenty isolated
+
+65
+00:01:59,844 --> 00:02:00,244
+runs.
+
+66
+00:02:01,024 --> 00:02:03,164
+Deterministic bugs stayed quarantined at
+
+67
+00:02:03,164 --> 00:02:03,584
+zero dollars.
+
+68
+00:02:05,180 --> 00:02:06,660
+Three rules keep it honest.
+
+69
+00:02:07,360 --> 00:02:08,680
+No skips, no sleeps,
+
+70
+00:02:09,060 --> 00:02:09,940
+no weakened assertions.
+
+71
+00:02:10,700 --> 00:02:12,840
+Untrusted code stays inside network-off
+
+72
+00:02:12,840 --> 00:02:14,720
+containers with strict spend caps:
+
+73
+00:02:15,200 --> 00:02:16,360
+fifteen cents per shift,
+
+74
+00:02:16,700 --> 00:02:17,440
+one dollar a day.
+
+75
+00:02:17,980 --> 00:02:19,320
+And twenty or fifty clean
+
+76
+00:02:19,320 --> 00:02:20,740
+runs only bound the flake
+
+77
+00:02:20,740 --> 00:02:22,660
+rate, so humans always approve.
+
+78
+00:02:23,884 --> 00:02:24,584
+FlakeClinic.
+
+79
+00:02:25,084 --> 00:02:26,564
+Flaky tests cured while you
+
+80
+00:02:26,564 --> 00:02:26,944
+sleep.
+
+81
+00:02:27,524 --> 00:02:28,824
+Inspect the code and review
+
+82
+00:02:28,824 --> 00:02:29,724
+your Morning Report.

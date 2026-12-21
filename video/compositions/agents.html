@@ -1,0 +1,260 @@
+<template>
+  <style>
+    
+@font-face {
+  font-family: 'Inter Tight';
+  src: url('assets/fonts/inter-tight-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('assets/fonts/jetbrains-mono-latin.woff2') format('woff2');
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: block;
+}
+:root {
+  --bg: #030807;
+  --bg-deep: #07201c;
+  --teal: #0f4a42;
+  --teal-bright: #2fb5a5;
+  --emerald: #4fd18b;
+  --coral: #ff6f59;
+  --coral-soft: #ff9a85;
+  --fg: #F4F7F5;
+  --fg-dim: rgba(244, 247, 245, 0.72);
+  --fg-faint: rgba(244, 247, 245, 0.45);
+  --line: rgba(244, 247, 245, 0.12);
+  --font-display: 'Inter Tight', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+.dw-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(244, 247, 245, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(244, 247, 245, 0.045) 1px, transparent 1px);
+  background-size: 96px 96px;
+}
+.dw-glow-teal {
+  position: absolute;
+  width: 1100px;
+  height: 1100px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(79, 209, 139, 0.16) 0%, rgba(15, 74, 66, 0.14) 36%, transparent 70%);
+}
+.dw-glow-coral {
+  position: absolute;
+  width: 900px;
+  height: 900px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 111, 89, 0.15) 0%, rgba(255, 111, 89, 0.04) 40%, transparent 70%);
+}
+.dw-glass {
+  background: rgba(7, 24, 21, 0.78);
+  border: 1px solid rgba(244, 247, 245, 0.15);
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(244, 247, 245, 0.12);
+}
+.dw-mono {
+  font-family: var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.dw-frame {
+  position: absolute;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid rgba(79, 209, 139, 0.35);
+  box-shadow: 0 36px 90px rgba(0, 0, 0, 0.75);
+  background: #030807;
+}
+.dw-frame video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.mask-line { overflow: hidden; display: block; }
+.mask-inner { display: inline-block; }
+
+    #root {
+      position: absolute; inset: 0; overflow: hidden;
+      background: #030807; font-family: var(--font-display); color: var(--fg);
+    }
+    .ag-slot { position: absolute; inset: 0; opacity: 0; visibility: hidden; }
+    #ag-slot-0 { opacity: 1; visibility: visible; }
+    .ag-card {
+      opacity: 0;
+      position: absolute; border-radius: 22px; padding: 34px 40px;
+      display: flex; flex-direction: column; gap: 12px;
+      background: rgba(3, 12, 10, 0.90);
+    }
+    .ag-cat { font-family: var(--font-mono); font-size: 28px; letter-spacing: 0.10em; font-weight: 700; }
+    .ag-name { font-size: 56px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; }
+    .ag-guar { font-size: 30px; color: var(--fg-dim); line-height: 1.25; }
+    .ag-top-bar {
+      position: absolute; left: 0; top: 0; right: 0; height: 106px; padding: 34px 90px 0;
+      display: flex; justify-content: space-between; align-items: flex-start;
+      background: linear-gradient(180deg, rgba(3,8,7,0.94) 0%, rgba(3,8,7,0.72) 62%, transparent 100%);
+      font-family: var(--font-mono); font-size: 28px; color: var(--fg-dim); z-index: 20;
+    }
+  </style>
+  <div id="root" data-composition-id="agents" data-width="1920" data-height="1080">
+    <div class="dw-grid"></div>
+    <div class="ag-top-bar">
+      <span>03 / THE 8 MODULES</span>
+      <span>FLAKECLINIC V2.0 ARCHITECTURE</span>
+    </div>
+    
+        <div id="ag-slot-0" class="ag-slot">
+          
+          <div id="ag-cam-0-0" class="dw-frame" style="left:72px;top:128px;width:1296px;height:729px;border-color:#4fd18b;">
+            <video id="ag-vid-0-0" class="clip" src="assets/clips/03-mod-chaos.mp4" data-start="0.00" data-duration="5.70" data-hf-media-start-basis="local" muted playsinline style="transform-origin:70% 54%;" data-track-index="1"></video>
+          </div>
+          <div id="ag-pip-0" class="ag-card dw-glass" style="left:1400px;top:248px;width:448px;border-color:#4fd18b;">
+            <div class="ag-cat" style="color:#4fd18b;">01 / STRESS RUNNER</div>
+            <div class="ag-name">Chaos Scout</div>
+            <div class="ag-guar">1/10 → Flagged Flaky<br/>Shuffled order · Docker</div>
+          </div>
+        </div>
+        <div id="ag-slot-1" class="ag-slot">
+          
+          <div id="ag-cam-1-0" class="dw-frame" style="left:552px;top:128px;width:1296px;height:729px;border-color:#ff6f59;">
+            <video id="ag-vid-1-0" class="clip" src="assets/clips/04-mod-diag.mp4" data-start="5.70" data-duration="5.28" data-hf-media-start-basis="local" muted playsinline style="transform-origin:70% 54%;" data-track-index="1"></video>
+          </div>
+          <div id="ag-pip-1" class="ag-card dw-glass" style="left:72px;top:248px;width:448px;border-color:#ff6f59;">
+            <div class="ag-cat" style="color:#ff6f59;">02 / ROOT-CAUSE TRACE</div>
+            <div class="ag-name">Diagnostician</div>
+            <div class="ag-guar">Strict JSON Gate<br/>Zero tools or secrets</div>
+          </div>
+        </div>
+        <div id="ag-slot-2" class="ag-slot">
+          
+          <div id="ag-cam-2-0" class="dw-frame" style="left:72px;top:128px;width:1296px;height:729px;border-color:#2fb5a5;">
+            <video id="ag-vid-2-0" class="clip" src="assets/clips/05-mod-surgeon.mp4" data-start="10.98" data-duration="5.06" data-hf-media-start-basis="local" muted playsinline style="transform-origin:70% 54%;" data-track-index="1"></video>
+          </div>
+          <div id="ag-pip-2" class="ag-card dw-glass" style="left:1400px;top:248px;width:448px;border-color:#2fb5a5;">
+            <div class="ag-cat" style="color:#2fb5a5;">03 / WORKTREE PATCH</div>
+            <div class="ag-name">Surgeon</div>
+            <div class="ag-guar">0 Unapproved Merges<br/>Isolated git branches</div>
+          </div>
+        </div>
+        <div id="ag-slot-3" class="ag-slot">
+          
+          <div id="ag-cam-3-0" class="dw-frame" style="left:552px;top:128px;width:1296px;height:729px;border-color:#4fd18b;">
+            <video id="ag-vid-3-0" class="clip" src="assets/clips/02-stack-tour.mp4" data-start="16.04" data-duration="2.30" data-hf-media-start-basis="local" muted playsinline style="transform-origin:64% 44%;" data-track-index="1"></video>
+          </div>
+          <div id="ag-cam-3-1" class="dw-frame" style="left:552px;top:128px;width:1296px;height:729px;border-color:#4fd18b;opacity:0;visibility:hidden;">
+            <video id="ag-vid-3-1" class="clip" src="assets/clips/06-mod-verifier.mp4" data-start="18.34" data-duration="5.16" data-hf-media-start-basis="local" muted playsinline style="transform-origin:64% 44%;" data-track-index="1"></video>
+          </div>
+          <div id="ag-pip-3" class="ag-card dw-glass" style="left:72px;top:248px;width:448px;border-color:#4fd18b;">
+            <div class="ag-cat" style="color:#4fd18b;">04 / PROOF GATE</div>
+            <div class="ag-name">Dual Verifier</div>
+            <div class="ag-guar">Up to 50× runs<br/>Babel · Lezer · SonarJS</div>
+          </div>
+        </div>
+        <div id="ag-slot-4" class="ag-slot">
+          
+          <div id="ag-cam-4-0" class="dw-frame" style="left:72px;top:128px;width:1296px;height:729px;border-color:#ff6f59;">
+            <video id="ag-vid-4-0" class="clip" src="assets/clips/07-mod-officer.mp4" data-start="23.50" data-duration="2.54" data-hf-media-start-basis="local" muted playsinline style="transform-origin:68% 52%;" data-track-index="1"></video>
+          </div>
+          <div id="ag-cam-4-1" class="dw-frame" style="left:72px;top:128px;width:1296px;height:729px;border-color:#ff6f59;opacity:0;visibility:hidden;">
+            <video id="ag-vid-4-1" class="clip" src="assets/clips/13-app-report.mp4" data-start="26.04" data-duration="2.50" data-hf-media-start-basis="local" muted playsinline style="transform-origin:68% 52%;" data-track-index="1"></video>
+          </div>
+          <div id="ag-pip-4" class="ag-card dw-glass" style="left:1400px;top:248px;width:448px;border-color:#ff6f59;">
+            <div class="ag-cat" style="color:#ff6f59;">05 / SHIFT HANDOVER</div>
+            <div class="ag-name">Morning Officer</div>
+            <div class="ag-guar">1-Click Human Gate<br/>Exact dollar spend</div>
+          </div>
+        </div>
+        <div id="ag-slot-5" class="ag-slot">
+          
+          <div id="ag-cam-5-0" class="dw-frame" style="left:552px;top:128px;width:1296px;height:729px;border-color:#2fb5a5;">
+            <video id="ag-vid-5-0" class="clip" src="assets/clips/08-mod-omega.mp4" data-start="28.54" data-duration="2.74" data-hf-media-start-basis="local" muted playsinline style="transform-origin:70% 54%;" data-track-index="1"></video>
+          </div>
+          <div id="ag-cam-5-1" class="dw-frame" style="left:552px;top:128px;width:1296px;height:729px;border-color:#2fb5a5;opacity:0;visibility:hidden;">
+            <video id="ag-vid-5-1" class="clip" src="assets/clips/11-app-agents.mp4" data-start="31.28" data-duration="2.72" data-hf-media-start-basis="local" muted playsinline style="transform-origin:70% 54%;" data-track-index="1"></video>
+          </div>
+          <div id="ag-pip-5" class="ag-card dw-glass" style="left:72px;top:248px;width:448px;border-color:#2fb5a5;">
+            <div class="ag-cat" style="color:#2fb5a5;">06 / DURABLE WORKFLOW</div>
+            <div class="ag-name">Omega Recovery</div>
+            <div class="ag-guar">SIGKILL Resumable<br/>Superstep checkpoints</div>
+          </div>
+        </div>
+        <div id="ag-slot-6" class="ag-slot">
+          
+          <div id="ag-cam-6-0" class="dw-frame" style="left:72px;top:128px;width:1296px;height:729px;border-color:#4fd18b;">
+            <video id="ag-vid-6-0" class="clip" src="assets/clips/09-mod-sonar.mp4" data-start="34.00" data-duration="5.44" data-hf-media-start-basis="local" muted playsinline style="transform-origin:70% 54%;" data-track-index="1"></video>
+          </div>
+          <div id="ag-pip-6" class="ag-card dw-glass" style="left:1400px;top:248px;width:448px;border-color:#4fd18b;">
+            <div class="ag-cat" style="color:#4fd18b;">07 / STATIC QUALITY</div>
+            <div class="ag-name">SonarQube Gate</div>
+            <div class="ag-guar">Quality Gate: OK<br/>SonarJS + Cloud</div>
+          </div>
+        </div>
+        <div id="ag-slot-7" class="ag-slot">
+          
+          <div id="ag-cam-7-0" class="dw-frame" style="left:552px;top:128px;width:1296px;height:729px;border-color:#ff6f59;">
+            <video id="ag-vid-7-0" class="clip" src="assets/clips/10-mod-sandbox.mp4" data-start="39.44" data-duration="4.08" data-hf-media-start-basis="local" muted playsinline style="transform-origin:70% 54%;" data-track-index="1"></video>
+          </div>
+          <div id="ag-pip-7" class="ag-card dw-glass" style="left:72px;top:248px;width:448px;border-color:#ff6f59;">
+            <div class="ag-cat" style="color:#ff6f59;">08 / CONTAINER INFRA</div>
+            <div class="ag-name">Docker Sandbox</div>
+            <div class="ag-guar">network=none<br/>--read-only · --cap-drop=ALL</div>
+          </div>
+        </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+        tl.set("#ag-slot-0", { autoAlpha: 0 }, 5.70);
+    tl.fromTo("#ag-vid-0-0", { scale: 1.06, x: 0, y: 0 }, { scale: 1.12, x: -10, y: -6, duration: 2.74, ease: "power2.inOut" }, 0.00);
+    tl.fromTo("#ag-vid-0-0", { scale: 1.46, x: 0, y: 0 }, { scale: 1.54, x: -14, y: -8, duration: 2.96, ease: "power2.inOut", immediateRender: false }, 2.74);
+    tl.fromTo("#ag-pip-0", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.34, ease: "expo.out", immediateRender: false }, 0.06);
+    tl.set("#ag-slot-1", { autoAlpha: 1 }, 5.70);
+    tl.set("#ag-slot-1", { autoAlpha: 0 }, 10.98);
+    tl.fromTo("#ag-vid-1-0", { scale: 1.06, x: 0, y: 0 }, { scale: 1.12, x: -10, y: -6, duration: 2.53, ease: "power2.inOut" }, 5.70);
+    tl.fromTo("#ag-vid-1-0", { scale: 1.46, x: 0, y: 0 }, { scale: 1.54, x: -14, y: -8, duration: 2.75, ease: "power2.inOut", immediateRender: false }, 8.23);
+    tl.fromTo("#ag-pip-1", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.34, ease: "expo.out", immediateRender: false }, 5.76);
+    tl.set("#ag-slot-2", { autoAlpha: 1 }, 10.98);
+    tl.set("#ag-slot-2", { autoAlpha: 0 }, 16.04);
+    tl.fromTo("#ag-vid-2-0", { scale: 1.06, x: 0, y: 0 }, { scale: 1.12, x: -10, y: -6, duration: 2.43, ease: "power2.inOut" }, 10.98);
+    tl.fromTo("#ag-vid-2-0", { scale: 1.46, x: 0, y: 0 }, { scale: 1.54, x: -14, y: -8, duration: 2.63, ease: "power2.inOut", immediateRender: false }, 13.41);
+    tl.fromTo("#ag-pip-2", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.34, ease: "expo.out", immediateRender: false }, 11.04);
+    tl.set("#ag-slot-3", { autoAlpha: 1 }, 16.04);
+    tl.set("#ag-slot-3", { autoAlpha: 0 }, 23.50);
+    tl.fromTo("#ag-vid-3-0", { scale: 1.05 }, { scale: 1.16, duration: 2.30, ease: "power2.inOut" }, 16.04);
+    tl.set("#ag-cam-3-1", { autoAlpha: 1 }, 18.34);
+    tl.set("#ag-cam-3-0", { autoAlpha: 0 }, 18.34);
+    tl.fromTo("#ag-vid-3-1", { scale: 1.06, x: 0, y: 0 }, { scale: 1.12, x: -10, y: -6, duration: 2.48, ease: "power2.inOut" }, 18.34);
+    tl.fromTo("#ag-vid-3-1", { scale: 1.46, x: 0, y: 0 }, { scale: 1.54, x: -14, y: -8, duration: 2.68, ease: "power2.inOut", immediateRender: false }, 20.82);
+    tl.fromTo("#ag-pip-3", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.34, ease: "expo.out", immediateRender: false }, 16.10);
+    tl.set("#ag-slot-4", { autoAlpha: 1 }, 23.50);
+    tl.set("#ag-slot-4", { autoAlpha: 0 }, 28.54);
+    tl.fromTo("#ag-vid-4-0", { scale: 1.05 }, { scale: 1.16, duration: 2.54, ease: "power2.inOut" }, 23.50);
+    tl.set("#ag-cam-4-1", { autoAlpha: 1 }, 26.04);
+    tl.set("#ag-cam-4-0", { autoAlpha: 0 }, 26.04);
+    tl.fromTo("#ag-vid-4-1", { scale: 1.14 }, { scale: 1.04, duration: 2.50, ease: "power2.inOut" }, 26.04);
+    tl.fromTo("#ag-pip-4", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.34, ease: "expo.out", immediateRender: false }, 23.56);
+    tl.set("#ag-slot-5", { autoAlpha: 1 }, 28.54);
+    tl.set("#ag-slot-5", { autoAlpha: 0 }, 34.00);
+    tl.fromTo("#ag-vid-5-0", { scale: 1.05 }, { scale: 1.16, duration: 2.74, ease: "power2.inOut" }, 28.54);
+    tl.set("#ag-cam-5-1", { autoAlpha: 1 }, 31.28);
+    tl.set("#ag-cam-5-0", { autoAlpha: 0 }, 31.28);
+    tl.fromTo("#ag-vid-5-1", { scale: 1.14 }, { scale: 1.04, duration: 2.72, ease: "power2.inOut" }, 31.28);
+    tl.fromTo("#ag-pip-5", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.34, ease: "expo.out", immediateRender: false }, 28.60);
+    tl.set("#ag-slot-6", { autoAlpha: 1 }, 34.00);
+    tl.set("#ag-slot-6", { autoAlpha: 0 }, 39.44);
+    tl.fromTo("#ag-vid-6-0", { scale: 1.06, x: 0, y: 0 }, { scale: 1.12, x: -10, y: -6, duration: 2.61, ease: "power2.inOut" }, 34.00);
+    tl.fromTo("#ag-vid-6-0", { scale: 1.46, x: 0, y: 0 }, { scale: 1.54, x: -14, y: -8, duration: 2.83, ease: "power2.inOut", immediateRender: false }, 36.61);
+    tl.fromTo("#ag-pip-6", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.34, ease: "expo.out", immediateRender: false }, 34.06);
+    tl.set("#ag-slot-7", { autoAlpha: 1 }, 39.44);
+    tl.set("#ag-slot-7", { autoAlpha: 0 }, 43.52);
+    tl.fromTo("#ag-vid-7-0", { scale: 1.06, x: 0, y: 0 }, { scale: 1.12, x: -10, y: -6, duration: 1.96, ease: "power2.inOut" }, 39.44);
+    tl.fromTo("#ag-vid-7-0", { scale: 1.46, x: 0, y: 0 }, { scale: 1.54, x: -14, y: -8, duration: 2.12, ease: "power2.inOut", immediateRender: false }, 41.40);
+    tl.fromTo("#ag-pip-7", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.34, ease: "expo.out", immediateRender: false }, 39.50);
+    window.__timelines["agents"] = tl;
+  </script>
+</template>

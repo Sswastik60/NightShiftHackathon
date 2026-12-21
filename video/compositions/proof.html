@@ -1,0 +1,236 @@
+<template>
+  <style>
+    
+@font-face {
+  font-family: 'Inter Tight';
+  src: url('assets/fonts/inter-tight-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('assets/fonts/jetbrains-mono-latin.woff2') format('woff2');
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: block;
+}
+:root {
+  --bg: #030807;
+  --bg-deep: #07201c;
+  --teal: #0f4a42;
+  --teal-bright: #2fb5a5;
+  --emerald: #4fd18b;
+  --coral: #ff6f59;
+  --coral-soft: #ff9a85;
+  --fg: #F4F7F5;
+  --fg-dim: rgba(244, 247, 245, 0.72);
+  --fg-faint: rgba(244, 247, 245, 0.45);
+  --line: rgba(244, 247, 245, 0.12);
+  --font-display: 'Inter Tight', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+.dw-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(244, 247, 245, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(244, 247, 245, 0.045) 1px, transparent 1px);
+  background-size: 96px 96px;
+}
+.dw-glow-teal {
+  position: absolute;
+  width: 1100px;
+  height: 1100px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(79, 209, 139, 0.16) 0%, rgba(15, 74, 66, 0.14) 36%, transparent 70%);
+}
+.dw-glow-coral {
+  position: absolute;
+  width: 900px;
+  height: 900px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 111, 89, 0.15) 0%, rgba(255, 111, 89, 0.04) 40%, transparent 70%);
+}
+.dw-glass {
+  background: rgba(7, 24, 21, 0.78);
+  border: 1px solid rgba(244, 247, 245, 0.15);
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(244, 247, 245, 0.12);
+}
+.dw-mono {
+  font-family: var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.dw-frame {
+  position: absolute;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid rgba(79, 209, 139, 0.35);
+  box-shadow: 0 36px 90px rgba(0, 0, 0, 0.75);
+  background: #030807;
+}
+.dw-frame video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.mask-line { overflow: hidden; display: block; }
+.mask-inner { display: inline-block; }
+
+    #root {
+      position: absolute; inset: 0; overflow: hidden;
+      background: #030807; font-family: var(--font-display); color: var(--fg);
+    }
+    .pf-head {
+      position: absolute; left: 64px; right: 64px; top: 44px;
+      display: flex; justify-content: space-between; align-items: flex-end; z-index: 20;
+    }
+    .pf-k { font-family: var(--font-mono); font-size: 28px; color: var(--emerald); letter-spacing: 0.10em; }
+    .pf-title { font-size: 68px; font-weight: 700; letter-spacing: -0.04em; margin-top: 4px; }
+    .pf-badge {
+      font-family: var(--font-mono); font-size: 28px; color: var(--fg);
+      padding: 12px 24px; border-radius: 999px; border: 1px solid rgba(79,209,139,0.45);
+      background: rgba(7,32,28,0.85);
+    }
+    .pf-stage {
+      position: absolute; left: 64px; right: 64px; top: 196px; bottom: 185px;
+      display: grid; grid-template-columns: 1.32fr 0.68fr; gap: 30px;
+    }
+    .pf-diff {
+      border-radius: 22px; padding: 30px 32px; display: flex; flex-direction: column; gap: 16px;
+    }
+    .pf-file { font-family: var(--font-mono); font-size: 28px; color: var(--fg-dim); }
+    .pf-code {
+      font-family: var(--font-mono); font-size: 28px; line-height: 1.45;
+      background: rgba(3, 8, 7, 0.75); border-radius: 14px; padding: 20px; border: 1px solid var(--line);
+    }
+    .pf-del { background: rgba(255, 111, 89, 0.16); color: #ff9a85; display: block; padding: 4px 12px; border-radius: 6px; margin: 6px 0; }
+    .pf-add { opacity: 0; background: rgba(79, 209, 139, 0.18); color: #4fd18b; display: block; padding: 4px 12px; border-radius: 6px; margin: 6px 0; }
+    .pf-right { display: flex; flex-direction: column; gap: 20px; }
+    .pf-grid-card { border-radius: 22px; padding: 24px 26px; flex: 1; display: flex; flex-direction: column; gap: 14px; }
+    .pf-g-head { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 28px; }
+    .pf-grid {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px;
+    }
+    .pf-cell {
+      height: 54px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-mono); font-size: 28px; font-weight: 700;
+    }
+    .pf-cell.is-pass {
+      border: 1px solid #4fd18b; background: rgba(79,209,139,0.20); color: #4fd18b;
+    }
+    .pf-cell.is-fail {
+      border: 1px solid #ff6f59; background: rgba(255,111,89,0.22); color: #ff9a85;
+    }
+    .pf-cell.is-extra { opacity: 0; }
+    .pf-quar {
+      border-radius: 20px; padding: 20px 24px;
+      border: 1.5px solid rgba(255, 111, 89, 0.5); background: rgba(26, 12, 10, 0.8);
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .pf-quar strong { font-family: var(--font-mono); font-size: 28px; color: var(--coral); }
+    .pf-quar span { font-family: var(--font-mono); font-size: 28px; color: var(--fg-dim); }
+    .pf-report-band {
+      opacity: 0; visibility: hidden;
+      position: absolute; left: 64px; right: 64px; top: 196px; bottom: 185px;
+      display: grid; grid-template-columns: 1.38fr 0.62fr; gap: 28px; align-items: stretch;
+    }
+    .pf-report-frame {
+      border-radius: 22px; overflow: hidden; border: 1.5px solid rgba(79,209,139,0.55);
+      box-shadow: 0 28px 80px rgba(0,0,0,0.82); background: #030807;
+    }
+    .pf-report-frame video {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .pf-report-side {
+      border-radius: 22px; padding: 30px 30px; display: flex; flex-direction: column; justify-content: center; gap: 20px;
+    }
+    .pf-rs-k { font-family: var(--font-mono); font-size: 28px; color: var(--emerald); }
+    .pf-rs-h { font-size: 44px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.08; }
+    .pf-rs-stat { font-family: var(--font-mono); font-size: 32px; color: var(--emerald); font-weight: 700; }
+    .pf-rs-p { font-size: 28px; color: var(--fg-dim); line-height: 1.32; }
+  </style>
+  <div id="root" data-composition-id="proof" data-width="1920" data-height="1080">
+    <div class="dw-grid" data-layout-ignore></div>
+    <div class="dw-glow-teal" data-layout-ignore style="left:-140px;top:-200px;"></div>
+    <div class="pf-head">
+      <div>
+        <div class="pf-k">04 / SEEDED DEMO REPOS</div>
+        <div class="pf-title">17 suites · $0.0319 total LLM spend</div>
+      </div>
+      <div class="pf-badge">Vitest · pytest · Jest</div>
+    </div>
+    <div id="pf-part-a" class="pf-stage">
+      <div id="pf-diff" class="pf-diff dw-glass">
+        <div class="pf-file">flakeprint-demo-node · payments.test.ts</div>
+        <div class="pf-code">
+          <div>const payments = new Payments();</div>
+          <span id="pf-del1" class="pf-del">- const { payment } = payments.start('order-4', 2500);</span>
+          <span id="pf-del2" class="pf-del">- await new Promise((r) =&gt; setTimeout(r, 50));</span>
+          <span id="pf-add1" class="pf-add">+ const { payment, done } = payments.start('order-4', 2500);</span>
+          <span id="pf-add2" class="pf-add">+ await done;</span>
+          <div>expect(payments.get(payment.id)?.status).toBe('captured');</div>
+        </div>
+      </div>
+      <div class="pf-right">
+        <div id="pf-gcard" class="pf-grid-card dw-glass">
+          <div class="pf-g-head">
+            <span style="color:var(--fg-dim);">RUNS</span>
+            <span id="pf-gscore" style="color:var(--emerald);font-weight:700;">10/12 → 20/20</span>
+          </div>
+          <div class="pf-grid"><div id="pf-g-0" class="pf-cell is-pass">PASS</div><div id="pf-g-1" class="pf-cell is-pass">PASS</div><div id="pf-g-2" class="pf-cell is-pass">PASS</div><div id="pf-g-3" class="pf-cell is-pass">PASS</div><div id="pf-g-4" class="pf-cell is-pass">PASS</div><div id="pf-g-5" class="pf-cell is-pass">PASS</div><div id="pf-g-6" class="pf-cell is-pass">PASS</div><div id="pf-g-7" class="pf-cell is-pass">PASS</div><div id="pf-g-8" class="pf-cell is-pass">PASS</div><div id="pf-g-9" class="pf-cell is-pass">PASS</div><div id="pf-g-10" class="pf-cell is-fail">FAIL</div><div id="pf-g-11" class="pf-cell is-fail">FAIL</div><div id="pf-g-12" class="pf-cell is-pass is-extra">PASS</div><div id="pf-g-13" class="pf-cell is-pass is-extra">PASS</div><div id="pf-g-14" class="pf-cell is-pass is-extra">PASS</div><div id="pf-g-15" class="pf-cell is-pass is-extra">PASS</div><div id="pf-g-16" class="pf-cell is-pass is-extra">PASS</div><div id="pf-g-17" class="pf-cell is-pass is-extra">PASS</div><div id="pf-g-18" class="pf-cell is-pass is-extra">PASS</div><div id="pf-g-19" class="pf-cell is-pass is-extra">PASS</div></div>
+        </div>
+        <div id="pf-quar" class="pf-quar">
+          <span>money.test.ts (0/12) · broken.test.js (0/12)</span>
+          <strong>QUARANTINED · $0.00</strong>
+        </div>
+      </div>
+    </div>
+    <div id="pf-part-b" class="pf-report-band">
+      <div class="pf-report-frame">
+        <video id="pf-rep-vid" class="clip" src="assets/clips/13-app-report.mp4" data-start="14.65" data-duration="4.70" data-hf-media-start-basis="local" muted playsinline data-track-index="1"></video>
+      </div>
+      <div class="pf-report-side dw-glass">
+        <div class="pf-rs-k">RECORDED /APP/#REPORT</div>
+        <div class="pf-rs-h">Live handover UI</div>
+        <div class="pf-rs-stat">notifier · 9/12 → 20/20</div>
+        <div class="pf-rs-p">Sample UI playback (left). Live pytest shift verified at $0.0033.</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#pf-diff", { opacity: 0, x: -34 }, { opacity: 1, x: 0, duration: 0.50, ease: "expo.out" }, 0.15);
+    tl.fromTo("#pf-gcard", { opacity: 0, x: 34 }, { opacity: 1, x: 0, duration: 0.50, ease: "expo.out" }, 0.28);
+    // Patch diff animates in on "awaiting done" (~12.14s)
+    tl.fromTo("#pf-add1", { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.28, ease: "expo.out", immediateRender: false }, 12.10);
+    tl.fromTo("#pf-add2", { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.28, ease: "expo.out", immediateRender: false }, 12.48);
+    tl.to("#pf-del1, #pf-del2", { opacity: 0.36, duration: 0.24 }, 12.10);
+        tl.set("#pf-g-10", { textContent: "PASS" }, 10.95);
+    tl.to("#pf-g-10", { backgroundColor: "rgba(79,209,139,0.22)", borderColor: "#4fd18b", color: "#4fd18b", duration: 0.16, ease: "power3.out" }, 10.95);
+    tl.set("#pf-g-11", { textContent: "PASS" }, 11.08);
+    tl.to("#pf-g-11", { backgroundColor: "rgba(79,209,139,0.22)", borderColor: "#4fd18b", color: "#4fd18b", duration: 0.16, ease: "power3.out" }, 11.08);
+    tl.fromTo("#pf-g-12", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.18, ease: "expo.out", immediateRender: false }, 11.15);
+    tl.fromTo("#pf-g-13", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.18, ease: "expo.out", immediateRender: false }, 11.21);
+    tl.fromTo("#pf-g-14", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.18, ease: "expo.out", immediateRender: false }, 11.27);
+    tl.fromTo("#pf-g-15", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.18, ease: "expo.out", immediateRender: false }, 11.33);
+    tl.fromTo("#pf-g-16", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.18, ease: "expo.out", immediateRender: false }, 11.39);
+    tl.fromTo("#pf-g-17", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.18, ease: "expo.out", immediateRender: false }, 11.45);
+    tl.fromTo("#pf-g-18", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.18, ease: "expo.out", immediateRender: false }, 11.51);
+    tl.fromTo("#pf-g-19", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.18, ease: "expo.out", immediateRender: false }, 11.57);
+    // Real /app/#report Morning Report footage inside the Proof frame (4.70s: 14.65 -> 19.35)
+    tl.to("#pf-part-a", { autoAlpha: 0, duration: 0.24 }, 14.48);
+    tl.fromTo("#pf-part-b", { autoAlpha: 0, scale: 0.97 }, { autoAlpha: 1, scale: 1.0, duration: 0.38, ease: "expo.out", immediateRender: false }, 14.65);
+    tl.fromTo("#pf-rep-vid", { scale: 1.0 }, { scale: 1.06, duration: 4.70, ease: "power2.inOut" }, 14.65);
+    // Return to Proof stage for quarantine callout on "Deterministic bugs" (20.78s)
+    tl.to("#pf-part-b", { autoAlpha: 0, duration: 0.22 }, 19.22);
+    tl.to("#pf-part-a", { autoAlpha: 1, duration: 0.24 }, 19.36);
+    tl.fromTo("#pf-quar", { scale: 0.95, borderColor: "rgba(255,111,89,0.25)" }, { scale: 1.03, borderColor: "#ff6f59", duration: 0.42, ease: "expo.out", immediateRender: false }, 20.75);
+    tl.to("#pf-part-a, .pf-head", { opacity: 0, duration: 0.22 }, 24.516);
+    window.__timelines["proof"] = tl;
+  </script>
+</template>

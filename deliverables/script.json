@@ -1,0 +1,154 @@
+{
+  "title": "FlakeClinic v2.0 — Product Demo Video",
+  "tagline": "Flaky tests cured while you sleep.",
+  "targetDurationSec": 154,
+  "hardCapSec": 175,
+  "resolution": { "width": 1920, "height": 1080, "fps": 30 },
+  "voice": { "selected": "en-US-AndrewNeural", "rate": "-4%", "auditioned": ["en-US-AndrewNeural", "en-US-BrianNeural", "en-US-AvaNeural"] },
+  "music": { "path": null, "mode": "synthesized_ambient_lavfi_minimal (+ nomusic export)" },
+  "benchmarkSource": "3 seeded demo repos (docs/REAL_WORLD_RESULTS.md + live shift e6b2cd28-8b73-4cfc-a120-dff59cd51f6e)",
+  "closingUrl": { "primary": "github.com/Sswastik60/NightShiftHackathon", "secondary": null },
+  "placeholders": [],
+  "scenes": [
+    {
+      "id": "cold-open",
+      "windowTarget": "0:00–0:08",
+      "voiceover": "Same code. Same commit. Different result. That's a flaky test.",
+      "onScreenText": [
+        "commit 7a9f3c2 · test/payments.test.ts",
+        "PASS → FAIL → PASS",
+        "Same code. Same commit. Different result."
+      ],
+      "footageNeeded": "none (pure motion graphic on #030807)",
+      "animationCues": [
+        "Commit hash types in on 'Same code'",
+        "CI status pill flips emerald PASS → coral FAIL → emerald PASS",
+        "Headline snaps in and holds dead still; no logo yet"
+      ]
+    },
+    {
+      "id": "problem",
+      "windowTarget": "0:08–0:28",
+      "voiceover": "Teams retry, add dot-skip, and stop trusting red builds. Back in 2016, Google reported that almost sixteen percent of its tests show some flakiness. In 2025, Atlassian attributed about fifteen percent of Jira backend failures to flakes — over one hundred fifty thousand developer hours a year.",
+      "onScreenText": [
+        "Retry #3  ·  it.skip(...)",
+        "~16% of tests show some flakiness — Google Testing Blog (2016)",
+        "~15% of Jira backend failures · 150,000+ dev hrs/yr — Atlassian Engineering Blog (2025)"
+      ],
+      "footageNeeded": "none (kinetic typography + retry loop + .skip villain graphic)",
+      "animationCues": [
+        "Retry counter ticks 1 → 2 → 3 in coral on 'retry'",
+        "Code line morphs to `it.skip(...)` with coral strikethrough on 'dot-skip'",
+        "Google (2016) card slides in on 'sixteen percent'",
+        "Atlassian (2025) card slides in on 'fifteen percent'; '150,000+' counts up and stops"
+      ]
+    },
+    {
+      "id": "reveal",
+      "windowTarget": "0:28–0:43",
+      "voiceover": "FlakeClinic works the night shift instead. Flaky tests cured while you sleep. Built on Omega, Tirion, and SonarQube — running inside isolated Linux containers.",
+      "onScreenText": [
+        "FlakeClinic v2.0",
+        "Flaky tests cured while you sleep.",
+        "OMEGA · Durable Runtime (Sponsor)",
+        "TIRION · Headless Inference (Sponsor)",
+        "SONARQUBE · Quality Gate"
+      ],
+      "footageNeeded": "assets/clips/01-hero.mp4",
+      "animationCues": [
+        "Dip/flash cut from coral .skip into full-bleed WebGL hero cross",
+        "Logo lockup + v2.0 badge land above cross on 'FlakeClinic'",
+        "Exact tagline line-mask reveal + slow 1.0 → 1.08 push-in",
+        "Sponsor/stack glass chips stagger in on 'Omega, Tirion, and SonarQube'"
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "windowTarget": "0:43–1:01",
+      "voiceover": "Six stages run every shift. Detect shuffles test order. Isolate locks suites inside network-off Docker containers. Diagnose extracts strict JSON root causes. Cure patches isolated worktrees. Verify runs AST guards and reruns. Report awaits your review.",
+      "onScreenText": [
+        "01 DETECT → 02 ISOLATE → 03 DIAGNOSE → 04 CURE → 05 VERIFY → 06 REPORT",
+        "network=none · --read-only · --cap-drop=ALL · BLOCKED: outbound TCP"
+      ],
+      "footageNeeded": "none (designed glass SVG pipeline + network=none sandbox cutaway)",
+      "animationCues": [
+        "Glass SVG pipeline draws in; luminous pulse advances node-by-node on each spoken stage",
+        "Module owner tags fade in under each node",
+        "Sandbox cutaway drops in on 'network-off'; outbound request packet flashes coral BLOCKED"
+      ]
+    },
+    {
+      "id": "agents",
+      "windowTarget": "1:07–1:55",
+      "voiceover": "Chaos Scout replays suites in shuffled order, separating flakes from real bugs. Diagnostician strips tools and credentials, returning strict JSON root causes. Surgeon applies minimal edits on isolated branches, leaving main untouched. Dual Verifier blocks skips, sleeps, and dropped assertions, then reruns up to fifty times, depending on the gate. Morning Officer packages scores, diffs, quarantines, and exact spend into one report. Omega Recovery saves checkpoints and resumes mid-surgery after a crash. SonarQube Gate checks static rules and keeps bugs and vulnerabilities at zero on main. Docker Sandbox runs suites read-only with network turned off.",
+      "onScreenText": [
+        "01 / Chaos Scout · 1/10 → Flagged Flaky",
+        "02 / Diagnostician · Strict JSON Gate",
+        "03 / Surgeon · 0 Unapproved Merges",
+        "04 / Dual Verifier · Up to 50× runs (Babel · Lezer · SonarJS)",
+        "05 / Morning Officer · 1-Click Human Gate",
+        "06 / Omega Recovery · SIGKILL Resumable",
+        "07 / SonarQube Gate · Quality Gate: OK (SonarJS + Cloud)",
+        "08 / Docker Sandbox · network=none"
+      ],
+      "footageNeeded": "assets/clips/02-stack-tour.mp4, 03..10-mod-*.mp4, 11-app-agents.mp4",
+      "animationCues": [
+        "Vary framing every <= 3s: lateral drift, rounded glass frame, PiP zoom crops with highlight ring, live 5-agent view",
+        "Mono index + 1-line guarantee updates on each spoken module name",
+        "Accent border hue shifts emerald / teal / coral to match active live module"
+      ]
+    },
+    {
+      "id": "proof",
+      "windowTarget": "1:55–2:22",
+      "voiceover": "We tested three seeded demo repos across Vitest, pytest, and Jest — seventeen suites for just over three cents. On flakeprint-demo-node, payments moved from ten of twelve to twenty of twenty by awaiting done instead of sleeping. Live, notifier went from nine of twelve to twenty of twenty — verified across twenty isolated runs. Deterministic bugs stayed quarantined at zero dollars.",
+      "onScreenText": [
+        "3 seeded demo repos · 17 suites · $0.0319 total",
+        "BlaZe08-Dev/flakeprint-demo-node (Vitest) · test/payments.test.ts · 10/12 → 20/20",
+        "- await new Promise((r) => setTimeout(r, 50));   + await done;",
+        "Live /app/#report Morning Report footage (4.5s framed inside Proof)",
+        "BlaZe08-Dev/flakeprint-demo-python (pytest · live) · tests/test_notifier.py · 9/12 → 20/20",
+        "Verified across 20 isolated runs · Deterministic bugs QUARANTINED · $0.00"
+      ],
+      "footageNeeded": "assets/clips/12-app-connect.mp4, 13-app-report.mp4, assets/stills/payments-diff.jpg, notifier-diff.jpg",
+      "animationCues": [
+        "Benchmark summary bar slides in ($0.0319 · 3 third-party demo repos · 17 suites)",
+        "Diff wipes coral line out and emerald `await done;` line in on 'awaiting done'",
+        "4×5 verification grid flips cell-by-cell to emerald PASS (labeled '20/20 isolated runs')",
+        "Quick cut to live Morning Report notifier diff + 'QUARANTINED · $0.00' coral badge"
+      ]
+    },
+    {
+      "id": "trust",
+      "windowTarget": "2:22–2:38",
+      "voiceover": "Three rules keep it honest. No skips, no sleeps, no weakened assertions. Untrusted code stays inside network-off containers with strict spend caps: fifteen cents per shift, one dollar a day. And twenty or fifty clean runs only bound the flake rate, so humans always approve.",
+      "onScreenText": [
+        "01  No .skip · No sleeps · No weakened assertions",
+        "02  network=none · $0.15/shift · $1.00/day UTC cap",
+        "03  Bounded confidence · Human always approves"
+      ],
+      "footageNeeded": "assets/clips/12-app-connect.mp4 (zoom crop onto live caps strip)",
+      "animationCues": [
+        "Three glass trust pillar cards reveal one per rule",
+        "PiP crop highlights live '$0.15 / $1.00' spend cap strip on /app/#connect with emerald ring",
+        "Approve & Merge / Discard Patch pill pair settles cleanly"
+      ]
+    },
+    {
+      "id": "close",
+      "windowTarget": "2:38–2:48",
+      "voiceover": "FlakeClinic. Flaky tests cured while you sleep. Inspect the code and review your Morning Report.",
+      "onScreenText": [
+        "FlakeClinic v2.0",
+        "Flaky tests cured while you sleep.",
+        "github.com/Sswastik60/NightShiftHackathon"
+      ],
+      "footageNeeded": "assets/clips/01-hero.mp4 (slow pull-back silhouette tail)",
+      "animationCues": [
+        "Match-cut to hero cross behind centered logo lockup",
+        "Tagline + primary GitHub URL + subtle secondary live demo URL hold dead still >= 2.0s",
+        "Soft 0.8s fade to #030807 with ambient audio tail"
+      ]
+    }
+  ]
+}

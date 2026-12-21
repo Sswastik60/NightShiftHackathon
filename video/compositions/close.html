@@ -1,0 +1,141 @@
+<template>
+  <style>
+    
+@font-face {
+  font-family: 'Inter Tight';
+  src: url('assets/fonts/inter-tight-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('assets/fonts/jetbrains-mono-latin.woff2') format('woff2');
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: block;
+}
+:root {
+  --bg: #030807;
+  --bg-deep: #07201c;
+  --teal: #0f4a42;
+  --teal-bright: #2fb5a5;
+  --emerald: #4fd18b;
+  --coral: #ff6f59;
+  --coral-soft: #ff9a85;
+  --fg: #F4F7F5;
+  --fg-dim: rgba(244, 247, 245, 0.72);
+  --fg-faint: rgba(244, 247, 245, 0.45);
+  --line: rgba(244, 247, 245, 0.12);
+  --font-display: 'Inter Tight', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+.dw-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(244, 247, 245, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(244, 247, 245, 0.045) 1px, transparent 1px);
+  background-size: 96px 96px;
+}
+.dw-glow-teal {
+  position: absolute;
+  width: 1100px;
+  height: 1100px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(79, 209, 139, 0.16) 0%, rgba(15, 74, 66, 0.14) 36%, transparent 70%);
+}
+.dw-glow-coral {
+  position: absolute;
+  width: 900px;
+  height: 900px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 111, 89, 0.15) 0%, rgba(255, 111, 89, 0.04) 40%, transparent 70%);
+}
+.dw-glass {
+  background: rgba(7, 24, 21, 0.78);
+  border: 1px solid rgba(244, 247, 245, 0.15);
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(244, 247, 245, 0.12);
+}
+.dw-mono {
+  font-family: var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.dw-frame {
+  position: absolute;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid rgba(79, 209, 139, 0.35);
+  box-shadow: 0 36px 90px rgba(0, 0, 0, 0.75);
+  background: #030807;
+}
+.dw-frame video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.mask-line { overflow: hidden; display: block; }
+.mask-inner { display: inline-block; }
+
+    #root {
+      position: absolute; inset: 0; overflow: hidden;
+      background: #030807; font-family: var(--font-display); color: var(--fg);
+    }
+    .cl-bg { position: absolute; inset: 0; opacity: 0.42; overflow: hidden; }
+    .cl-bg img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      clip-path: inset(0 0 0 51%);
+      transform-origin: 73% 50%;
+    }
+    .cl-scrim {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(90deg, #030807 0%, rgba(3,8,7,0.85) 28%, rgba(3,8,7,0.40) 50%, rgba(3,8,7,0.85) 85%, #030807 100%),
+        radial-gradient(circle at 50% 45%, rgba(3,8,7,0.28) 0%, rgba(3,8,7,0.88) 72%);
+    }
+    .cl-center {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px;
+      padding-bottom: 100px; text-align: center;
+    }
+    .cl-brand { display: flex; align-items: center; gap: 20px; }
+    .cl-brand img { width: 80px; height: 80px; }
+    .cl-name { font-size: 76px; font-weight: 700; letter-spacing: -0.04em; }
+    .cl-tag { font-size: 62px; font-weight: 600; letter-spacing: -0.03em; color: var(--emerald); }
+    .cl-url-primary {
+      font-family: var(--font-mono); font-size: 34px; color: var(--fg);
+      padding: 16px 34px; border-radius: 999px; border: 1px solid rgba(244,247,245,0.22);
+      background: rgba(7,32,28,0.85);
+    }
+    .cl-url-sec {
+      font-family: var(--font-mono); font-size: 28px; color: var(--fg-dim);
+    }
+    .cl-fade { opacity: 0; position: absolute; inset: 0; background: #030807; pointer-events: none; }
+  </style>
+  <div id="root" data-composition-id="close" data-width="1920" data-height="1080">
+    <div id="cl-bg" class="cl-bg"><img src="assets/stills/hero-still.jpg" alt="" /></div>
+    <div class="cl-scrim"></div>
+    <div class="cl-center">
+      <div id="cl-brand" class="cl-brand">
+        <img src="assets/favicon.svg" alt="" />
+        <span class="cl-name">FlakeClinic</span>
+      </div>
+      <div id="cl-tag" class="cl-tag">Flaky tests cured while you sleep.</div>
+      <div id="cl-u1" class="cl-url-primary">github.com/Sswastik60/NightShiftHackathon</div>
+    </div>
+    <div id="cl-fade" class="cl-fade"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#cl-bg", { scale: 1.09, x: -420 }, { scale: 1.02, x: -420, duration: 9.644, ease: "power2.out" }, 0);
+    tl.fromTo("#cl-brand", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.55, ease: "expo.out" }, 0.15);
+    tl.fromTo("#cl-tag", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.55, ease: "expo.out" }, 0.55);
+    tl.fromTo("#cl-u1", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 1.25);
+    // Hold completely still >= 2s, then gentle 0.85s fade to black
+    tl.fromTo("#cl-fade", { opacity: 0 }, { opacity: 1, duration: 0.85, ease: "power2.inOut", immediateRender: false }, 8.764);
+    window.__timelines["close"] = tl;
+  </script>
+</template>
